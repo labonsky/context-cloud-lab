@@ -67,7 +67,11 @@ A 16K prompt improved from 5.5 to 5.0 s after the RAM change. A 1,500-token foll
 
 27–28 December 2026 · Basalt v0.11.0 · `Mistral-5-Nano-Preview-MXFP4.basalt` · [Complete measurements and methods](https://github.com/labonsky/basalt-cloud-lab#mistral-5-nano-benchmarks)
 
-**Benchmark only.** The launcher still manages DeepSeek exclusively. Mistral has no managed service or Tailscale endpoint. Leave DeepSeek stopped unless explicitly asked to start it.
+The [launcher](https://github.com/labonsky/basalt-cloud-lab#start) supports one active model at a time. Leave both stopped until requested. Both reuse the same API key, 1M context and temporary Tailscale Serve forward on port `18080`.
+
+- Run `python3 basalt.py install mistral` if needed while stopped. The installer reuses an existing pack in the managed models directory. Start with `python3 basalt.py start mistral` for tensor mode, INT8 KV, speculation 4 and one text slot.
+- To switch back, finish any requests, run `python3 basalt.py stop`, then `python3 basalt.py start deepseek`. Omitting the model still selects DeepSeek. The optional `--peer` switch applies only to DeepSeek.
+- Only tensor is exposed for Mistral. The benchmark data below predates launcher integration. Live Mistral startup and Tailscale access through the new launcher remain unverified.
 
 ### Mode selection
 
