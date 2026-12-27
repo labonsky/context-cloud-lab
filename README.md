@@ -14,7 +14,8 @@
 - Use `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh status` on the host before resuming. Use `park` or `start` as needed. Save work before stopping guests.
 - The lifecycle command expects the completed single-instance lab. Leave the bare-metal target off and available. Keep the existing guest definitions, disks, SSH access and private configuration.
 - After a transition, inspect PASS/WARN/FAIL. Repeat `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh verify start` or use `verify park` for an offline check. [Verification and recovery](https://labonsky.com/infrastructure/virtualization#verify-the-lab-state) explains the exit codes and resource measurements.
-- On timeout, inspect the current state before retrying. Do not rebuild to resume. Maintenance passed 36 cloud tests and eight lifecycle tests, plus isolated failure simulations. These changes have not been tested on the physical lab.
+- On timeout, inspect the current state before retrying. Do not rebuild to resume. [Lifecycle #4](https://github.com/labonsky/lifecycle-cloud-lab/pull/4) checks prerequisites before calling OpenStack and identifies skipped checks. [Cloud #26](https://github.com/labonsky/cloud-lab/pull/26) covers persistence for new deployments.
+- 37 cloud tests and 17 lifecycle tests passed. Simulated starts covered success, a failed service and a bridge mismatch. Confirm the tested revision before recording a live park and start result.
 
 ## Lessons for a repeat run
 
