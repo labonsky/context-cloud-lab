@@ -10,14 +10,16 @@
 
 ## Park and restart
 
+- Update `cloud-lab` and `lifecycle-cloud-lab` together. Startup reads the provider prefix from the host script and checks the Neutron gateway and bridge port before restoring the address.
 - Use `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh status` on the host before resuming. Use `park` or `start` as needed. Save work before stopping guests.
 - The lifecycle command expects the completed single-instance lab. Leave the bare-metal target off and available. Keep the existing guest definitions, disks, SSH access and private configuration.
 - After a transition, inspect PASS/WARN/FAIL. Repeat `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh verify start` or use `verify park` for an offline check. [Verification and recovery](https://labonsky.com/infrastructure/virtualization#verify-the-lab-state) explains the exit codes and resource measurements.
-- On timeout, inspect the current state before retrying. Do not rebuild to resume. Eight verification tests and six simulated lifecycle tests passed. Live execution remains unverified.
+- On timeout, inspect the current state before retrying. Do not rebuild to resume. Maintenance passed 36 cloud tests and eight lifecycle tests, plus isolated failure simulations. These changes have not been tested on the physical lab.
 
 ## Lessons for a repeat run
 
-- **Kolla** — Restore `ANSIBLE_COLLECTIONS_PATH` for the bundled collections in each new shell. Use `--use-test-images` only for prechecks. Verify both IPA checksums.
+- **Host** — Bootstrap and the checker now compare guest SSH key fingerprints. Restore a matching pair before creating a guest. Rebuilding erases its disk.
+- **Kolla** — For a [Galaxy outage](https://github.com/labonsky/cloud-lab/blob/main/docs/01-openstack.md#galaxy-outage), retry with `host/openstack.sh --bundled-collections`. Restore `ANSIBLE_COLLECTIONS_PATH` in new controller shells. Use `--use-test-images` only for prechecks. Verify both IPA checksums.
 - **Redfish** — Reapply the temporary provider bridge address after a reboot. Restrict the emulator to the management interface and the trimmed target UUID. Verify exactly one system from the controller. Keep it running through release, then stop it.
 - **Ironic** — Use the system-scoped profile for hardware management. Keep project scope for networking, images and servers. Cleaning can erase the target disk.
 - **Nova** — The first bare-metal request had no Placement candidates. A later check found free custom capacity and the retry succeeded. The cause remains unconfirmed. Verify a matching allocation candidate before retrying.
@@ -28,7 +30,7 @@
 ## Documentation workflow
 
 - Edit public Markdown in the private documentation repository. Preserve front matter and update the UTC modification date.
-- Wiki.js pulls from main. Body edits need no sidebar refresh. For page moves or additions, follow the [sidebar guide](https://labonsky.com/applications/wikijs/github-integration#refresh-the-sidebar).
+- Wiki.js pulls from main. Check a changed sentence as a guest after the pull. Body edits need no sidebar refresh. Before adding, moving, deleting or retitling pages, update the local helper while preserving its settings. Follow the [sidebar guide](https://labonsky.com/applications/wikijs/github-integration#refresh-the-sidebar).
 - Keep credentials, infrastructure identifiers and operational state private.
 
 ## Repositories
@@ -52,5 +54,5 @@
 - Use one Fish block per exercise when practical. Switch to Bash where specified.
 - Explain changes and rollback first. Discuss architecture changes before implementation.
 - Create guests only as needed. Defer advanced GitOps, offline deployment and monitoring.
-- Review and squash-merge changes, verify the default branch and clean up merged branches. Avoid timeline estimates.
+- Review and squash-merge changes. Verify the default branch. Avoid timeline estimates.
 - Record verified lab results in the owning project. Keep credentials, private host details, logs and state out of Git.
