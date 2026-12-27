@@ -8,6 +8,12 @@
 - [Project 4](https://github.com/labonsky/cloud-lab/blob/main/docs/04-kubernetes.md) passed. The K3s API returned `v1 → v2 → v1`. A new pod served v1 at the same Service address. Cleanup removed the test Service and Deployment.
 - No core exercise remains. The archived exercises are optional and unverified. Inspect existing resources before repeating any setup.
 
+## Park and restart
+
+- Use `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh status` on the host before resuming. Use `park` or `start` as needed. Save work before stopping guests.
+- The lifecycle command expects the completed single-instance lab. Leave the bare-metal target off and available. Keep the existing guest definitions, disks, SSH access and private configuration.
+- On timeout, check status before retrying. Do not rebuild to resume. The lifecycle commands passed simulated checks. Live execution remains unverified.
+
 ## Lessons for a repeat run
 
 - **Kolla** — Restore `ANSIBLE_COLLECTIONS_PATH` for the bundled collections in each new shell. Use `--use-test-images` only for prechecks. Verify both IPA checksums.
@@ -33,6 +39,7 @@
 - [network-fixes-cloud-lab](https://github.com/labonsky/network-fixes-cloud-lab) — MAC naming, 10 GbE support, active-backup bonding and recovery.
 - [bios-cloud-lab](https://github.com/labonsky/bios-cloud-lab) — firmware settings for virtualization.
 - [virtualization-cloud-lab](https://github.com/labonsky/virtualization-cloud-lab) — KVM, libvirt and guest SSH key setup.
+- [lifecycle-cloud-lab](https://github.com/labonsky/lifecycle-cloud-lab) — park, start and inspect the completed lab.
 - [cloud-lab](https://github.com/labonsky/cloud-lab) — OpenStack, operations, bare metal, then Kubernetes.
 - [handover-cloud-lab](https://github.com/labonsky/handover-cloud-lab) — replace this handover each session. Git retains prior versions.
 
