@@ -4,7 +4,7 @@
 
 - [Project 1](https://github.com/labonsky/cloud-lab/blob/main/docs/01-openstack.md) is complete. The Debian serial login prompt confirmed the first instance boot.
 - [Project 2](https://github.com/labonsky/cloud-lab/blob/main/docs/02-operations.md) is complete. Scheduling recovered, the replacement passed the guest check and Terraform reported no drift. Cleanup removed only the test instance. The Horizon instance remained ACTIVE.
-- Begin [Project 3](https://github.com/labonsky/cloud-lab/blob/main/docs/03-ironic.md) with Ironic, Redfish and PXE. Keep the existing deployment. No Project 3 changes have been verified.
+- Continue [Project 3](https://github.com/labonsky/cloud-lab/blob/main/docs/03-ironic.md) with Ironic, Redfish and PXE. Keep the existing deployment. Both IPA checksums passed and the Ironic configuration is staged. Kolla prechecks passed with the bundled collection path and `--use-test-images`. Restore the guide’s export in each new shell. Next run the deployment without the precheck flag.
 
 ## Documentation workflow
 
