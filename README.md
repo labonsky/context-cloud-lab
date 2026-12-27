@@ -24,9 +24,10 @@
 
 ## Local inference
 
-- [Basalt PR #1](https://github.com/labonsky/basalt-cloud-lab/pull/1) merged as `49bee54`. Six simulations passed. Installation, model loading, chat from a second device and shutdown still need live verification.
-- Park the cloud lab before starting DeepSeek. From the Basalt checkout, run `python3 basalt.py install` once, then `python3 basalt.py start`. Keep the console key private.
-- Run `python3 basalt.py stop` before restarting the guests. Check that GPU memory is released and other Tailscale Serve rules still work.
+- **Verified 27 December 2026** — [Basalt v0.11.0 results](https://github.com/labonsky/basalt-cloud-lab#verified-results) at launcher `ff19b1c`. Installation, SHA-256 verification, DeepSeek loading, Tailscale chat and stop/start passed.
+- Keep split mode, direct NVMe reads, one request and automatic workers (15). Split beat peer and single GPU at 3,600 MT/s. Raising memory speed to 6,000 MT/s improved generation by 30–37% with 15 workers. Conversation reached 67.5 tokens/s and code 76.2 tokens/s.
+- A 197K-token prompt passed recall. The full 1M context remains untested. In a separate prompt test, 1,500 new tokens averaged 3.19 s to first token. PCIe transfers account for a roughly 2 s lower bound. The remaining delay is unresolved.
+- Park the cloud lab before inference. From the Basalt checkout, run `python3 basalt.py start`. Keep the console key private. Run `python3 basalt.py stop` before restarting the guests.
 
 ## Lessons for a repeat run
 
