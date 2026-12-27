@@ -15,8 +15,8 @@
 - The lifecycle command expects the completed single-instance lab. Leave the bare-metal target off and available. Keep the existing guest definitions, disks, SSH access and private configuration.
 - After a transition, inspect PASS/WARN/FAIL. Repeat `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh verify start` or use `verify park` for an offline check. [Verification and recovery](https://labonsky.com/infrastructure/virtualization#verify-the-lab-state) explains the exit codes and resource measurements.
 - On timeout, inspect the current state before retrying. Do not rebuild to resume. [Lifecycle #4](https://github.com/labonsky/lifecycle-cloud-lab/pull/4) checks prerequisites before calling OpenStack and identifies skipped checks.
-- **Verified** — [Cloud #26](https://github.com/labonsky/cloud-lab/pull/26) passed a graceful park and unassisted start on an existing installation. This run predates [lifecycle #4](https://github.com/labonsky/lifecycle-cloud-lab/pull/4).
-- **Remaining coverage** — 37 cloud tests and 17 lifecycle tests passed. The new startup checks passed simulations. Record both revisions on the next full cycle. A read-only check alone cannot exercise startup.
+- **Verified** — [Cloud #26](https://github.com/labonsky/cloud-lab/pull/26) passed a graceful park and unassisted start. A second unassisted cycle verified [lifecycle #4](https://github.com/labonsky/lifecycle-cloud-lab/pull/4) at `8629a9b` with `cloud-lab` at `f64169e`.
+- **Results** — Park passed 7 checks and offline verification passed 6. Startup and both follow-up checks each passed 20. No warnings or failures. All 37 cloud and 17 lifecycle unit tests passed. These runs covered graceful shutdown only.
 
 ## Lessons for a repeat run
 
