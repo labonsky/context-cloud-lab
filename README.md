@@ -2,20 +2,11 @@
 
 ## Next session · 27 December 2026
 
-- **Start with a hands-on virtualization walkthrough.** The Debian host and `cloud01` are already operational. Do not recreate the guest or run the OpenStack installer during the walkthrough.
-- Read [the lab rules](https://github.com/labonsky/cloud-lab/blob/main/AGENTS.md), [Virtualization](https://labonsky.com/infrastructure/virtualization) and [the OpenStack service map](https://labonsky.com/infrastructure/openstack). Both guides already exist.
-- First exercise on the host, as the regular user in Fish. Inspect the running guest without changing it.
-
-```fish
-virsh -c qemu:///system dominfo cloud01
-and virsh -c qemu:///system domblklist cloud01 --details
-and virsh -c qemu:///system domiflist cloud01
-```
-
-- Trace AMD-V and nested KVM, QEMU, libvirt and UEFI. Distinguish the IOMMU’s role in device isolation from CPU virtualization.
-- Follow the qcow2 backing chain and cloud-init seed. Trace management and provider NICs through their bridges. Verify guest boot, initialization and KVM access from inside the guest.
-- Compare observations with the published guide. Explain what each check proves and record only verified findings. Keep host and guest commands separate.
-- **Later milestone** — [Project 1](https://github.com/labonsky/cloud-lab/blob/main/docs/01-openstack.md) uses Kolla-Ansible to deploy OpenStack, then Horizon to boot `first-vm`. Skip the guest creation step. OpenStack has not been installed.
+- Continue [Project 1](https://github.com/labonsky/cloud-lab/blob/main/docs/01-openstack.md). The user moved on from virtualization theory to deployment.
+- Kolla deployment and post-deploy ran on the existing VM. Prechecks passed with 106 OK and zero failures. All 35 containers were up, 30 healthy and five without health status.
+- Check the latest user output before continuing. Next unverified step is host CLI setup and compute registration, then the image, flavor, network and first Horizon launch. Resume the host portion of `host/openstack.sh` after the SSH heredoc. Avoid repeating deployment.
+- PRs #13 and #14 fixed the host Python interpreter and lab test-image opt-in. During Galaxy HTTP 503 errors, the guest used Ansible 12.3.0 collections via `ANSIBLE_COLLECTIONS_PATH="$HOME/.ansible/collections:$HOME/kolla-collections"` with the Kolla virtual environment active. This workaround is local.
+- Keep client credentials and raw logs out of Git.
 
 ## Verified host baseline
 
