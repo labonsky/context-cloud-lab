@@ -12,7 +12,8 @@
 
 - Use `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh status` on the host before resuming. Use `park` or `start` as needed. Save work before stopping guests.
 - The lifecycle command expects the completed single-instance lab. Leave the bare-metal target off and available. Keep the existing guest definitions, disks, SSH access and private configuration.
-- On timeout, check status before retrying. Do not rebuild to resume. The lifecycle commands passed simulated checks. Live execution remains unverified.
+- After a transition, inspect PASS/WARN/FAIL. Repeat `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh verify start` or use `verify park` for an offline check. [Verification and recovery](https://labonsky.com/infrastructure/virtualization#verify-the-lab-state) explains the exit codes and resource measurements.
+- On timeout, inspect the current state before retrying. Do not rebuild to resume. Eight verification tests and six simulated lifecycle tests passed. Live execution remains unverified.
 
 ## Lessons for a repeat run
 
