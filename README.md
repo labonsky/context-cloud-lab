@@ -1,10 +1,22 @@
 # handover-cloud-lab
 
-## Next session · 27 December 2026
+## All four projects complete · 27 December 2026
 
 - [Project 1](https://github.com/labonsky/cloud-lab/blob/main/docs/01-openstack.md) is complete. The Debian serial login prompt confirmed the first instance boot.
 - [Project 2](https://github.com/labonsky/cloud-lab/blob/main/docs/02-operations.md) is complete. Scheduling recovered, the replacement passed the guest check and Terraform reported no drift. Cleanup removed only the test instance. The Horizon instance remained ACTIVE.
-- Continue [Project 3](https://github.com/labonsky/cloud-lab/blob/main/docs/03-ironic.md) with Ironic, Redfish and PXE. Keep the existing deployment. For bundled collections, include the directory containing `ansible_collections` in `ANSIBLE_COLLECTIONS_PATH` alongside the defaults in each new shell. Use `--use-test-images` only for prechecks.
+- [Project 3](https://github.com/labonsky/cloud-lab/blob/main/docs/03-ironic.md) passed. Redfish and PXE provisioned Debian. SSH and cloud-init verified the guest. Release returned the node to `available` and preserved the original Horizon instance.
+- [Project 4](https://github.com/labonsky/cloud-lab/blob/main/docs/04-kubernetes.md) passed. The K3s API returned `v1 → v2 → v1`. A new pod served v1 at the same Service address. Cleanup removed the test Service and Deployment.
+- No core exercise remains. The archived exercises are optional and unverified. Inspect existing resources before repeating any setup.
+
+## Lessons for a repeat run
+
+- **Kolla** — Restore `ANSIBLE_COLLECTIONS_PATH` for the bundled collections in each new shell. Use `--use-test-images` only for prechecks. Verify both IPA checksums.
+- **Redfish** — Reapply the temporary provider bridge address after a reboot. Restrict the emulator to the management interface and the trimmed target UUID. Verify exactly one system from the controller. Keep it running through release, then stop it.
+- **Ironic** — Use the system-scoped profile for hardware management. Keep project scope for networking, images and servers. Cleaning can erase the target disk.
+- **Nova** — The first bare-metal request had no Placement candidates. A later check found free custom capacity and the retry succeeded. The cause remains unconfirmed. Verify a matching allocation candidate before retrying.
+- **UEFI** — [Fix #21](https://github.com/labonsky/cloud-lab/pull/21) covers both Debian cloud guests. Repeated reboot events explained the SSH failure. Rebuilding the disposable guest worked and erased its old disk.
+- **K3s** — The first connection was refused. Use bounded retries and verify the response body and stable Service address after each rollout and pod replacement.
+- Resume at the failed step. Check real state after a timeout. Avoid printing generated credentials.
 
 ## Documentation workflow
 
@@ -32,6 +44,5 @@
 - Use one Fish block per exercise when practical. Switch to Bash where specified.
 - Explain changes and rollback first. Discuss architecture changes before implementation.
 - Create guests only as needed. Defer advanced GitOps, offline deployment and monitoring.
-- Prefer squash merges. Avoid timeline estimates.
+- Review and squash-merge changes, verify the default branch and clean up merged branches. Avoid timeline estimates.
 - Record verified lab results in the owning project. Keep credentials, private host details, logs and state out of Git.
-
