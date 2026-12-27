@@ -3,8 +3,8 @@
 ## Next session · 27 December 2026
 
 - [Project 1](https://github.com/labonsky/cloud-lab/blob/main/docs/01-openstack.md) is complete. The Debian serial login prompt confirmed the first instance boot.
-- Continue with [Project 2](https://github.com/labonsky/cloud-lab/blob/main/docs/02-operations.md) for Terraform and scheduling during maintenance.
-- Keep the existing deployment. Review the [OpenStack guide](https://labonsky.com/infrastructure/openstack) for the distinction between instance state and guest readiness.
+- [Project 2](https://github.com/labonsky/cloud-lab/blob/main/docs/02-operations.md) passed through recovery. The replacement passed the guest check and Terraform reported no changes. See the [OpenStack guide](https://labonsky.com/infrastructure/openstack) for the maintenance exercise.
+- Cleanup is pending. Review the destroy plan for the disposable Terraform instance only. Preserve the Horizon instance and the OpenStack deployment.
 
 ## Documentation workflow
 
