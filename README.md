@@ -24,10 +24,8 @@
 
 ## Local inference
 
-- **Verified 27 December 2026** — [Basalt v0.11.0 results](https://github.com/labonsky/basalt-cloud-lab#verified-results) at launcher `ff19b1c`. Installation, SHA-256 verification, DeepSeek loading, Tailscale chat and stop/start passed.
-- Keep split mode, direct NVMe reads, one request and automatic workers (15). Split beat peer and single GPU at 3,600 MT/s. Raising memory speed to 6,000 MT/s improved generation by 30–37% with 15 workers. Conversation reached 67.5 tokens/s and code 76.2 tokens/s.
-- A 197K-token prompt passed recall. The full 1M context remains untested. In a separate prompt test, 1,500 new tokens averaged 3.19 s to first token. PCIe transfers account for a roughly 2 s lower bound. The remaining delay is unresolved.
-- Park the cloud lab before inference. From the Basalt checkout, run `python3 basalt.py start`. Keep the console key private. Run `python3 basalt.py stop` before restarting the guests.
+- [Local AI on Wiki.js](https://labonsky.com/local-ai) contains the [Basalt operating guide](https://labonsky.com/local-ai/basalt) and the [DeepSeek](https://labonsky.com/local-ai/deepseek) and [Mistral](https://labonsky.com/local-ai/mistral) benchmarks.
+- Check the [Basalt handover](basalt.md) for verification status before continuing work.
 
 ## Lessons for a repeat run
 
@@ -48,7 +46,7 @@
 
 ## Repositories
 
-- [basalt-cloud-lab](https://github.com/labonsky/basalt-cloud-lab) — standalone DeepSeek inference on both GPUs, separate from bootstrap.
+- [basalt-cloud-lab](https://github.com/labonsky/basalt-cloud-lab) — standalone DeepSeek and Mistral inference on both GPUs, separate from bootstrap.
 - [check-cloud-lab](https://github.com/labonsky/check-cloud-lab) — read-only host audit. Run `sudo -v` then `./check-cloud-lab.py` as the regular user.
 - [bootstrap-cloud-lab](https://github.com/labonsky/bootstrap-cloud-lab) — host setup, Fish, tools and boot settings.
 - [fancontrol-cloud-lab](https://github.com/labonsky/fancontrol-cloud-lab) — sensors, DKMS and kernel headers.
