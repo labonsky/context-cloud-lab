@@ -22,6 +22,12 @@
 - **Latest run** — `lifecycle-cloud-lab` at `78c366b` with `cloud-lab` at `2697873`. Park passed 7 checks and offline verification passed 6. The baseline, cold start and both follow-up checks each passed 20. No warnings, failures or startup stderr. All 59 unit tests passed.
 - **Coverage** — The live container check passed immediately. Tests and simulations covered delayed readiness. A real proxy failure with this revision, power loss and guest login remain untested.
 
+## Local inference
+
+- [Basalt PR #1](https://github.com/labonsky/basalt-cloud-lab/pull/1) merged as `49bee54`. Six simulations passed. Installation, model loading, chat from a second device and shutdown still need live verification.
+- Park the cloud lab before starting DeepSeek. From the Basalt checkout, run `python3 basalt.py install` once, then `python3 basalt.py start`. Keep the console key private.
+- Run `python3 basalt.py stop` before restarting the guests. Check that GPU memory is released and other Tailscale Serve rules still work.
+
 ## Lessons for a repeat run
 
 - **Host** — Bootstrap and the checker now compare guest SSH key fingerprints. Restore a matching pair before creating a guest. Rebuilding erases its disk.
@@ -41,6 +47,7 @@
 
 ## Repositories
 
+- [basalt-cloud-lab](https://github.com/labonsky/basalt-cloud-lab) — standalone DeepSeek inference on both GPUs, separate from bootstrap.
 - [check-cloud-lab](https://github.com/labonsky/check-cloud-lab) — read-only host audit. Run `sudo -v` then `./check-cloud-lab.py` as the regular user.
 - [bootstrap-cloud-lab](https://github.com/labonsky/bootstrap-cloud-lab) — host setup, Fish, tools and boot settings.
 - [fancontrol-cloud-lab](https://github.com/labonsky/fancontrol-cloud-lab) — sensors, DKMS and kernel headers.
