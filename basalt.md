@@ -62,3 +62,30 @@ A 16K prompt improved from 5.5 to 5.0 s after the RAM change. A 1,500-token foll
 - Both GPUs ran at PCIe 5.0 x8 under load. At 57.7 GB/s combined, moving 115 GB takes at least about 2 s. The remaining delay is unexplained. Transfer estimates carry roughly 10% uncertainty.
 - Keep long documents in the same conversation and send short follow-ups. The 197K test took 50 s to start and its follow-up began in 0.4 s.
 - Every complete JSON object checked passed. Code replies reached the output cap, so their correctness was not verified.
+
+## Mistral 5 Nano benchmarks
+
+27–28 December 2026 · Basalt v0.11.0 · `Mistral-5-Nano-Preview-MXFP4.basalt` · [Complete measurements and methods](https://github.com/labonsky/basalt-cloud-lab#mistral-5-nano-benchmarks)
+
+**Benchmark only.** The launcher still manages DeepSeek exclusively. Mistral has no managed service or Tailscale endpoint. Leave DeepSeek stopped unless explicitly asked to start it.
+
+### Mode selection
+
+All rows use `--kv int8 --spec 4 --max-context 1048576`. The first two rows use `basalt-bench`. The pool results come from a separate server test including queueing and overhead.
+
+| Goal | GPU selection | Result |
+|---|---|---|
+| One text request | `--gpu 0,1 --gpu-mode tensor` | 502 conversation, 485 prose and 2,067 repetitive JSON tokens/s. No image support. |
+| Long input with a short reply | `--gpu 0` | 14,871 and 16,062 prefill tokens/s for the 16K and 64K fixtures. |
+| Aggregate throughput | `--gpu 0,1 --gpu-mode pool`, one slot per GPU | 635 tokens/s with two requests, 634 with four. Two-prompt prefill reached 22,980 tokens/s. |
+| Lower first-token latency at four requests | Pool, two slots per GPU | Median wait fell from 1.51 to 0.44 s. Throughput fell to 557 tokens/s. |
+
+- Tensor led the server test with one request at 491 tokens/s. At two requests, pool with one slot per GPU reached the first token in 0.17 s versus 1.02 s for tensor.
+- Peer alone started with all 14,848 experts on GPU. The planner projects full residency through 712,704 tokens. Tensor started at 98.0% at the 1M limit, with 0.02% of conversation lookups handled by the CPU. Its projected residency at a full 1M is 85.6%. No mode spilled experts to NVMe.
+- At a 1M limit, tensor conversation and prose rates were roughly 7× the earlier DeepSeek rates at 6,000 MT/s. Different scripts limit that comparison. Answer quality was not measured.
+
+### Repeating the tests
+
+- Use the same three configured limits (128K, 256K and 1M), 15 automatic workers, vision off and `--seed 1 -r 3` for single-request comparisons. The longest actual prompt was 59,331 tokens. A 1M limit does not establish full-window performance.
+- Use the separate server test for concurrency. It measured four prompts of 1,000 output tokens each, with three repetitions per setting. Two slots per GPU reduced expert capacity and sometimes sent both requests to one GPU. Pool spreading remains untested.
+- Run long tests in a detached session. An interrupted run failed to restore the prior service. Record the intended service state before testing and verify it afterwards.
