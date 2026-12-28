@@ -44,18 +44,17 @@
 - Wiki.js pulls from `main`. Check the changed text and the relevant menu as a guest. Native navigation automation is enabled. Avoid running the old laptop helper because it overwrites folder menus.
 - Keep credentials, infrastructure identifiers and operational state private.
 
-## Pending work · 28 December 2026
+## Navigation and MCP documentation complete · 28 December 2026
 
-- **[Wiki.js navigation](wiki-sidebar.md)** — Git sync created a section and article automatically. Migrate the existing menus once and verify Local AI. Section deletion still needs a check.
-- **MCP documentation and reproducibility** — Compare the live setup with [mcp-cloud-lab](https://github.com/labonsky/mcp-cloud-lab). Capture missing installation and configuration steps in the owning GitHub repositories. Keep the README short and publish the full guide through the private [wiki repository](https://github.com/labonsky/wiki).
-  - Cover tunnel creation and key permissions, plugin setup and tool refresh, Tailscale tags and SSH rules, unrestricted sudo on both hosts, and the persistent systemd service. Explain who gains root access and how to revoke it.
-  - Document verification, troubleshooting, recovery and rollback. Use placeholders for private values. Verify Git sync, the published article and its navigation as a guest. Link to it from the MCP README.
+- [Navigation migration](wiki-sidebar.md) verified Home, seven sections, Local AI, nested guides and parent routes. Section deletion can leave an empty folder and root item. Check File Manager after removing a section.
+- The scheduled Git pull published the [MCP guide](https://labonsky.com/applications/mcp-cloud-lab) and inserted it under Applications. Guest checks covered the guide and all six updated pages. The [MCP README](https://github.com/labonsky/mcp-cloud-lab/pull/8) links to the guide.
+- Live checks matched the installed server and systemd unit to Git, confirmed readiness and boot enablement and verified local and remote non-interactive sudo. No access changes or reboot were needed. The tailnet example documents the required path. It is not an export of the full policy.
 
 ## ChatGPT Work access
 
 - The local Codex investigation is complete. ChatGPT Work uses the private MCP tunnel and direct Bash for approved administration tasks. No separate local agent is required.
 - A live service restart passed on 28 December 2026. Fresh calls verified readiness, local sudo and remote sudo over Tailscale SSH. Boot enablement was checked without rebooting the host. A request can time out during a restart. Check state before retrying changes.
-- The [MCP repository](https://github.com/labonsky/mcp-cloud-lab) documents the persistent systemd service, permission scope, recovery and rollback. Check the service and tunnel readiness from a separate administrator session if the tool becomes unreachable.
+- The [MCP guide](https://labonsky.com/applications/mcp-cloud-lab) documents the persistent systemd service, permission scope, recovery and rollback. Check the service and tunnel readiness from a separate administrator session if the tool becomes unreachable.
 - Use the connected tool for authorized checks. Confirm the target and use non-interactive sudo only when needed. The earlier tests required no approval prompts. Future prompts depend on the action and current plugin permissions.
 - Keep keys, host identifiers and command output out of Git. Refresh the plugin tools after changing the MCP schema.
 
