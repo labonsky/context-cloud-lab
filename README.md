@@ -41,12 +41,13 @@
 ## Documentation workflow
 
 - Edit public Markdown in the private documentation repository. Preserve front matter and update the UTC modification date.
-- **Publish Wiki.js** on `main` is the only automatic publisher. Scheduled pulls are off. Check the Actions run, then verify the rendered text and menu as a guest. The [publishing guide](https://labonsky.com/applications/wikijs/github-integration) covers setup, section deletion and rollback. Never run the old laptop helper.
+- **Publish Wiki.js** on `main` is the only automatic publisher. Scheduled pulls are off. Check the Actions run, then verify the rendered text and menu as a guest. The [publishing guide](https://labonsky.com/applications/wikijs/github-integration) covers setup, article moves, section deletion and rollback. Never run the old laptop helper.
 - Keep credentials, infrastructure identifiers and operational state private.
 
 ## Navigation and MCP documentation complete · 28 December 2026
 
-- [Slide-down navigation](wiki-sidebar.md) is restored. Actions regenerates one English accordion after sync and deletion cleanup. The separate folder panel is off. Browser and guest checks passed.
+- [Slide-down navigation](wiki-sidebar.md) is restored. Actions rebuilds it after sync and deletion cleanup. The separate folder panel is off.
+- [Article moves](wiki-sidebar.md#article-moves) generate direct redirects and update internal links. Two consecutive moves and deletion passed live checks. Pull the generated commit before moving the same article again.
 - The [MCP guide](https://labonsky.com/applications/mcp-cloud-lab) appears under Applications. Guest checks covered the guide and all six updated pages. The [MCP README](https://github.com/labonsky/mcp-cloud-lab/pull/8) links to the guide.
 - Live checks matched the installed server and systemd unit to Git, confirmed readiness and boot enablement and verified local and remote non-interactive sudo. No access changes or reboot were needed. The tailnet example documents the required path. It is not an export of the full policy.
 

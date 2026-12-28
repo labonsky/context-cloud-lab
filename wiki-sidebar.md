@@ -1,11 +1,19 @@
 # Wiki.js navigation
 
-**28 December 2026 · Shared slide-down sidebar**
+**28 December 2026 · Slide-down sidebar and article moves**
 
 - Clicking a section expands or collapses the articles in place. Seven sections contain 27 child links. The Wiki.js guides appear under Applications. Section indexes are reachable from Home. Legacy paths with explicit forwarding pages stay out of the menu.
 - All public folders inherit the English root. Leave **In this folder**, parent links, folder menu creation, automatic insertion and storage triggers off. Keep the private and asset menus separate. The laptop helper was retired.
 - The [publishing guide](https://labonsky.com/applications/wikijs/github-integration#automatic-navigation) covers setup and recovery. The pre-change backup on the VPS contains navigation settings, menus, inherited IDs, modes and the publisher’s original rules. To restore the hierarchy, pause publishing, restore those settings and menus after reviewing newer changes, and revert the sidebar generation code before resuming.
-- **Rename and move verification** — Wiki PRs #37–41 tested the live Git workflow and guest sidebar in Chromium. A title edit re-sorted the link and preserved the URL and ID. Renaming the file and moving it from Linux to Networking each changed the ID and URL. Each old path returned 404. Update Markdown links and arrange redirects separately. The test article was removed and the original sidebar restored.
+- A title edit re-sorts the label and preserves the page ID and URL. A filename change or move can assign a new ID.
+
+## Article moves
+
+- [Move the Markdown file](https://labonsky.com/applications/wikijs/github-integration#move-an-article) in a pull request. Keep substantial edits separate. Git must recognize the rename at 80% similarity. Wait for the run and update from `main` before the next move.
+- The private repository’s `.github/scripts/redirects.py` maintains native Wiki.js JSON redirects and updates root-relative and same-site links in English Markdown. Check relative paths, labels and index placement separately. Redirects open in the browser and stay out of the sidebar.
+- Actions has full history and `contents: write`. After the first pull, the built-in token pushes one generated commit to `main` if needed. The same run pulls again and verifies the destinations and guest navigation. Wiki.js retains read-only Git access.
+- To reverse a move, move the article back in a pull request. Deleting a destination retires its generated aliases. Review generated diffs before reverting a deletion. Run `python3 .github/scripts/test_redirects.py` for offline checks, including a return to the original path.
+- **Verified** — Wiki PRs #43–47 tested Linux → Networking → Applications on the live site. Chromium opened the final article from both previous URLs. The guest API confirmed direct targets without a chain. Rewritten links preserved queries and fragments. The heading jump worked and a fenced example stayed unchanged. Deletion removed both redirects and both temporary articles. Page content, the seven sections with 27 links and unrelated menus matched the baseline. Guests saw 46 public pages and no private page.
 
 ## Actions-only publishing
 
