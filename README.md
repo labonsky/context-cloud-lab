@@ -47,13 +47,18 @@
 ## Pending work · 28 December 2026
 
 - **[Wiki.js navigation](wiki-sidebar.md)** — Git sync created a section and article automatically. Migrate the existing menus once and verify Local AI. Section deletion still needs a check.
-- **Local Codex integration** — Research how browser-based ChatGPT Work could run commands and verify changes through a Linux workstation on the tailnet. Aim to eliminate copying commands and output between sessions.
-  - Compare [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels), Codex CLI and app-server, [Work Sync](https://help.openai.com/en/articles/20001548-agent-security-and-local-work-sync-in-chatgpt) and simpler alternatives.
-  - Verify ChatGPT Pro and Linux support, whether an existing web chat can connect, and what persists across sessions. Check how a local tool would reach the lab and Wiki.js over Tailscale.
-  - Prefer low maintenance and proportionate homelab safeguards. Discuss the recommendation before implementation. No integration has been selected or installed for this task.
+
+## ChatGPT Work access
+
+- The local Codex investigation is complete. ChatGPT Work uses the private MCP tunnel and direct Bash for approved administration tasks. No separate local agent is required.
+- A live service restart passed on 28 December 2026. Fresh calls verified readiness, local sudo and remote sudo over Tailscale SSH. Boot enablement was checked without rebooting the host. A request can time out during a restart. Check state before retrying changes.
+- The [MCP repository](https://github.com/labonsky/mcp-cloud-lab) documents the persistent systemd service, permission scope, recovery and rollback. Check the service and tunnel readiness from a separate administrator session if the tool becomes unreachable.
+- Use the connected tool for authorized checks. Confirm the target and use non-interactive sudo only when needed. The earlier tests required no approval prompts. Future prompts depend on the action and current plugin permissions.
+- Keep keys, host identifiers and command output out of Git. Refresh the plugin tools after changing the MCP schema.
 
 ## Repositories
 
+- [mcp-cloud-lab](https://github.com/labonsky/mcp-cloud-lab) — private tunnel installation and administration.
 - [basalt-cloud-lab](https://github.com/labonsky/basalt-cloud-lab) — standalone DeepSeek and Mistral inference on both GPUs, separate from bootstrap.
 - [check-cloud-lab](https://github.com/labonsky/check-cloud-lab) — read-only host audit. Run `sudo -v` then `./check-cloud-lab.py` as the regular user.
 - [bootstrap-cloud-lab](https://github.com/labonsky/bootstrap-cloud-lab) — host setup, Fish, tools and boot settings.
