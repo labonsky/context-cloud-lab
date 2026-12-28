@@ -41,12 +41,12 @@
 ## Documentation workflow
 
 - Edit public Markdown in the private documentation repository. Preserve front matter and update the UTC modification date.
-- Wiki.js pulls from `main`. Check the changed text and the relevant menu as a guest. Native navigation automation is enabled. Avoid running the old laptop helper because it overwrites folder menus.
+- Check **Publish Wiki.js** on `main`, then verify the rendered text and menu as a guest. The [publishing guide](https://labonsky.com/applications/wikijs/github-integration) covers setup, section deletion and rollback. Never run the old laptop helper.
 - Keep credentials, infrastructure identifiers and operational state private.
 
 ## Navigation and MCP documentation complete · 28 December 2026
 
-- [Navigation migration](wiki-sidebar.md) verified Home, seven sections, Local AI, nested guides and parent routes. Section deletion can leave an empty folder and root item. Check File Manager after removing a section.
+- [Navigation migration](wiki-sidebar.md) verified Home, seven sections, Local AI, nested guides and parent routes. GitHub Actions now checks for a leftover section page and removes the empty folder. Native navigation removes the menu entry. The live deletion and retry tests passed.
 - The scheduled Git pull published the [MCP guide](https://labonsky.com/applications/mcp-cloud-lab) and inserted it under Applications. Guest checks covered the guide and all six updated pages. The [MCP README](https://github.com/labonsky/mcp-cloud-lab/pull/8) links to the guide.
 - Live checks matched the installed server and systemd unit to Git, confirmed readiness and boot enablement and verified local and remote non-interactive sudo. No access changes or reboot were needed. The tailnet example documents the required path. It is not an export of the full policy.
 
