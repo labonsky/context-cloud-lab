@@ -2,9 +2,10 @@
 
 **28 December 2026 · Shared slide-down sidebar**
 
-- Clicking a section expands or collapses the articles in place. Seven sections contain 27 child links. The Wiki.js guides appear under Applications. Section indexes are reachable from Home. Moved URLs still work but stay out of the menu.
+- Clicking a section expands or collapses the articles in place. Seven sections contain 27 child links. The Wiki.js guides appear under Applications. Section indexes are reachable from Home. Legacy paths with explicit forwarding pages stay out of the menu.
 - All public folders inherit the English root. Leave **In this folder**, parent links, folder menu creation, automatic insertion and storage triggers off. Keep the private and asset menus separate. The laptop helper was retired.
 - The [publishing guide](https://labonsky.com/applications/wikijs/github-integration#automatic-navigation) covers setup and recovery. The pre-change backup on the VPS contains navigation settings, menus, inherited IDs, modes and the publisher’s original rules. To restore the hierarchy, pause publishing, restore those settings and menus after reviewing newer changes, and revert the sidebar generation code before resuming.
+- **Rename and move verification** — Wiki PRs #37–41 tested the live Git workflow and guest sidebar in Chromium. A title edit re-sorted the link and preserved the URL and ID. Renaming the file and moving it from Linux to Networking each changed the ID and URL. Each old path returned 404. Update Markdown links and arrange redirects separately. The test article was removed and the original sidebar restored.
 
 ## Actions-only publishing
 
