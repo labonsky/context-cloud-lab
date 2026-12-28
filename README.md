@@ -47,8 +47,8 @@
 ## Navigation and MCP documentation complete · 28 December 2026
 
 - [Section discovery](wiki-sidebar.md#section-discovery) updates Home and the sidebar together. Keep the overview and child IDs when moving a section. Move or delete the overview and directory in the same PR.
-- [Slide-down navigation](wiki-sidebar.md) is restored. Actions rebuilds it after sync and deletion cleanup. The separate folder panel is off.
-- [Article indexes](wiki-sidebar.md#article-indexes) update automatically on Home and every [nested overview](wiki-sidebar.md#nested-sections). The sidebar keeps its top-level slide-down groups. Preserve the marked regions when editing surrounding content.
+- [Recursive sidebar menus](wiki-sidebar.md#recursive-sidebar-menus) expand in place. Actions rebuilds the guest links after sync and cleanup. The Wiki.js theme groups them by path. The separate folder panel stays off.
+- [Article indexes](wiki-sidebar.md#article-indexes) update automatically on Home and every [nested overview](wiki-sidebar.md#nested-sections). Preserve the marked regions when editing surrounding content.
 - [Article moves](wiki-sidebar.md#article-moves) use permanent IDs on all 46 public pages. Keep `articleId` across rewrites and moves. Back-to-back moves, redirects, link updates and deletion passed live checks.
 - The [MCP guide](https://labonsky.com/applications/mcp-cloud-lab) appears under Applications. Guest checks covered the guide and all six updated pages. The [MCP README](https://github.com/labonsky/mcp-cloud-lab/pull/8) links to the guide.
 - Live checks matched the installed server and systemd unit to Git, confirmed readiness and boot enablement and verified local and remote non-interactive sudo. No access changes or reboot were needed. The tailnet example documents the required path. It is not an export of the full policy.
