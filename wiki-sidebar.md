@@ -1,11 +1,18 @@
 # Wiki.js navigation
 
-**28 December 2026 · Slide-down sidebar and article moves**
+**28 December 2026 · Recursive sidebar and article moves**
 
-- Clicking a section expands or collapses the articles in place. Seven sections contain 27 child links. The Wiki.js guides appear under Applications. Section indexes are reachable from Home. Legacy paths with explicit forwarding pages stay out of the menu.
+- Clicking a section expands or collapses the articles in place. Seven sections contain 27 child links. Expand **Applications → Wiki.js on a small VPS** for the overview and six guides. Top-level section indexes are reachable from Home. Legacy paths with explicit forwarding pages stay out of the menu.
 - All public folders inherit the English root. Leave **In this folder**, parent links, folder menu creation, automatic insertion and storage triggers off. Keep the private and asset menus separate. The laptop helper was retired.
 - The [publishing guide](https://labonsky.com/applications/wikijs/github-integration#automatic-navigation) covers setup and recovery. The pre-change backup on the VPS contains navigation settings, menus, inherited IDs, modes and the publisher’s original rules. To restore the hierarchy, pause publishing, restore those settings and menus after reviewing newer changes, and revert the sidebar generation code before resuming.
 - A title edit re-sorts the label and preserves the page ID and URL. A move can change the Wiki.js page ID. The article UUID stays the same.
+
+## Recursive sidebar menus
+
+- [Wiki PR #74](https://github.com/labonsky/wiki/pull/74) adds `.github/theme/sidebar.html`. The site’s **Body HTML Injection** field holds the reviewed block. Actions still publishes the native shared menu. The publisher requires no additional permissions or scheduled pulls.
+- The theme groups existing links under the nearest listed overview. Click a nested heading to toggle it or choose **Overview** to visit the page. Links without descendants stay clickable. A direct article URL expands its ancestors.
+- [Installation and rollback](https://labonsky.com/applications/wikijs/github-integration#recursive-sidebar-menus) — deploy theme code once per revision. After a Wiki.js upgrade check the drawer markup and retest signed out. To restore the native single-level groups, remove only the marked `lab:recursive-sidebar` block and reload. Keep Actions enabled.
+- **Verified** — Wiki PRs #75–78 added, renamed, moved and deleted a subtree with two overviews and one article. Signed-out Chromium checked four levels of expansion under Applications, the move to Hardware, links and cleanup. Mobile layout, reduced motion, keyboard controls, direct loads and browser history passed. The six old paths went straight to their destinations after the move. After deletion all nine temporary page IDs returned 404 and the original indexes and menu matched the baseline.
 
 ## Section discovery
 
@@ -18,7 +25,7 @@
 ## Nested sections
 
 - [Recursive index generation](https://labonsky.com/applications/wikijs/github-integration#nested-sections) follows the Markdown paths on `main`. An overview and its matching folder form a subsection at any depth. Each published overview lists all descendants, with direct children first. A missing overview creates no placeholder or broken link.
-- The sidebar stays one level deep. Opening a top-level group reveals all of its descendants. The publisher continues fetching the Wiki.js tree at each ten-level API boundary. A truncated listing stops cleanup.
+- The publisher continues fetching the Wiki.js tree at each ten-level API boundary. A truncated listing stops cleanup.
 - New subsections use lists. `.github/indexes.json` selects the two-column table for the Wiki.js overview by UUID. Use the complete section path in paired index markers to position a list between custom blocks. Keep introductions, footers and comparisons outside them.
 - To rename, move or restore a branch, keep the overview and matching directory together and preserve each ID. To reverse a move, move both back. To reverse a deletion, restore the original files from Git.
 - **Live checks** — Wiki PRs #68–72 added two nested overviews and a leaf under Applications → Wiki.js, changed the branch title and path, moved the subtree to Hardware and deleted it. Chromium followed the generated links and expanded and collapsed the original slide-down groups. Guest checks verified the custom footer, handwritten text, ancestor indexes and six direct redirects. All nine temporary page IDs returned 404 after cleanup. The original nine index bodies, editorial ordering and sidebar matched the baseline.
