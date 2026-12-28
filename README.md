@@ -41,8 +41,16 @@
 ## Documentation workflow
 
 - Edit public Markdown in the private documentation repository. Preserve front matter and update the UTC modification date.
-- Wiki.js pulls from main. Check a changed sentence as a guest after the pull. Body edits need no sidebar refresh. Before adding, moving, deleting or retitling pages, update the local helper while preserving its settings. Follow the [sidebar guide](https://labonsky.com/applications/wikijs/github-integration#refresh-the-sidebar).
+- Wiki.js pulls from `main`. Check the changed text and the relevant menu as a guest. Native navigation automation is enabled. Avoid running the old laptop helper because it overwrites folder menus.
 - Keep credentials, infrastructure identifiers and operational state private.
+
+## Pending work · 28 December 2026
+
+- **[Wiki.js navigation](wiki-sidebar.md)** — Git sync created a section and article automatically. Migrate the existing menus once and verify Local AI. Section deletion still needs a check.
+- **Local Codex integration** — Research how browser-based ChatGPT Work could run commands and verify changes through a Linux workstation on the tailnet. Aim to eliminate copying commands and output between sessions.
+  - Compare [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels), Codex CLI and app-server, [Work Sync](https://help.openai.com/en/articles/20001548-agent-security-and-local-work-sync-in-chatgpt) and simpler alternatives.
+  - Verify ChatGPT Pro and Linux support, whether an existing web chat can connect, and what persists across sessions. Check how a local tool would reach the lab and Wiki.js over Tailscale.
+  - Prefer low maintenance and proportionate homelab safeguards. Discuss the recommendation before implementation. No integration has been selected or installed for this task.
 
 ## Repositories
 
