@@ -46,7 +46,7 @@
 
 ## Navigation and MCP documentation complete · 28 December 2026
 
-- [Navigation migration](wiki-sidebar.md) verified Home, seven sections, Local AI, nested guides and parent routes. GitHub Actions now checks for a leftover section page and removes the empty folder. Native navigation removes the menu entry. The live deletion and retry tests passed.
+- [Slide-down navigation](wiki-sidebar.md) is restored. Actions regenerates one English accordion after sync and deletion cleanup. The separate folder panel is off. Browser and guest checks passed.
 - The [MCP guide](https://labonsky.com/applications/mcp-cloud-lab) appears under Applications. Guest checks covered the guide and all six updated pages. The [MCP README](https://github.com/labonsky/mcp-cloud-lab/pull/8) links to the guide.
 - Live checks matched the installed server and systemd unit to Git, confirmed readiness and boot enablement and verified local and remote non-interactive sudo. No access changes or reboot were needed. The tailnet example documents the required path. It is not an export of the full policy.
 
