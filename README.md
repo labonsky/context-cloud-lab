@@ -44,9 +44,10 @@
 - **Publish Wiki.js** on `main` is the only automatic publisher. Scheduled pulls are off. Check the Actions run, then verify the rendered text and menu as a guest. The [publishing guide](https://labonsky.com/applications/wikijs/github-integration) covers setup, article moves, section deletion and rollback. Never run the old laptop helper.
 - Keep credentials, infrastructure identifiers and operational state private.
 
-## Navigation and MCP documentation complete · 28 December 2026
+## Wiki.js and MCP · 28 December 2026
 
-- [Section discovery](wiki-sidebar.md#section-discovery) updates Home and the sidebar together. Keep the overview and child IDs when moving a section. Move or delete the overview and directory in the same PR.
+- [Wiki.js 3.13.0](wiki-sidebar.md#maintenance-and-recovery) is live. The pre-upgrade database restore passed. Git uses SHA-256 on fresh checkouts. Actions validates the full guest page set and article sources before replacing navigation. Keep Home published and restricted content out of the public tree.
+- [Section discovery](wiki-sidebar.md#section-discovery) updates Home and the sidebar together. Keep the overview and child IDs when moving a section. Move a section with its directory. Deleting only the overview keeps the children.
 - [Recursive sidebar menus](wiki-sidebar.md#recursive-sidebar-menus) expand in place. Actions rebuilds the guest links after sync and cleanup. The Wiki.js theme groups them by path. The separate folder panel stays off.
 - [Article indexes](wiki-sidebar.md#article-indexes) update automatically on Home and every [nested overview](wiki-sidebar.md#nested-sections). Preserve the marked regions when editing surrounding content.
 - [Article moves](wiki-sidebar.md#article-moves) use permanent IDs on all 46 public pages. Keep `articleId` across rewrites and moves. Back-to-back moves, redirects, link updates and deletion passed live checks.
