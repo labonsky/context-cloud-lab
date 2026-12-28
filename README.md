@@ -47,6 +47,9 @@
 ## Pending work · 28 December 2026
 
 - **[Wiki.js navigation](wiki-sidebar.md)** — Git sync created a section and article automatically. Migrate the existing menus once and verify Local AI. Section deletion still needs a check.
+- **MCP documentation and reproducibility** — Compare the live setup with [mcp-cloud-lab](https://github.com/labonsky/mcp-cloud-lab). Capture missing installation and configuration steps in the owning GitHub repositories. Keep the README short and publish the full guide through the private [wiki repository](https://github.com/labonsky/wiki).
+  - Cover tunnel creation and key permissions, plugin setup and tool refresh, Tailscale tags and SSH rules, unrestricted sudo on both hosts, and the persistent systemd service. Explain who gains root access and how to revoke it.
+  - Document verification, troubleshooting, recovery and rollback. Use placeholders for private values. Verify Git sync, the published article and its navigation as a guest. Link to it from the MCP README.
 
 ## ChatGPT Work access
 
