@@ -84,12 +84,13 @@ printf '%s\n' '/usage' | ~/.local/bin/claude -p --tools "" --strict-mcp-config \
 
 - Read the session, weekly and any model-specific percentages **used** and reset times. If the rows are missing, check plain `/usage` or report unknown. Keep live figures out of Git.
 - Fit the task to the tightest applicable limit. Send only essential context, request a concise answer and avoid repeated calls. If capacity is low, narrow the task or finish locally. If exhausted, report the reset time and skip retries. Never enable paid usage without approval.
-- Include the starting figures and the usage instruction below in **every task prompt**. Request `--output-format json` for both research and implementation. For web research, replace the first two strings and run outside a checkout.
+- Use `--effort medium` for routine tasks and `--effort high` for harder work such as upgrades or diagnosis when the plan allows. Set it per call. Check the saved model preference before assuming a default. Leave interactive settings unchanged.
+- Include the starting figures and the usage instruction below in **every task prompt**. Use `--output-format json` for both research and implementation. For `--output-format stream-json --verbose`, read the final `result` event. For web research, replace the first two strings and run outside a checkout.
 
 ```bash
 printf '%s\n' 'Your research question' 'Starting plan usage: <used percentages and resets>' \
   'Conserve the available allowance. If a limit is close, stop at a safe point and list unfinished work. End with a brief usage report covering tokens used, plan usage, resets and warnings. Label starting figures and mark anything you cannot measure as unknown. Do not guess.' |
-  ~/.local/bin/claude -p --output-format json \
+  ~/.local/bin/claude -p --effort medium --output-format json \
     --tools WebSearch,WebFetch --allowedTools WebSearch,WebFetch \
     --strict-mcp-config --disable-slash-commands --permission-mode dontAsk |
   jq '{is_error, result, modelUsage}'
@@ -101,7 +102,7 @@ printf '%s\n' 'Your research question' 'Starting plan usage: <used percentages a
 
 ### Delegate implementation to Claude
 
-- For work the user has authorized, such as a Basalt upgrade, you can call `claude -p` through MCP. Record the starting state, define the scope and enable only the tools needed for the task.
+- For work the user has authorized, you can call `claude -p` through MCP. [Basalt v0.12.0](basalt.md) was installed and tested using this workflow with `--effort high`. Record the starting state, define the scope and enable only the tools needed for the task.
 - Require Claude to finish with a report covering files and systems changed, tests and results, skipped or failed steps, remaining risks, rollback instructions and usage.
 - After Claude finishes, independently audit its report against the original request. Review the full diff, check the live system against the starting state and rerun relevant checks. Look for unreported changes and missing work.
 - Complete the audit before merging or declaring success. Tell the user what you verified and flag any unresolved discrepancies.
