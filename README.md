@@ -25,6 +25,7 @@
 ## Local inference
 
 - [Local AI on Wiki.js](https://labonsky.com/local-ai) contains the [Basalt operating guide](https://labonsky.com/local-ai/basalt) and the [DeepSeek](https://labonsky.com/local-ai/deepseek) and [Mistral](https://labonsky.com/local-ai/mistral) benchmarks.
+- [Model library](https://labonsky.com/local-ai/model-library) is live over tailnet HTTPS on port `28443`. It stays online while inference is stopped. Use the private DNS name from `sudo tailscale serve status`.
 - Check the [Basalt handover](basalt.md) for verification status before continuing work.
 
 ## Lessons for a repeat run
@@ -51,7 +52,7 @@
 - [Section discovery](wiki-sidebar.md#section-discovery) updates Home and the sidebar together. Keep the overview and child IDs when moving a section. Move a section with its directory. Deleting only the overview keeps the children.
 - [Recursive sidebar menus](wiki-sidebar.md#recursive-sidebar-menus) expand in place. Actions rebuilds the guest links after sync and cleanup. The Wiki.js theme groups them by path. The separate folder panel stays off.
 - [Article indexes](wiki-sidebar.md#article-indexes) update automatically on Home and every [nested overview](wiki-sidebar.md#nested-sections). Preserve the marked regions when editing surrounding content.
-- [Article moves](wiki-sidebar.md#article-moves) use permanent IDs on all 46 public pages. Keep `articleId` across rewrites and moves. Back-to-back moves, redirects, link updates and deletion passed live checks.
+- [Article moves](wiki-sidebar.md#article-moves) use permanent IDs on all 47 public pages. Keep `articleId` across rewrites and moves. Back-to-back moves, redirects, link updates and deletion passed live checks.
 - The [MCP guide](https://labonsky.com/applications/mcp-cloud-lab) appears under Applications. Guest checks covered the guide and all six updated pages. The [MCP README](https://github.com/labonsky/mcp-cloud-lab/pull/8) links to the guide.
 - Live checks matched the installed server and systemd unit to Git, confirmed readiness and boot enablement and verified local and remote non-interactive sudo. No access changes or reboot were needed. The tailnet example documents the required path. It is not an export of the full policy.
 
@@ -68,6 +69,7 @@
 - [mcp-cloud-lab](https://github.com/labonsky/mcp-cloud-lab) — private tunnel installation and administration.
 - [basalt-cloud-lab](https://github.com/labonsky/basalt-cloud-lab) — standalone DeepSeek and Mistral inference on both GPUs, separate from bootstrap.
 - [check-cloud-lab](https://github.com/labonsky/check-cloud-lab) — read-only host audit. Run `sudo -v` then `./check-cloud-lab.py` as the regular user.
+- [models-cloud-lab](https://github.com/labonsky/models-cloud-lab) — read-only dashboard, installed by bootstrap and verified by the host checker.
 - [bootstrap-cloud-lab](https://github.com/labonsky/bootstrap-cloud-lab) — host setup, Fish, tools and boot settings.
 - [fancontrol-cloud-lab](https://github.com/labonsky/fancontrol-cloud-lab) — sensors, DKMS and kernel headers.
 - [nvidia-cloud-lab](https://github.com/labonsky/nvidia-cloud-lab) — NVIDIA driver, CUDA Toolkit and boot-time GPU limits.

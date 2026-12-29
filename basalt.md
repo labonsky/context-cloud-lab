@@ -9,5 +9,12 @@
 - If native MXFP4 is required, prefer split for throughput. Peer mode reduced spill but slowed generation. Verify placement after startup. The planner predicted zero spill, yet both peer starts left experts on NVMe.
 - **28 December 2026** — STQ split was restored with 1M context and direct Engram reads. Authenticated health and inference checks passed locally and via the Tailscale address from the lab host.
 - Check live status before switching models or starting cloud guests. Run one model at a time.
+- **29 December 2026** — Both launcher profiles started in separate runs. Mistral answered an authenticated local chat request. The benchmarks predate the launcher. Remote Mistral chat from a second device remains unverified.
 
-The Mistral benchmark runs predate the dual-model launcher. A live Mistral launch and remote chat through that launcher remain unverified.
+## Model library · 29 December 2026
+
+- [Operating guide and rollback](https://labonsky.com/local-ai/model-library) · [Dashboard #1](https://github.com/labonsky/models-cloud-lab/pull/1) · [Bootstrap #22](https://github.com/labonsky/bootstrap-cloud-lab/pull/22) · [Host checker #3](https://github.com/labonsky/check-cloud-lab/pull/3)
+- `models-cloud-lab.service` is enabled. Tailscale Serve proxies persistent HTTPS 28443 to the loopback HTTP service on the same port. The model directory is mounted read-only and the API key is outside the mount. No Funnel or policy changes.
+- The lab host verified trusted HTTPS and matched 38 primary weight files across 29 model cards and 36 variants. Mistral MXFP4 → idle → DeepSeek STQ 3.250 → idle displayed correctly. Native DeepSeek MXFP4 stayed on the same card and remained unmarked. Chromium replayed the served assets and responses at four widths.
+- The effective policy allows FW13 on TCP 28443. The VPS is restricted to SSH. No browser check from FW13 was performed. Both GPUs returned to idle and the guests stayed parked.
+- The 13 dashboard tests and the pinned bootstrap installer passed. The host checker passed all 113 checks after accepting btop’s lowercase booleans. Boot enablement was verified without a reboot. For future releases update the installer pin, installer digest, bootstrap README checksum and checker baseline together.
