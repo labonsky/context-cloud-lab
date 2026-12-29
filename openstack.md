@@ -27,7 +27,7 @@ Use the matching read-only check after the job exits, or to confirm an existing 
 | Parked | `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh verify park` |
 | Running | `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh verify start` |
 
-On timeout, inspect the job and state before any retry. Follow [verification and recovery](https://labonsky.com/infrastructure/virtualization#verify-the-lab-state). Do not rebuild, force off a VM or rerun deployment to resume. Never print generated credentials.
+On timeout, inspect the job and state before any retry. Follow [verification and recovery](https://labonsky.com/infrastructure/cloud-lab/virtualization#verify-the-lab-state). Do not rebuild, force off a VM or rerun deployment to resume. Never print generated credentials.
 
 ## Troubleshooting and repeat runs
 
