@@ -13,8 +13,8 @@
 
 ## Model library · 29 December 2026
 
-- [Operating guide and rollback](https://labonsky.com/local-ai/model-library) · [Dashboard #4](https://github.com/labonsky/models-cloud-lab/pull/4) · [Bootstrap #25](https://github.com/labonsky/bootstrap-cloud-lab/pull/25) · [Host checker #6](https://github.com/labonsky/check-cloud-lab/pull/6)
-- The grid defaults to largest first. **Model family** groups the whole library or isolates one family. Gemma includes TranslateGemma. Unrecognized model labels stay separate. Browser storage remembers the search, filters and sort order.
+- [Operating guide and rollback](https://labonsky.com/local-ai/model-library) · [Dashboard #5](https://github.com/labonsky/models-cloud-lab/pull/5) · [Bootstrap #26](https://github.com/labonsky/bootstrap-cloud-lab/pull/26) · [Host checker #7](https://github.com/labonsky/check-cloud-lab/pull/7)
+- The library defaults to **Group by family** and **Largest first**. Each block sums all matching variant sizes. Choose **Individual models** to compare models across families. Gemma includes TranslateGemma. Unrecognized model labels stay separate. Browser storage remembers the search, filters and sort order.
 - Chromium replayed the HTTPS responses at five widths. All nine family blocks, variant-level filtering, totals, load status, file expansion, sorting, reload and recovery passed. The Gemma block contained six models and seven variants totaling 84.47 GiB.
 - `models-cloud-lab.service` is enabled. Tailscale Serve proxies persistent HTTPS 28443 to the loopback HTTP service on the same port. The model directory is mounted read-only and the API key is outside the mount. No Funnel or policy changes.
 - The lab host verified trusted HTTPS and matched 38 primary weight files across 29 model cards and 36 variants. Mistral MXFP4 → idle → DeepSeek STQ 3.250 → idle displayed correctly. Native DeepSeek MXFP4 stayed on the same card and remained unmarked.
