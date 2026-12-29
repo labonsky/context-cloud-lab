@@ -15,7 +15,6 @@
 
 - Check live state before acting on dated results. Follow [AGENTS.md](https://github.com/labonsky/cloud-lab/blob/main/AGENTS.md). For lab exercises, work only on the lab host and its guests.
 - Keep one Debian machine, one configuration and one installation path.
-- Use one Fish block per exercise when practical. Switch to Bash where specified.
 - Explain changes and rollback first. Discuss architecture changes before implementation. Avoid timeline estimates.
 - Review and squash-merge changes, verify the default branch and delete the merged feature branch.
 - Record verified results in the owning project. Update the relevant context document with decisions, results and open work. Preserve guidance that still applies. Git retains earlier versions.
