@@ -4,6 +4,7 @@ This [shared context](https://github.com/labonsky/context-cloud-lab) is for Chat
 
 | Task | Context |
 |---|---|
+| **Run LAB audit** · All repositories, documentation and live state with Claude Code and Gemini Neon High | [LAB audit](audit.md) |
 | ChatGPT Work access, MCP or remote administration | [MCP access](mcp.md) |
 | Debian setup, hardware, networking, installer pins or host checks | [LAB host](host.md) |
 | OpenStack, Kolla, Terraform, Ironic, K3s or the cloud lab lifecycle | [OpenStack lab](openstack.md) |
@@ -15,7 +16,7 @@ This [shared context](https://github.com/labonsky/context-cloud-lab) is for Chat
 ## Working rules
 
 - Keep research, advice and reviews read-only. For authorized changes, use GitHub for source and MCP for live work. Run routine commands, inspect the output and verify the result yourself.
-- For substantial maintenance and cross-repository reviews, default to an independent, read-only [Claude Code audit](claude-code.md#independent-audits) with `--effort high`. Skip the audit for routine changes.
+- For **Run LAB audit**, use [both reviewers](audit.md). For other substantial maintenance and cross-repository reviews, default to an independent, read-only [Claude Code audit](claude-code.md#independent-audits) with `--effort high`. Skip the audit for routine changes.
 - Check the target, live state and relevant repository instructions first. Preserve existing work. Keep one Debian LAB host, one configuration and one installation path.
 - Explain changes and rollback briefly before acting. Pause for major architecture decisions, destructive changes or unresolved risks. If only the user can run a command, give one copyable block and wait for the result.
 - For repository changes, work on a branch. Test and review the diff, open a PR and squash-merge when ready. Verify the default branch and any deployment. Delete the merged feature branch after checking it has no newer work.
