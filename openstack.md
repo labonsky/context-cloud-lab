@@ -1,43 +1,45 @@
 # OpenStack lab context
 
-[Shared LAB context](README.md) · [Cloud lab](https://github.com/labonsky/cloud-lab) · [Lifecycle commands](https://github.com/labonsky/lifecycle-cloud-lab)
+[Shared LAB context](README.md) · [MCP access](mcp.md) · [Cloud lab](https://github.com/labonsky/cloud-lab) · [Lifecycle commands](https://github.com/labonsky/lifecycle-cloud-lab)
 
-All four core projects are complete. Inspect existing resources before repeating any setup and create guests only as needed. The archived exercises are optional and unverified. Defer advanced GitOps, offline deployment and monitoring.
+Manage the existing deployment. Preserve the guests, disks, SSH keys, private configuration and Horizon instance `first-vm`. Apply [cloud-lab/AGENTS.md](https://github.com/labonsky/cloud-lab/blob/main/AGENTS.md) when working in that repository. Its guest and disk protections apply throughout cloud operations.
 
 ## Park and restart
 
-Check the current state on the physical host as the regular libvirt user.
+Check current state on the physical host through MCP as the regular libvirt user. Run the lifecycle script without sudo.
 
-```fish
+```bash
 bash ~/projects/lifecycle-cloud-lab/lifecycle.sh status
 ```
 
-- Replace `status` with `park` or `start` as needed. Save work before stopping guests.
-- Update `cloud-lab` and `lifecycle-cloud-lab` together. Startup reads the provider prefix from the host script and checks the Neutron gateway and bridge port before restoring the address.
-- The lifecycle command expects the completed single-instance lab. Leave the bare-metal target off and available. Keep the existing guest definitions, disks, SSH access and private configuration.
-- After a transition, inspect PASS/WARN/FAIL. Repeat `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh verify start` or use `verify park` for an offline check. [Verification and recovery](https://labonsky.com/infrastructure/virtualization#verify-the-lab-state) explains the exit codes and resource measurements.
-- On timeout, inspect the current state before retrying. Do not rebuild to resume.
+- Check both `cloud-lab` and `lifecycle-cloud-lab` under `~/projects`. Keep them compatible when updating. Inspect local changes before pulling. The scripts share host definitions, private files and virtual environments. After code changes, run `python3 -m unittest` in the affected checkout and verify live behavior separately.
+- Run a power transition only within the authorized task. Check for active work before stopping guests. Stop [Basalt](basalt.md) before starting the cloud. Leave `bm01` off and available to Ironic. Do not bypass ownership, server count or disk checks.
+- For a transition, replace `status` with `park` or `start`. Use a [detached job](mcp.md#long-operations-and-recovery) on LAB that allows the Redfish emulator to outlive the startup script. Monitor the job to completion.
+- `park` stops `first-vm` through Nova, shuts down `cloud01` and `k8s01` gracefully and stops the matching emulator. Lab networks remain up.
+- `start` launches the restricted emulator, `cloud01` and `k8s01`, waits for Kolla, checks the Neutron gateway and `prov0` on `br-ex`, restores the temporary bridge address, starts `first-vm` and checks K3s.
 
-### Lifecycle verification · 27 December 2026
+### Verify the outcome
 
-- Three unassisted cycles verified [persistence](https://github.com/labonsky/cloud-lab/pull/26), [readiness](https://github.com/labonsky/lifecycle-cloud-lab/pull/4) and [PR #6](https://github.com/labonsky/lifecycle-cloud-lab/pull/6). The lifecycle commands are ready for normal use.
-- **Verified revisions** — `lifecycle-cloud-lab` at `78c366b` with `cloud-lab` at `2697873`. Park passed 7 checks and offline verification passed 6. The baseline, cold start and both follow-up checks each passed 20. No warnings, failures or startup stderr. All 59 unit tests passed.
-- **Coverage** — The live container check passed immediately. Tests and simulations covered delayed readiness. A real proxy failure with this revision, power loss and guest login remain untested.
+Use the matching read-only check after the job exits, or to confirm an existing state. Inspect PASS/WARN/FAIL even on exit 0. Exit 1 indicates failure and 2 means invalid arguments.
+
+| Expected state | Run on LAB |
+|---|---|
+| Parked | `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh verify park` |
+| Running | `bash ~/projects/lifecycle-cloud-lab/lifecycle.sh verify start` |
+
+On timeout, inspect the job and state before any retry. Follow [verification and recovery](https://labonsky.com/infrastructure/virtualization#verify-the-lab-state). Do not rebuild, force off a VM or rerun deployment to resume. Never print generated credentials.
 
 ## Troubleshooting and repeat runs
 
-- **Host** — Bootstrap and the checker now compare guest SSH key fingerprints. Restore a matching pair before creating a guest. Rebuilding erases its disk.
-- **Kolla** — For a [Galaxy outage](https://github.com/labonsky/cloud-lab/blob/main/docs/01-openstack.md#galaxy-outage), retry with `host/openstack.sh --bundled-collections`. Restore `ANSIBLE_COLLECTIONS_PATH` in new controller shells. Use `--use-test-images` only for prechecks. Verify both IPA checksums.
-- **Redfish** — Reapply the temporary provider bridge address after a reboot. Restrict the emulator to the management interface and the trimmed target UUID. Verify exactly one system from the controller. Keep it running through release, then stop it.
-- **Ironic** — Use the system-scoped profile for hardware management. Keep project scope for networking, images and servers. Cleaning can erase the target disk.
-- **Nova** — The first bare-metal request had no Placement candidates. A later check found free custom capacity and the retry succeeded. The cause remains unconfirmed. Verify a matching allocation candidate before retrying.
-- **UEFI** — [Fix #21](https://github.com/labonsky/cloud-lab/pull/21) covers both Debian cloud guests. Repeated reboot events explained the SSH failure. Rebuilding the disposable guest worked and erased its old disk.
-- **K3s** — The first connection was refused. Use bounded retries and verify the response body and stable Service address after each rollout and pod replacement.
-- Resume at the failed step. Check real state after a timeout. Avoid printing generated credentials.
+- **Cold start** — Use the last blocked check and controller logs. Check Kolla units, nonlocal binding, the VIP and database listener before retrying. Nova ACTIVE alone cannot establish guest login.
+- **Kolla deployment** — For a [Galaxy outage](https://github.com/labonsky/cloud-lab/blob/main/docs/01-openstack.md#galaxy-outage), the deployment retry uses `host/openstack.sh --bundled-collections`. Restore `ANSIBLE_COLLECTIONS_PATH` in new controller shells. Use `--use-test-images` only for prechecks.
+- **Redfish** — During managed operation, keep the emulator running until `park`. For [standalone provisioning](https://github.com/labonsky/cloud-lab/blob/main/docs/03-ironic.md), check both IPA digests, the temporary bridge address after reboot, the management-only listener and the trimmed UUID allowlist. Verify exactly one system from the controller. Stop only the standalone emulator after release.
+- **Ironic and Nova** — Use system scope for hardware management and project scope for networking, images and servers. Check for a matching Placement candidate before retrying a failed allocation. One transient failure remains unexplained. Cleaning can erase the target disk.
+- **Guest boot** — Verify matching SSH key fingerprints and [UEFI configuration](https://github.com/labonsky/cloud-lab/pull/21). Repeated reboot events explained an earlier SSH failure. Rebuilding erases the guest disk.
+- **K3s** — Allow bounded retries on initial connection refusal. Verify the response body and stable Service address after a rollout or pod replacement.
 
-## Project milestones · 27 December 2026
+## Verification record
 
-1. [OpenStack deployment](https://github.com/labonsky/cloud-lab/blob/main/docs/01-openstack.md) — The Debian serial login prompt confirmed the first instance boot.
-2. [Operations and Terraform](https://github.com/labonsky/cloud-lab/blob/main/docs/02-operations.md) — Scheduling recovered, the replacement passed the guest check and Terraform reported no drift. Cleanup removed only the test instance. The Horizon instance remained ACTIVE.
-3. [Ironic bare metal](https://github.com/labonsky/cloud-lab/blob/main/docs/03-ironic.md) — Redfish and PXE provisioned Debian. SSH and cloud-init verified the guest. Release returned the node to `available` and preserved the original Horizon instance.
-4. [Kubernetes with K3s](https://github.com/labonsky/cloud-lab/blob/main/docs/04-kubernetes.md) — The K3s API returned `v1 → v2 → v1`. A new pod served v1 at the same Service address. Cleanup removed the test Service and Deployment.
+- On 29 December 2026, `status` showed all three guests off and Redfish stopped. The parked state passed six checks with no warnings or failures.
+- On 27 December 2026, three graceful cycles verified [persistence](https://github.com/labonsky/cloud-lab/pull/26), [readiness](https://github.com/labonsky/lifecycle-cloud-lab/pull/4) and [lifecycle #6](https://github.com/labonsky/lifecycle-cloud-lab/pull/6). At `78c366b` with `cloud-lab` at `2697873`, park passed 7 checks, offline verification 6 and the running checks 20 each. All 59 unit tests passed. Delayed readiness was simulated. Power loss, a real proxy failure with this revision and guest login during lifecycle checks remain untested.
+- Deployment and recovery guides cover [OpenStack](https://github.com/labonsky/cloud-lab/blob/main/docs/01-openstack.md), [Terraform](https://github.com/labonsky/cloud-lab/blob/main/docs/02-operations.md), [Ironic](https://github.com/labonsky/cloud-lab/blob/main/docs/03-ironic.md) and [K3s](https://github.com/labonsky/cloud-lab/blob/main/docs/04-kubernetes.md). See the [original verification results](https://github.com/labonsky/context-cloud-lab/blob/785c199298fac88e6a8f50800f36e68acc9f09b85db064448589f12e898f2abf/openstack.md) for the completed work. The archived alternatives remain unverified.

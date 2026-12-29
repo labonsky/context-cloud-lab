@@ -1,17 +1,33 @@
 # MCP access
 
-[Shared LAB context](README.md) · [MCP installation and administration](https://github.com/labonsky/mcp-cloud-lab)
+[Shared LAB context](README.md) · [MCP repository](https://github.com/labonsky/mcp-cloud-lab) · [Setup and recovery](https://labonsky.com/applications/mcp-cloud-lab)
 
 ## ChatGPT Work access
 
-- ChatGPT Work uses the private MCP tunnel and direct Bash for approved administration tasks. No separate local agent is required.
-- Confirm the target. Use non-interactive sudo only when needed. Approval prompts depend on the action and current plugin permissions.
-- The [MCP guide](https://labonsky.com/applications/mcp-cloud-lab) covers the persistent systemd service, permissions, recovery and rollback. Its tailnet example shows only the required path. If the tool becomes unreachable, check the service and tunnel from a separate administrator session.
-- A request can time out during a restart. Check state before retrying changes.
-- Keep keys, host identifiers and command output out of Git. Refresh the plugin tools after changing the MCP schema.
-- Before calling Claude through MCP, read [Claude Code](claude-code.md) for effort, usage and audit requirements.
+- `mcp-cloud-lab` → `run_shell` starts Bash on the **Hetzner VPS**. Use it there for Wiki.js, the dispatch timer and MCP itself. No separate local agent is required.
+- For the **Debian LAB host**, use Tailscale SSH from the VPS as the regular LAB user. Run host checks, libvirt, Basalt and [Claude Code](claude-code.md) there. Resolve `~/projects` inside the remote shell.
+- Each call starts fresh. The VPS working directory and `HOME` are temporary. Variables and directory changes do not persist. Confirm the machine and account before writes. Use `sudo -n` only for operations that need it.
 
-## Verification · 28 December 2026
+## Reach the LAB host
 
-- The installed server and systemd unit matched Git. A live restart passed. Fresh calls verified readiness, local sudo and remote sudo over Tailscale SSH with no approval prompts. Boot enablement was checked without rebooting the host or changing access.
-- The [MCP README](https://github.com/labonsky/mcp-cloud-lab/pull/8) links to the Wiki.js guide under Applications. Guest checks covered the guide and all six updated pages.
+Resolve the intended device from the private Tailscale inventory. Set `lab_user` and `lab_ip` in the same call using the established login and approved tailnet IPv4 address. The VPS administrator account holds the trusted SSH host key for that address. If verification fails, check the destination and key before continuing.
+
+```bash
+sudo -n ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 "$lab_user@$lab_ip" 'bash -s' <<'LAB'
+set -euo pipefail
+hostname
+id -un
+LAB
+```
+
+The quoted delimiter keeps variable expansion on the LAB host. Keep host identifiers, keys and raw output private. For GitHub operations unavailable through the connector, use the authenticated `gh` or Git client on LAB after checking the account, origin and branch. Match the repository’s object format when creating a temporary checkout.
+
+## Long operations and recovery
+
+- `run_shell` allows 30 seconds and 64 KiB of combined output. The server terminates its command group on timeout (124) or overflow (125). Inspect live state before retrying. Remote work may still be running.
+- Start longer jobs on the target, detached from the MCP call. Use a private working directory, capture output and exit status, and poll from subsequent calls. Verify the actual result and remove only your temporary files. For services that must survive the job, see [cloud lifecycle](openstack.md#park-and-restart).
+- If the connection drops during a restart, check the service and tunnel readiness from an independent administrator session. Refresh plugin tools after schema changes. Keep independent access available. The [revocation procedure](https://labonsky.com/applications/mcp-cloud-lab#revoke-access) covers both hosts.
+
+## Verification · 29 December 2026
+
+The VPS service was enabled, active and ready. Strict SSH and non-interactive sudo passed on the established route. A live restart passed on 28 December. Boot enablement was checked without rebooting. [MCP #8](https://github.com/labonsky/mcp-cloud-lab/pull/8) links the recovery guide.

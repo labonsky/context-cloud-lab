@@ -1,106 +1,67 @@
 # Wiki.js context
 
-[Shared LAB context](README.md) · [Private wiki repository](https://github.com/labonsky/wiki) · [Publishing guide](https://labonsky.com/applications/wikijs/github-integration)
+[Shared LAB context](README.md) · [Private wiki repository](https://github.com/labonsky/wiki) · [Publishing guide](https://labonsky.com/applications/wikijs/github-integration) · [MCP access](mcp.md)
 
 ## Documentation workflow
 
-- Edit public English Markdown and attachments in Wiki.js or on the private repository’s `main` branch. [Both directions sync](#two-way-synchronization). Keep Home published. Exclude drafts, private content, operational state and secrets from the public tree.
-- The [Hetzner timer](#hourly-verification) dispatches **Publish Wiki.js** at minute 30 UTC each hour. Relevant pushes and manual runs also sync both ways. GitHub cron is off. Keep the $0 Actions budget with overages blocked. Sync can pause when included compute runs out.
-- Only Actions writes `wiki-live`. Keep Wiki.js on **Pull only** at `0m`. Never reset that branch, edit its verification file, use the retired laptop helper or run Force Sync to settle conflicts.
-- Preserve both versions during a conflict. [Reconcile the affected path](https://labonsky.com/applications/wikijs/github-integration#resolve-a-conflict), rerun the workflow and check the guest page, attachments and sidebar.
-- Keep `articleId` and `dateCreated` on [article moves](#article-moves). Move a [section](#section-discovery) with its directory and preserve every ID. Deleting only the overview retains its children.
-- Keep the marked regions on Home and [nested overviews](#nested-sections) intact. Actions generates [article indexes](#article-indexes) and rebuilds the [sidebar](#recursive-sidebar-menus) after sync and cleanup. The theme groups links by path. Leave the separate folder panel off.
-- See [maintenance and recovery](#maintenance-and-recovery) for the database restore tested before upgrading to Wiki.js 3.13.0, SHA-256 checkouts and guest validation before navigation changes.
-
-## Wiki.js navigation
-
-**29 December 2026 · Wiki.js 3.13.0 and publication checks**
-
-- Clicking a section expands or collapses the articles in place. Seven sections contain 28 child links. Expand **Applications → Wiki.js on a small VPS** for the overview and six guides. Top-level section indexes are reachable from Home. Legacy paths with explicit forwarding pages stay out of the menu.
-- [Wiki PR #94](https://github.com/labonsky/wiki/pull/94) added [Model library](https://labonsky.com/local-ai/model-library) under Local AI. [Publication](https://github.com/labonsky/wiki/actions/runs/52506452138) succeeded. The 47 guest articles include the guide and the generated Home and Local AI indexes link to it.
-- All public folders inherit the English root. Leave **In this folder**, parent links, folder menu creation, automatic insertion and storage triggers off. Keep the private and asset menus separate. The laptop helper was retired.
-- The [publishing guide](https://labonsky.com/applications/wikijs/github-integration#automatic-navigation) covers setup and recovery. The pre-change backup on the VPS contains navigation settings, menus, inherited IDs, modes and the publisher’s original rules. To restore the hierarchy, pause publishing, restore those settings and menus after reviewing newer changes, and revert the sidebar generation code before resuming.
-- A title edit re-sorts the label and preserves the page ID and URL. A move can change the Wiki.js page ID. The article UUID stays the same.
+1. Inspect the current `main` source, the live article and recent **Publish Wiki.js** runs. Look for pending edits on either side. Use GitHub for repository work and MCP on the Hetzner VPS for the installation and timer.
+2. For Git changes, branch from `main`, edit the relevant English Markdown or attachment and review the diff. The public tree is `en/`. Preserve front matter, use UTC for `date` and keep `articleId` and `dateCreated` on moves. Keep Home published. Exclude credentials, private content, operational state and drafts.
+3. Run `python3 -m unittest discover -s .github/scripts` and `python3 .github/scripts/redirects.py` from the wiki checkout when testing locally. The read-only PR validation covers English content, index settings, scripts and the workflow. Review the checks before squash-merging.
+4. Verify the merged changes and the actual publication. Changes to `systemd/` or the injected sidebar theme require separate deployment on the VPS or site. A merge alone leaves the installed version unchanged.
 
 ## Two-way synchronization
 
-- [Wiki PR #87](https://github.com/labonsky/wiki/pull/87) extends the existing publisher. [PR #90](https://github.com/labonsky/wiki/pull/90) protects unlisted destinations and documents operation, conflicts and recovery. All 49 offline tests passed. The pre-change PostgreSQL dump restored in an isolated container. Page, asset, history and storage counts and the Git cursor matched. The backup is server-local.
-- [Operating guide](https://labonsky.com/applications/wikijs/github-integration) — publish public English Markdown and attachments from either side. Use **Run workflow** on `main` to reconcile immediately. The [VPS timer](#hourly-verification) requests a run at minute 30 UTC each hour. Keep the Actions overage budget at zero with usage blocking enabled.
-- `.github/scripts/reconcile.py` compares the last verified revision with both writers. The `wiki-live` branch contains the approved `en/` tree and a receipt with the base commit and hashed identifiers. Only compare the content trees across branches. The live Git cursor should match `wiki-live`. The branch's other files are not maintained. Leave Wiki.js on **Pull only** at `0m`.
-- Check a failed run before retrying. Preserve both versions, including attachment bytes, and resolve differences on the affected paths. Avoid saves during a pull. There is a short race between the last check and the import. Keep Git history with the database dump. A new Git attachment was readable as a guest with no file bytes in PostgreSQL.
-- [PR #88](https://github.com/labonsky/wiki/pull/88) combined independent Wiki.js and Git page and CSV additions. [PR #89](https://github.com/labonsky/wiki/pull/89) deliberately triggered a conflict. The failed run preserved both texts. After reconciliation, [attempt 2](https://github.com/labonsky/wiki/actions/runs/52487101474/attempts/2) published the moved article with its UUID, title, description, tags, body, direct redirect and rewritten link. Same-size file replacements passed in both directions. Tests used Wiki.js server models and signed-out API reads.
-- [Manual dispatch](https://github.com/labonsky/wiki/actions/runs/52488138043) exported a further edit, removed a deleted article and attachment and retired the redirect. PR #90 published seven guides and collected an attachment rename. [PR #91](https://github.com/labonsky/wiki/pull/91) removed the remaining fixtures from Git.
-- An initial failed test upload left the test folder with a child count of one and no entries. Wiki.js 3.13.0 removes the failed upload directly without decrementing the parent count. Cleanup stopped safely. After checking the tree and pages, the empty fixture’s counter alone was repaired under a transaction lock. [Retry](https://github.com/labonsky/wiki/actions/runs/52488523140/attempts/2) resumed from the previous checkpoint and deleted the empty folder. Keep the two emptiness checks.
-- Guest checks covered the seven updated guides, the 46 original public article paths, five unchanged file hashes, seven sections and 27 child links. The Home body matched the original. No test content remained in the live tree. The private page stayed outside sync. The published tree, receipt and checkout matched.
-- A [manual idle run](https://github.com/labonsky/wiki/actions/runs/52488959902) completed in 24 seconds with zero source changes. Both branch heads stayed fixed.
-- To roll back, disable the workflow, preserve unsynced work and reconcile the public tree before restoring the previous scripts and switching the pull target to `main` at a matching revision. The first sync on a changed branch attaches without importing. Keep `wiki-live` and the backup until recovery is verified.
-
-## Hourly verification
-
-- On 29 December 2026 the old GitHub schedule had no recorded runs for either 09:07 or 10:07 UTC before removal. [Wiki PR #93](https://github.com/labonsky/wiki/pull/93) removed only the cron trigger. The existing dispatch, push filters, read-only PR validation, concurrency and publisher safeguards remain in place.
-- The Hetzner VPS runs `wiki-dispatch.timer` at minute 30 UTC, with one catch-up after downtime. The oneshot service uses a separate host-encrypted token for Actions write access to the wiki repository. Rotate it before 28 December 2027 at 23:00 UTC. [Installation, rotation and rollback](https://labonsky.com/applications/wikijs/github-integration#install-the-hourly-timer) use the three files in `systemd/` on `main`.
-- At 10:30:00 UTC the timer started the service. GitHub returned [run 52501360616](https://github.com/labonsky/wiki/actions/runs/52501360616). The first attempt [exported the retry warning saved in Wiki.js at 09:50 UTC](https://github.com/labonsky/wiki/commit/79ae1ae566cbbfb1017154fe8846a8c47d02ddd7ccae8ea6399c01c8f383f0c1). It was the only source change. The receipt advanced and the guest page matched before the PR merged.
-- All 49 tests and redirect validation passed on the [final PR check](https://github.com/labonsky/wiki/actions/runs/52501561713). The [merge push](https://github.com/labonsky/wiki/actions/runs/52501642124) published the three updated guides. A [manual dispatch](https://github.com/labonsky/wiki/actions/runs/52501762337) found no edits and left both heads unchanged. Both `en/` trees, the receipt, checkout and storage cursor agreed. Checks covered 46 sources and their guest navigation, five downloads, seven sections and 27 child links.
-- [Check the hourly schedule](https://labonsky.com/applications/wikijs/github-integration#check-the-hourly-schedule) by matching journal run IDs to first-attempt reconciliation results. The timer and manual runs both use `workflow_dispatch`. Confirm a timeout did not create a run before retrying. The one-time ChatGPT check covers the first 24 slots, 29 December 10:30 through 30 December 09:30 UTC inclusive. The check is scheduled for 30 December at 11:15 Berlin time. Reboot catch-up remains untested.
-- To stop hourly requests, use `systemctl disable --now wiki-dispatch.timer` before restoring the previous cron entry. To pause all synchronization, also disable the workflow. Keep native pulls at `0m`.
-
-## Maintenance and recovery
-
-- **Upgrade.** A PostgreSQL 18 restore on an isolated container matched all 14 checked tables before the move from 3.12.0 to 3.13.0. Seven database migrations ran. [Rollback](https://labonsky.com/applications/wikijs/maintenance-troubleshooting#roll-back-wikijs) requires the earlier database and image together. The rollback copy is server-local. Backups remain manual.
-- **Fresh checkouts.** [Compose](https://labonsky.com/infrastructure/docker-compose) pins the Wiki.js image and sets `GIT_DEFAULT_HASH=sha256`. A clean initialization and fetch passed in the 3.13.0 image against a disposable SHA-256 remote. A normal upgrade retained the working copy. A complete server rebuild remains untested.
-- **Publishing.** [Wiki PR #80](https://github.com/labonsky/wiki/pull/80) validates Home, public paths and publication flags before sync. Keep restricted files outside Git. The publisher verifies every published Markdown source, title and description, the complete guest page set and direct redirects before updating the menu. A successful pull alone can leave stale articles. If verification fails, the previous menu can remain visible.
-- **Deletion.** To remove only an overview, retain its children in Git. Cleanup checks the old source, deletes a matching leftover page by ID and verifies the folder survives. Returning Markdown can reclaim only the matching published, unprotected generated redirect. Preserve unexpected edits and inspect any mismatch.
-- **Verification.** Wiki PRs [#81](https://github.com/labonsky/wiki/pull/81)–[#84](https://github.com/labonsky/wiki/pull/84) added a nested overview and two children, removed the overview while retaining one child, moved the other to Hardware and returned it to the original address. The retained article kept its page ID. Guest checks covered the two direct redirects, rewritten links, sidebar expansion from Home, keyboard access, manual collapse and browser history. Cleanup restored all 46 article bodies and 27 child links. All seven temporary IDs returned 404. All 34 tests passed. Isolated checks covered missing and stale pages, unsafe paths and protected redirects. [Wiki PR #85](https://github.com/labonsky/wiki/pull/85) updates the six operating guides.
-
-## Recursive sidebar menus
-
-- [Wiki PR #74](https://github.com/labonsky/wiki/pull/74) adds `.github/theme/sidebar.html`. The site’s **Body HTML Injection** field holds the reviewed block. Actions still publishes the native shared menu. The publisher requires no additional permissions or scheduled pulls.
-- The theme groups existing links under the nearest listed overview. Click a nested heading to toggle it or choose **Overview** to visit the page. Links without descendants stay clickable. Direct loads, in-app links and browser history expand the active branch. A manual collapse persists until the path changes.
-- [Installation and rollback](https://labonsky.com/applications/wikijs/github-integration#recursive-sidebar-menus) — deploy theme code once per revision. After a Wiki.js upgrade check the drawer markup and retest signed out. To restore the native single-level groups, remove only the marked `lab:recursive-sidebar` block and reload. Keep Actions enabled.
-- **Verified** — Wiki PRs #75–78 added, renamed, moved and deleted a subtree with two overviews and one article. Signed-out Chromium checked four levels of expansion under Applications, the move to Hardware, links and cleanup. Mobile layout, reduced motion, keyboard controls, direct loads and browser history passed. The six old paths went straight to their destinations after the move. After deletion all nine temporary page IDs returned 404 and the original indexes and menu matched the baseline.
-
-## Section discovery
-
-- [Add or rename a section](https://labonsky.com/applications/wikijs/github-integration#add-or-rename-a-section) by editing English Markdown. Add the overview and at least one child together. The publisher initializes the overview list automatically. If only children exist, Home uses a plain heading without an overview link.
-- Home’s paired `sections` comments enclose the generated headings and lists. Keep introductions and closing text outside. Positions follow overview UUIDs. New sections append in path order. The guest sidebar reads that order and retains the slide-down behavior.
-- Edit the overview title for a label change. Move both the overview and directory with IDs intact for a URL change. The publisher updates the list markers, maintains direct redirects and rewrites links. Reverse a rename by restoring the title or moving both paths back with the same IDs.
-- The eleven historical forwarding pages have `hidden` set in `.github/indexes.json` by UUID. This keeps them out of both surfaces when a directory moves. Offline simulations checked all seven original sections.
-- **Verified** — Wiki PRs #61–65 introduced discovery, added two test sections, retitled one and moved it across the other alphabetically. Home and the accordion kept the original seven sections first. Browser checks covered expansion, collapse, overview and child navigation. Both former addresses redirected directly. Wiki PR #66 removed the test sections. Actions cleared a leftover overview and all three empty folders. All six temporary page IDs returned 404. The original menu and page bodies were restored.
-
-## Nested sections
-
-- [Recursive index generation](https://labonsky.com/applications/wikijs/github-integration#nested-sections) follows the Markdown paths on `main`. An overview and its matching folder form a subsection at any depth. Each published overview lists all descendants, with direct children first. A missing overview creates no placeholder or broken link.
-- The publisher continues fetching the Wiki.js tree at each ten-level API boundary. A truncated listing stops cleanup.
-- New subsections use lists. `.github/indexes.json` selects the two-column table for the Wiki.js overview by UUID. Use the complete section path in paired index markers to position a list between custom blocks. Keep introductions, footers and comparisons outside them.
-- To rename, move or restore a branch, keep the overview and matching directory together and preserve each ID. To reverse a move, move both back. To reverse a deletion, restore the original files from Git.
-- **Live checks** — Wiki PRs #68–72 added two nested overviews and a leaf under Applications → Wiki.js, changed the branch title and path, moved the subtree to Hardware and deleted it. Chromium followed the generated links and expanded and collapsed the original slide-down groups. Guest checks verified the custom footer, handwritten text, ancestor indexes and six direct redirects. All nine temporary page IDs returned 404 after cleanup. The original nine index bodies, editorial ordering and sidebar matched the baseline.
-
-## Article indexes
-
-- [Index publishing](https://labonsky.com/applications/wikijs/github-integration#automatic-article-indexes) covers Home, discovered section pages and the Wiki.js guide table. Merge the article change alone. The publisher includes index edits in the same commit as generated IDs, redirects and link repairs.
-- Keep the paired `index:` comments. Edit prose, custom tables and other links outside the markers. In the private repository, `.github/scripts/indexes.py` reads each published article’s title and optional description. `.github/indexes.json` retains editorial order, short labels, descriptions and homepage groupings by UUID. New articles need no entry. Keep the ID when moving an article.
-- If a marker check fails, restore the original pair and rerun validation. To undo an article change, revert it with the original ID. To retire index generation, pause the publisher and revert the implementation after reviewing later changes to the nine pages. Keep the independent ID and redirect handling.
-- **Verified** — Wiki PR #55 added the generator and seven missing homepage links. PRs #56–59 added a temporary Wiki.js guide, changed its title, moved it to Hardware and deleted it. Guest checks covered all nine indexes at each step. Chromium followed the generated links from Home, Applications, the guide table and Hardware. After cleanup all 27 listings, their order, descriptions, grouped links and surrounding content matched the installed baseline.
-
-## Article moves
-
-- Preserve `articleId` and `dateCreated` when you [move or rewrite a page](https://labonsky.com/applications/wikijs/github-integration#move-an-article). Merge moves as soon as they are ready. Each path on `main` is recoverable even if the publisher skips an intermediate revision.
-- Actions assigns missing IDs to new pages. Remove the ID when copying a page. Supply a fresh UUID at creation if you need to move the page before its first publication. Read-only PR checks reject duplicate and malformed IDs. Check the original ID yourself when moving to a new path.
-- In the private repository, `.github/scripts/redirects.py` matches the last Markdown file deleted at each path to the live article by UUID using first-parent history. It maintains native redirects and updates root-relative and same-site links. Check relative links, handwritten labels and renamed headings separately.
-- Only the serialized publisher has `contents: write`. It can commit Wiki.js edits and generated changes in one run. Pull requests validate offline. Keep full history and the generated JSON files.
-- To reverse a move, move the article back with its ID. Deleting a destination retires its redirects. To roll back the automation, pause publication and revert the implementation after reviewing generated changes. Preserve assigned IDs. Run `python3 -m unittest discover -s .github/scripts` for all 49 offline checks.
-- **Migration** — Wiki PR #49 assigned 46 distinct UUIDs. The only Git changes to pages were the 46 new lines. Wiki.js trimmed one trailing newline on three pages. The guest content matched the source.
-- **Live checks** — Wiki PRs #50–53 created two temporary pages with automatic IDs, replaced the whole article body and title while moving Linux → Networking, then moved it to Applications six seconds later. The previous detection method saw a deletion and addition. Both publishing jobs passed. The first generated two direct redirects and rewrote links. The second needed no generated changes. Chromium opened both old URLs at the final page. Queries, fragments, reference links and the heading jump passed. The code example stayed unchanged. Deletion removed both redirects and restored the 46-page baseline with seven sections and 27 child links.
+- Both Wiki.js and Git can supply changes. The publisher compares the latest `main` tree, guest-visible content and the last verified revision in `wiki-live:.wiki-sync.json`. Actions can add commits to `main` after a merge.
+- Only the publisher writes `wiki-live`. Never delete or reset it, edit its receipt manually or use the retired laptop helper. Keep both Git branches with the database backup.
+- Preserve the $0 Actions overage budget with usage blocking enabled. Sync can pause when included compute runs out. Relevant pushes, the [VPS timer](#hourly-verification) and manual dispatch on `main` all reconcile both directions.
+- Avoid saving during import. A last-minute save can race the pull. For [conflicts](https://labonsky.com/applications/wikijs/github-integration#resolve-a-conflict), preserve both versions and attachment bytes, compare them with the recorded base and reconcile the affected paths. Never publish restricted content or force a sync to clear a failure.
 
 ## Actions-only publishing
 
-- Keep Git enabled in **Pull only** mode on `wiki-live`. Use **Run workflow** on `main` after resolving failures. For partial imports see [recovery](https://labonsky.com/applications/wikijs/github-integration#recover-a-partial-import). Manual Force Sync skips reconciliation, cleanup and menu generation.
-- Wiki.js 3.13.0 skips scheduled pulls at `0m` but the settings API rejects zero. The [site database override](https://labonsky.com/applications/wikijs/github-integration#disable-scheduled-pulls) covers all remote targets on this site. Only Git is configured. The publisher stops if the interval changes. Check it after upgrades or Storage changes. To restore polling, pause Actions and save `5m`.
-- **Verified** — Wiki PRs #30–32 published the updated guides, created a temporary section with an article, then removed both. All three Actions runs reported `0m`. Guests could read both test pages, navigate to the child and return. Both IDs then returned 404. Page content and menus matched the 46-page public baseline. The next five-minute scheduler check completed without a Git fetch.
+- Check the **publish** job for the intended revision. A successful PR validation only tests the source. When a run is needed, dispatch **Publish Wiki.js** on `main` after checking for an existing run. Idle runs may create no commit.
+- Compare the current `en/` trees on `main` and `wiki-live`. Their branch tips differ. Verify the receipt and, when diagnosing sync, match the VPS checkout and storage cursor to `wiki-live`. Do not print authenticated remote URLs.
+- Check the changed text in the signed-out rendered page, test affected file bytes, links, redirects and navigation. An HTTP 200 response for the site shell alone is insufficient. Guest API responses include `render`. Use the source or an authorized editor view for raw Markdown.
+- Keep Git enabled on `wiki-live` in **Pull only** mode with native pulls at `0m`. Recheck the [scheduler override](https://labonsky.com/applications/wikijs/github-integration#disable-scheduled-pulls) after upgrades or storage changes. Follow [partial import recovery](https://labonsky.com/applications/wikijs/github-integration#recover-a-partial-import) if publication stops.
 
-## Section deletion
+## Hourly verification
 
-- Merge the index and directory removal together. **Publish Wiki.js** forces a pull and handles the leftover index and empty folder. After retiring redirects, it also checks the previous section paths and only removes a leftover redirect if it still matches the generated JSON.
-- The private documentation repository holds `.github/workflows/wiki.yml`, `.github/scripts/publish.py` and `.github/scripts/sidebar.py`. A dedicated Wiki.js account manages storage and has scoped English page rules excluding private content. The additional `manage:navigation` rule applies only to the exact English Home path. Keep the password in the Actions secret. Section cleanup runs inside the publisher without a separate timer or global purge.
-- The folder endpoint is recursive. Avoid concurrent edits to a retiring branch. If a job stops, inspect the source and remaining children, preserve any unexpected content and run the workflow on main. A retry checks the last verified revision against the latest content. To restore tracked files, revert the deletion and verify publication.
-- **Verified** — Wiki PRs #33–35 installed the generator, published a temporary section and article and removed both. Chromium confirmed inline expansion, collapse and article navigation. Guest checks found all 46 public pages using the same sidebar. Both test IDs returned 404 and the menu matched the pre-test version. Restoring the temporary index and empty folder reproduced a leftover section. Re-running the deletion job cleared both without another sidebar write. The private and asset menus stayed unchanged. PR #36 published the four updated guides.
+- The Hetzner VPS runs `wiki-dispatch.timer` at minute 30 UTC each hour. GitHub cron is off. Check [timer and journal records](https://labonsky.com/applications/wikijs/github-integration#check-the-hourly-schedule) against the first publish attempt for each run ID. Timer and manual events both appear as `workflow_dispatch`. Check for an accepted run before retrying a timeout.
+- The timer was active and enabled on 29 December 2026. The separate one-time ChatGPT audit of the first 24 slots was paused when checked. Its original window was 29 December 10:30 through 30 December 09:30 UTC. Verify the audit status independently. Reboot catch-up remains untested.
+- Rotate the host-encrypted dispatch credential before **28 December 2027 at 23:00 UTC**. [Installation, rotation and rollback](https://labonsky.com/applications/wikijs/github-integration#install-the-hourly-timer) use the three files under `systemd/`. Stopping the timer alone leaves push and manual publication active.
+
+## Wiki.js navigation
+
+- Keep public folders inheriting the English root. Leave the separate folder panel, parent links, folder menu creation, automatic insertion and storage triggers off. Keep private and asset menus separate.
+- The publisher verifies the full guest page set and source before rebuilding the [shared menu](https://labonsky.com/applications/wikijs/github-integration#automatic-navigation). Keep the publishing account scoped to the intended English content and store its password in Actions secrets. Its navigation permission is restricted to English Home.
+
+### Article moves
+
+- [Move a page](https://labonsky.com/applications/wikijs/github-integration#move-an-article) with its original UUID and creation date. A Wiki.js page ID can change. Omit the original UUID on copies. Actions fills missing IDs. Assign a fresh UUID before an immediate move of a new page.
+- Keep full Git history and generated JSON. The publisher maintains direct redirects and rewrites same-site links. Check handwritten labels, relative links and heading fragments separately.
+
+### Article indexes
+
+- Edit prose outside paired `sections` and `index:` markers. Merge the source change and let [index generation](https://labonsky.com/applications/wikijs/github-integration#automatic-article-indexes) update Home and overviews. Preserve UUIDs, order, custom labels and hidden entries in `.github/indexes.json`.
+
+### Section discovery
+
+- [Add a section](https://labonsky.com/applications/wikijs/github-integration#add-or-rename-a-section) with its overview and at least one child. Change the overview title to rename a label. For a path change, move the overview and directory together with their IDs intact.
+
+### Nested sections
+
+- [Nested overviews](https://labonsky.com/applications/wikijs/github-integration#nested-sections) list descendants with direct children first. Check Home, the parent and the moved subtree. A truncated API tree must stop cleanup.
+
+### Recursive sidebar menus
+
+- The shared menu comes from Actions. Wiki.js groups links using the reviewed `.github/theme/sidebar.html` block in **Body HTML Injection**. After theme changes or upgrades, test [expansion, direct loads and navigation](https://labonsky.com/applications/wikijs/github-integration#recursive-sidebar-menus) signed out. To undo the theme, remove only the marked `lab:recursive-sidebar` block and reload.
+
+### Section deletion
+
+- Confirm the intended scope. Deleting only the overview retains its children. Retire a complete section by removing its overview and directory together. Avoid concurrent edits. The folder endpoint is recursive. Preserve unexpected contents and keep both emptiness checks.
+- Wiki.js page deletions require matching recycle-bin entries. Attachment removals must disappear from both listings. More than five attachment removals in a Wiki.js batch stop for review. Review old paths and redirects after cleanup.
+
+## Maintenance and recovery
+
+- For [rollback](https://labonsky.com/applications/wikijs/github-integration#roll-back-a-change), review original and generated changes together. Reverse moves with the same IDs or revert the affected changes through a PR. Verify both sources and the guest result.
+- Before a [Wiki.js upgrade](https://labonsky.com/applications/wikijs/maintenance-troubleshooting#update-wikijs), verify the backup restores independently. [Recovery](https://labonsky.com/applications/wikijs/maintenance-troubleshooting#roll-back-wikijs) requires the matching database and image. [Compose](https://labonsky.com/infrastructure/docker-compose) uses SHA-256 for fresh Git checkouts.
+- On 29 December 2026, Wiki.js 3.13.0 served 47 public pages. [Wiki PR #100](https://github.com/labonsky/wiki/pull/100) and [its publication](https://github.com/labonsky/wiki/actions/runs/52526199095) verified the Basalt update. See the [earlier verification record](https://github.com/labonsky/context-cloud-lab/blob/785c199298fac88e6a8f50800f36e68acc9f09b85db064448589f12e898f2abf/wiki-sidebar.md) for run IDs, rollback tests, navigation fixtures and known limitations.

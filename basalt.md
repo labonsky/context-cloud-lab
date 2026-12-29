@@ -1,42 +1,38 @@
 # Basalt context
 
-[Shared LAB context](README.md) · [Launcher](https://github.com/labonsky/basalt-cloud-lab) · [Dashboard](https://github.com/labonsky/models-cloud-lab)
+[Shared LAB context](README.md) · [MCP access](mcp.md) · [Launcher](https://github.com/labonsky/basalt-cloud-lab) · [Dashboard](https://github.com/labonsky/models-cloud-lab)
 
 ## Local inference
 
-[Local AI on Wiki.js](https://labonsky.com/local-ai) is the source of truth for both models. Keep operational instructions and measurements there. The standalone launcher runs DeepSeek or Mistral on both GPUs independently of host bootstrap.
+Use the regular account on LAB through MCP. [Local AI](https://labonsky.com/local-ai) holds the operating instructions and measurements. The launcher runs independently of host bootstrap.
 
-- [Operating guide](https://labonsky.com/local-ai/basalt) covers installation, switching, Tailscale access, troubleshooting and verification history.
-- [Model library](https://labonsky.com/local-ai/model-library) is live over tailnet HTTPS on port `28443`. It stays online while inference is stopped. Use the private DNS name from `sudo tailscale serve status`.
-- [Check the inventory before each model download](#model-download-checks) and verify dashboard discovery afterward.
-- [DeepSeek benchmarks](https://labonsky.com/local-ai/deepseek) and [Mistral benchmarks](https://labonsky.com/local-ai/mistral) preserve the test conditions and limitations.
+- Inspect `basalt-cloud-lab.service`, `basalt-cloud-lab-serve.service` and the [inventory](#model-download-checks) first. Record the loaded model and operating mode. Restore the starting state after tests.
+- Confirm the [cloud is parked](openstack.md#verify-the-outcome) before starting inference. Run one model at a time. Stop Basalt before starting cloud guests. Avoid interrupting active requests.
+- Use `python3 basalt.py` from `~/projects/basalt-cloud-lab` with `start deepseek`, `start mistral` or `stop`. Stop before switching. Use a [detached job](mcp.md#long-operations-and-recovery) for installs, downloads and model loading.
+- After startup, check authenticated health and a short chat on loopback and the host’s own tailnet address on port `18080`. Check the dashboard’s exact variant. A same-host check leaves access from another device unverified.
+- On shutdown, verify both transient units and their temporary Serve mapping are gone. Leave the dashboard and unrelated Serve rules alone. Keep the key and model files private.
 
 ## Model selection
 
-- **Keep DeepSeek STQ 3.250 in split mode.** It led both benchmark suites with no expert spill to NVMe. The tests did not compare answer quality.
-- If native MXFP4 is required, prefer split for throughput. Peer mode reduced spill but slowed generation. Verify placement after startup. The planner predicted zero spill, yet both peer starts left experts on NVMe.
-- **28 December 2026** — STQ split was restored with 1M context and direct Engram reads. Authenticated health and inference checks passed locally and via the Tailscale address from the lab host.
-- Check live status before switching models or starting cloud guests. Run one model at a time.
-- **29 December 2026** — Both launcher profiles started in separate runs. Mistral answered an authenticated local chat request. The benchmarks predate the launcher. Remote Mistral chat from a second device remains unverified.
+- **DeepSeek V4.1 Flash** — Keep STQ 3.250 in split mode with direct Engram reads. It avoided NVMe expert spill in both benchmark suites. For native MXFP4 prefer split for throughput. Verify placement after startup. Peer mode reduced spill but slowed generation and left experts on NVMe despite the planner’s prediction.
+- **Mistral 5 Nano** — Use MXFP4 in tensor mode, INT8 KV, speculation 4 and one text slot. Both launcher profiles use two GPUs and a 1,048,576-token context.
+- [DeepSeek](https://labonsky.com/local-ai/deepseek) and [Mistral](https://labonsky.com/local-ai/mistral) benchmarks used v0.11.0. They did not compare answer quality.
 
-## Engine upgrade · 29 December 2026
+## Engine upgrades
 
-- [Launcher #9](https://github.com/labonsky/basalt-cloud-lab/pull/9) pins v0.12.0. Claude Code ran with `--effort high`, installed the engine alongside v0.11.0 using the staging helper and changed only the launcher version. Independent checks matched the release digest and 319 packaged files. Both GPUs passed `basalt doctor`.
-- Mistral tensor and DeepSeek STQ split each passed authenticated health and chat on loopback and the host’s own Tailscale address. The dashboard identified each pack. The key, model inventory and Serve configuration were preserved. Both models stopped and the guests stayed parked.
-- [Upgrade and rollback](https://labonsky.com/local-ai/basalt) use the existing packs. Keep the v0.11.0 benchmarks separate. Long prompts, throughput and a second client were not tested in this upgrade.
+- Check the [launcher pin](https://github.com/labonsky/basalt-cloud-lab/blob/main/basalt.py), installed binary and release compatibility independently. Verify the release archive against the published digest. The installer’s model checksums cover new packs.
+- Follow the [operating guide](https://labonsky.com/local-ai/basalt) for upgrades and rollback. Preserve existing packs, the API key and the prior versioned engine. Check `basalt doctor` and each affected profile. For rollback, stop the engine and use the matching previous launcher and installation.
+- [Launcher #9](https://github.com/labonsky/basalt-cloud-lab/pull/9) pinned v0.12.0 on 29 December 2026. A [Claude Code](claude-code.md) run at `--effort high` installed it alongside v0.11.0. Independent checks matched the archive digest and 319 packaged files. Both GPUs passed doctor. Both profiles passed health, chat, dashboard detection and shutdown. Long prompts, throughput and a second client were outside the upgrade test.
 
-## Model library · 29 December 2026
+## Model library
 
-- Bootstrap installs the read-only dashboard. The [host checker](host.md#setup-and-verification) verifies it.
 - [Operating guide and rollback](https://labonsky.com/local-ai/model-library) · [Dashboard #5](https://github.com/labonsky/models-cloud-lab/pull/5) · [Bootstrap #26](https://github.com/labonsky/bootstrap-cloud-lab/pull/26) · [Host checker #7](https://github.com/labonsky/check-cloud-lab/pull/7)
-- The library defaults to **Group by family** and **Largest first**. Each block sums all matching variant sizes. Choose **Individual models** to compare models across families. Gemma includes TranslateGemma. Unrecognized model labels stay separate. Browser storage remembers the search, filters and sort order.
-- Chromium replayed the HTTPS responses at five widths. All nine family blocks, variant-level filtering, totals, load status, file expansion, sorting, reload and recovery passed. The Gemma block contained six models and seven variants totaling 84.47 GiB.
-- `models-cloud-lab.service` is enabled. Tailscale Serve proxies persistent HTTPS 28443 to the loopback HTTP service on the same port. The model directory is mounted read-only and the API key is outside the mount. No Funnel or policy changes.
-- The lab host verified trusted HTTPS and matched 38 primary weight files across 29 model cards and 36 variants. Mistral MXFP4 → idle → DeepSeek STQ 3.250 → idle displayed correctly. Native DeepSeek MXFP4 stayed on the same card and remained unmarked.
-- The effective policy allows FW13 on TCP 28443. The VPS is restricted to SSH. No browser check from FW13 was performed. Both GPUs returned to idle and the guests stayed parked.
-- The 13 dashboard tests and the pinned bootstrap installer passed. The host checker passed all 113 checks after accepting btop’s lowercase booleans. Boot enablement was verified without a reboot. For future releases update the installer pin, installer digest, bootstrap README checksum and checker baseline together.
+- `models-cloud-lab.service` stays online when inference stops. Tailscale Serve proxies tailnet HTTPS on `28443` to loopback HTTP on that port. Use the private DNS name from `sudo -n tailscale serve status`. Keep the model mount read-only, the key outside it and Funnel off. The workstation has access to `28443`. The VPS has SSH access only, so run dashboard checks on LAB.
+- The [host checker](host.md#setup-and-verification) verifies the dashboard. For a dashboard release, update [bootstrap and checker dependencies](host.md#installer-dependencies). Test the family and individual views, filters, sorting, reload and live model detection.
+- The default groups by family and sorts by total matching variant size, largest first. TranslateGemma belongs to Gemma. Unknown labels stay separate. Browser storage retains preferences. [Prior dashboard checks](https://github.com/labonsky/context-cloud-lab/blob/785c199298fac88e6a8f50800f36e68acc9f09b85db064448589f12e898f2abf/basalt.md) cover five viewport widths, access limits and model switching.
 
 ## Model download checks
 
 - **Before downloading**, query `http://127.0.0.1:28443/api/models` on the lab host. Match the model, format, quantization and filenames to avoid duplicates. An unloaded model can already be on disk.
 - **After downloading**, query the inventory again and verify the dashboard shows the expected variant, size and all shard paths. If it is missing, check the [download guide](https://labonsky.com/local-ai/model-library#check-model-downloads) before retrying. Verify checksums separately.
+- On 29 December 2026, the live API returned 36 variants, none loaded and no warning. Treat the count as a dated observation. Recheck the live inventory each time.
