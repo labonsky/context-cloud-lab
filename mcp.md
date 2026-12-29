@@ -5,7 +5,7 @@
 ## ChatGPT Work access
 
 - `mcp-cloud-lab` → `run_shell` starts Bash on the **Hetzner VPS**. Use it there for Wiki.js, the dispatch timer and MCP itself. No separate local agent is required.
-- For the **Debian LAB host**, use Tailscale SSH from the VPS as the regular LAB user. Run host checks, libvirt, Basalt and [Claude Code](claude-code.md) there. Resolve `~/projects` inside the remote shell.
+- For the **Debian LAB host**, use Tailscale SSH from the VPS as the regular LAB user. Run host checks, libvirt, Basalt, [Claude Code](claude-code.md) and [Antigravity CLI](antigravity-cli.md) there. Resolve `~/projects` inside the remote shell.
 - Each call starts fresh. The VPS working directory and `HOME` are temporary. Variables and directory changes do not persist. Confirm the machine and account before writes. Use `sudo -n` only for operations that need it.
 
 ## Reach the LAB host
