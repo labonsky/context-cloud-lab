@@ -79,6 +79,13 @@ printf '%s\n' 'Your research question' | ~/.local/bin/claude -p \
 
 - `run_shell` has a 30-second limit. For longer research, start a detached job on LAB and collect its output in a later call.
 
+### Delegate implementation to Claude
+
+- For work the user has authorized, such as a Basalt upgrade, you can call `claude -p` through MCP. Record the starting state, define the scope and enable only the tools needed for the task.
+- Require Claude to finish with a report covering files and systems changed, tests and results, skipped or failed steps, remaining risks and rollback instructions.
+- After Claude finishes, independently audit its report against the original request. Review the full diff, check the live system against the starting state and rerun relevant checks. Look for unreported changes and missing work.
+- Complete the audit before merging or declaring success. Tell the user what you verified and flag any unresolved discrepancies.
+
 ## Repositories
 
 - [mcp-cloud-lab](https://github.com/labonsky/mcp-cloud-lab) — private tunnel installation and administration.
