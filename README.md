@@ -41,7 +41,7 @@
 ## Documentation workflow · 29 December 2026
 
 - Public English Markdown and attachments sync both ways. Edit Wiki.js or the private repository’s `main` branch. Preserve `articleId` and `dateCreated` on Git moves. Keep drafts, private content, operational state and secrets outside the public tree.
-- **Publish Wiki.js** requests an hourly run at minute 07 UTC. Relevant pushes and manual runs on `main` also sync both ways. The first hour passed without a scheduled event on 29 December. See [hourly verification](wiki-sidebar.md#hourly-verification). Keep the Actions paid usage budget at $0 with overages blocked. Sync can pause if included compute runs out.
+- The Hetzner VPS timer dispatches **Publish Wiki.js** on `main` at minute 30 UTC each hour. Relevant pushes and manual runs still sync both ways. GitHub cron is off. See [hourly verification](wiki-sidebar.md#hourly-verification) for run IDs, recovery and credential rotation. Keep the $0 Actions budget with overages blocked. Sync can pause if included compute runs out.
 - Only Actions writes `wiki-live`. Keep Wiki.js on that branch in **Pull only** mode with its own scheduler at `0m`. Do not reset the branch, edit its verification file, use the retired laptop helper or run Force Sync to settle conflicts.
 - [Sync checks and recovery](wiki-sidebar.md#two-way-synchronization) cover the acceptance tests and rollback. For conflicts preserve both versions, [reconcile the changed path](https://labonsky.com/applications/wikijs/github-integration#resolve-a-conflict), then run the workflow and check the guest page, files and sidebar.
 
