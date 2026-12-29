@@ -38,11 +38,12 @@
 - **K3s** — The first connection was refused. Use bounded retries and verify the response body and stable Service address after each rollout and pod replacement.
 - Resume at the failed step. Check real state after a timeout. Avoid printing generated credentials.
 
-## Documentation workflow
+## Documentation workflow · 29 December 2026
 
-- Edit public Markdown in the private documentation repository. Preserve front matter and update the UTC modification date.
-- **Publish Wiki.js** on `main` is the only automatic publisher. Scheduled pulls are off. Check the Actions run, then verify the rendered text and menu as a guest. The [publishing guide](https://labonsky.com/applications/wikijs/github-integration) covers setup, article moves, section deletion and rollback. Never run the old laptop helper.
-- Keep credentials, infrastructure identifiers and operational state private.
+- Public English Markdown and attachments sync both ways. Edit Wiki.js or the private repository’s `main` branch. Preserve `articleId` and `dateCreated` on Git moves. Keep drafts, private content, operational state and secrets outside the public tree.
+- **Publish Wiki.js** runs hourly at minute 07 UTC, on relevant pushes and manually on `main`. GitHub can delay or skip scheduled jobs. Leave the Actions paid spend limit at zero. If included compute runs out, synchronization can pause.
+- Only Actions writes `wiki-live`. Keep Wiki.js on that branch in **Pull only** mode with its own scheduler at `0m`. Do not reset the branch, edit its verification file, use the retired laptop helper or run Force Sync to settle conflicts.
+- [Sync checks and recovery](wiki-sidebar.md#two-way-synchronization) cover the acceptance tests and rollback. For conflicts preserve both versions, [reconcile the changed path](https://labonsky.com/applications/wikijs/github-integration#resolve-a-conflict), then run the workflow and check the guest page, files and sidebar.
 
 ## Wiki.js and MCP · 28 December 2026
 
