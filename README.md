@@ -65,6 +65,20 @@
 - Use the connected tool for authorized checks. Confirm the target and use non-interactive sudo only when needed. The earlier tests required no approval prompts. Future prompts depend on the action and current plugin permissions.
 - Keep keys, host identifiers and command output out of Git. Refresh the plugin tools after changing the MCP schema.
 
+### Ask Claude directly
+
+- Verified on 29 December 2026. ChatGPT Work used `mcp-cloud-lab` → `run_shell` on the VPS → Tailscale SSH → `claude -p` on the LAB host for independent DeepSeek research. The regular LAB user already has Claude Code signed in.
+- For an independent opinion, send the question and relevant public context without your recommendation. Compare the answers afterwards.
+- For web research, run this as the regular LAB user outside a checkout. It limits built-in tools to web search and fetch and skips configured MCP servers.
+
+```bash
+printf '%s\n' 'Your research question' | ~/.local/bin/claude -p \
+  --tools WebSearch,WebFetch --allowedTools WebSearch,WebFetch \
+  --strict-mcp-config --disable-slash-commands --permission-mode dontAsk
+```
+
+- `run_shell` has a 30-second limit. For longer research, start a detached job on LAB and collect its output in a later call.
+
 ## Repositories
 
 - [mcp-cloud-lab](https://github.com/labonsky/mcp-cloud-lab) — private tunnel installation and administration.
