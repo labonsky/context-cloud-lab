@@ -10,6 +10,7 @@ This [shared context](https://github.com/labonsky/context-cloud-lab) is for Chat
 | Basalt inference, benchmarks, model downloads or the model library | [Basalt](basalt.md) |
 | Wiki.js publishing, synchronization, navigation or recovery | [Wiki.js](wiki-sidebar.md) |
 | Any Claude Code invocation, including usage checks, retries and delegated work | [Claude Code](claude-code.md) |
+| Any Antigravity CLI (`agy`) task, including Gemini reviews, quota checks and retries | [Antigravity CLI](antigravity-cli.md) |
 
 ## Working rules
 
