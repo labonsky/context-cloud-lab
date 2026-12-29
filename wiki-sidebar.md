@@ -2,7 +2,8 @@
 
 **29 December 2026 · Wiki.js 3.13.0 and publication checks**
 
-- Clicking a section expands or collapses the articles in place. Seven sections contain 27 child links. Expand **Applications → Wiki.js on a small VPS** for the overview and six guides. Top-level section indexes are reachable from Home. Legacy paths with explicit forwarding pages stay out of the menu.
+- Clicking a section expands or collapses the articles in place. Seven sections contain 28 child links. Expand **Applications → Wiki.js on a small VPS** for the overview and six guides. Top-level section indexes are reachable from Home. Legacy paths with explicit forwarding pages stay out of the menu.
+- [Wiki PR #94](https://github.com/labonsky/wiki/pull/94) added [Model library](https://labonsky.com/local-ai/model-library) under Local AI. [Publication](https://github.com/labonsky/wiki/actions/runs/52506452138) succeeded. The 47 guest articles include the guide and the generated Home and Local AI indexes link to it.
 - All public folders inherit the English root. Leave **In this folder**, parent links, folder menu creation, automatic insertion and storage triggers off. Keep the private and asset menus separate. The laptop helper was retired.
 - The [publishing guide](https://labonsky.com/applications/wikijs/github-integration#automatic-navigation) covers setup and recovery. The pre-change backup on the VPS contains navigation settings, menus, inherited IDs, modes and the publisher’s original rules. To restore the hierarchy, pause publishing, restore those settings and menus after reviewing newer changes, and revert the sidebar generation code before resuming.
 - A title edit re-sorts the label and preserves the page ID and URL. A move can change the Wiki.js page ID. The article UUID stays the same.
