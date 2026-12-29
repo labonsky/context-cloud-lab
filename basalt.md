@@ -11,6 +11,12 @@
 - Check live status before switching models or starting cloud guests. Run one model at a time.
 - **29 December 2026** — Both launcher profiles started in separate runs. Mistral answered an authenticated local chat request. The benchmarks predate the launcher. Remote Mistral chat from a second device remains unverified.
 
+## Engine upgrade · 29 December 2026
+
+- [Launcher #9](https://github.com/labonsky/basalt-cloud-lab/pull/9) pins v0.12.0. Claude Code ran with `--effort high`, installed the engine alongside v0.11.0 using the staging helper and changed only the launcher version. Independent checks matched the release digest and 319 packaged files. Both GPUs passed `basalt doctor`.
+- Mistral tensor and DeepSeek STQ split each passed authenticated health and chat on loopback and the host’s own Tailscale address. The dashboard identified each pack. The key, model inventory and Serve configuration were preserved. Both models stopped and the guests stayed parked.
+- [Upgrade and rollback](https://labonsky.com/local-ai/basalt) use the existing packs. Keep the v0.11.0 benchmarks separate. Long prompts, throughput and a second client were not tested in this upgrade.
+
 ## Model library · 29 December 2026
 
 - [Operating guide and rollback](https://labonsky.com/local-ai/model-library) · [Dashboard #5](https://github.com/labonsky/models-cloud-lab/pull/5) · [Bootstrap #26](https://github.com/labonsky/bootstrap-cloud-lab/pull/26) · [Host checker #7](https://github.com/labonsky/check-cloud-lab/pull/7)
