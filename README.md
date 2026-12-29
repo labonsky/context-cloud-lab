@@ -72,19 +72,19 @@ This repository holds persistent LAB project context shared across AI agents.
 
 ### Ask Claude directly
 
-- Verified on 29 December 2026. ChatGPT Work used `mcp-cloud-lab` → `run_shell` on the VPS → Tailscale SSH → `claude -p` on the LAB host for independent DeepSeek research. The regular LAB user already has Claude Code signed in.
+- **Pass `--effort` explicitly on every Claude Code invocation**, including `/usage`, retries, resumed sessions and background jobs. Use `--effort medium` for routine work and `--effort high` for harder tasks such as upgrades or diagnosis when quota allows. Never rely on saved defaults or change the user’s interactive settings.
+- Verified on 29 December 2026. ChatGPT Work used `mcp-cloud-lab` → `run_shell` on the VPS → Tailscale SSH → Claude Code on the LAB host for independent DeepSeek research. The regular LAB user already has Claude Code signed in.
 - For an independent opinion, send the question and relevant public context without your recommendation. Compare the answers afterwards.
 - **Before and after every Claude task**, including research and implementation, check the subscription as the regular LAB user. Run this separately from the task so `/usage` stays enabled.
 
 ```bash
-printf '%s\n' '/usage' | ~/.local/bin/claude -p --tools "" --strict-mcp-config \
+printf '%s\n' '/usage' | ~/.local/bin/claude -p --effort medium --tools "" --strict-mcp-config \
   --permission-mode dontAsk --no-session-persistence --output-format stream-json --verbose |
   jq -c 'select(.usage_report) | .usage_report.rate_limits.limits[]? | {kind,scope,percent,resets_at,severity}'
 ```
 
 - Read the session, weekly and any model-specific percentages **used** and reset times. If the rows are missing, check plain `/usage` or report unknown. Keep live figures out of Git.
 - Fit the task to the tightest applicable limit. Send only essential context, request a concise answer and avoid repeated calls. If capacity is low, narrow the task or finish locally. If exhausted, report the reset time and skip retries. Never enable paid usage without approval.
-- Use `--effort medium` for routine tasks and `--effort high` for harder work such as upgrades or diagnosis when the plan allows. Set it per call. Check the saved model preference before assuming a default. Leave interactive settings unchanged.
 - Include the starting figures and the usage instruction below in **every task prompt**. Use `--output-format json` for both research and implementation. For `--output-format stream-json --verbose`, read the final `result` event. For web research, replace the first two strings and run outside a checkout.
 
 ```bash
@@ -102,7 +102,7 @@ printf '%s\n' 'Your research question' 'Starting plan usage: <used percentages a
 
 ### Delegate implementation to Claude
 
-- For work the user has authorized, you can call `claude -p` through MCP. [Basalt v0.12.0](basalt.md) was installed and tested using this workflow with `--effort high`. Record the starting state, define the scope and enable only the tools needed for the task.
+- For work the user has authorized, pass the chosen effort level through MCP. For example, the [Basalt v0.12.0 upgrade](basalt.md) used `claude -p --effort high`. Record the starting state, define the scope and enable only the tools needed for the task.
 - Require Claude to finish with a report covering files and systems changed, tests and results, skipped or failed steps, remaining risks, rollback instructions and usage.
 - After Claude finishes, independently audit its report against the original request. Review the full diff, check the live system against the starting state and rerun relevant checks. Look for unreported changes and missing work.
 - Complete the audit before merging or declaring success. Tell the user what you verified and flag any unresolved discrepancies.
