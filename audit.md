@@ -79,3 +79,13 @@ Read the repository instructions first. In each relevant temporary checkout, ins
 | Repository @ commit | Claude | Gemini | Independent checks | Deployment | Gaps / finding IDs |
 |---|---|---|---|---|---|
 | Name and revision | Read / sampled / skipped | Read / sampled / skipped | Result and counts | Match / drift / unverified / N/A | Evidence or reason |
+
+## 6. Commission fixes when requested
+
+A review alone ends at the report. When the user authorizes fixes, keep the same finding IDs.
+
+1. Give Claude Code and Gemini Neon High the same evidence for **every** assignment. Ask each for an independent solution, its trade-offs, verification and rollback. Keep the two proposals separate until both are in.
+2. Present both options for each finding. The coordinator decides using reproducible evidence, risk to data and access, fit with the current installation, simplicity and test coverage. Explain the deciding difference. If neither solution is safe, return it for revision.
+3. Commission the winning agent for that assignment. Give it the agreed scope and acceptance checks. Use separate working copies for overlapping files. Apply the same before-and-after quota checks to every bid, execution, retry and review.
+4. The coordinator reviews each diff, reconciles overlaps and tests the failure case and normal operation independently. Follow the [repository workflow](README.md#working-rules). Verify the merged source and any deployment before closing the finding.
+5. Run the audit again against the merged revisions. Return the decision, implementer, tests, rollback and remaining risks for each ID. Keep proposals and usage figures private.

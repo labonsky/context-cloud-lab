@@ -28,6 +28,12 @@ The quoted delimiter keeps variable expansion on the LAB host. Keep host identif
 - Start longer jobs on the target, detached from the MCP call. Use a private working directory, capture output and exit status, and poll from subsequent calls. Verify the actual result and remove only your temporary files. For services that must survive the job, see [cloud lifecycle](openstack.md#park-and-restart).
 - If the connection drops during a restart, check the service and tunnel readiness from an independent administrator session. Refresh plugin tools after schema changes. Keep independent access available. The [revocation procedure](https://labonsky.com/applications/mcp-cloud-lab#revoke-access) covers both hosts.
 
+## Installer recovery
+
+- [Installer #10](https://github.com/labonsky/mcp-cloud-lab/pull/10) checks the input format before granting sudo. It starts the persistent service and enables it after readiness. A failed reinstall restores the previous files and leaves the previous service stopped. Check the [recovery instructions](https://labonsky.com/applications/mcp-cloud-lab) before restarting it from an independent console.
+- Ordinary failure handling cannot run after power loss or SIGKILL. Check the grant, service, saved environment and root-only backup before retrying. Keep the backup private.
+- The installer was exercised with isolated stand-ins for setup failures. The live service retained its existing configuration.
+
 ## Verification · 29 December 2026
 
 [MCP #9](https://github.com/labonsky/mcp-cloud-lab/pull/9) was deployed on the VPS. The restarted service was enabled, active and ready. Both live limits returned the expected codes and left no tested privileged child. Strict SSH and non-interactive sudo passed. Boot enablement was checked without rebooting. For rollback, restore the previous `server.py` and restart the service from independent administrator access.
