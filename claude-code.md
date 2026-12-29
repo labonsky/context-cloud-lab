@@ -6,10 +6,13 @@ ChatGPT remains responsible for the task, verification and GitHub workflow. Use 
 
 ## Ask Claude directly
 
+- Check that `jq` is on PATH and that the regular LAB user has installed and signed in to Claude Code at `~/.local/bin/claude`. Host bootstrap and the host checker do not cover these prerequisites.
+
 - **Pass `--effort` explicitly on every Claude Code invocation**, including `/usage`, retries, resumed sessions and background jobs. Use `--effort medium` for routine work and `--effort high` for harder tasks such as upgrades or diagnosis when quota allows. Never rely on saved defaults or change the user’s interactive settings.
 - **Before and after every Claude task**, including research and implementation, check the subscription as the regular LAB user. Run this separately from the task so `/usage` stays enabled.
 
 ```bash
+set -o pipefail
 printf '%s\n' '/usage' | ~/.local/bin/claude -p --effort medium --tools "" --strict-mcp-config \
   --permission-mode dontAsk --no-session-persistence --output-format stream-json --verbose |
   jq -c 'select(.usage_report) | .usage_report.rate_limits.limits[]? | {kind,scope,percent,resets_at,severity}'
@@ -24,13 +27,16 @@ printf '%s\n' '/usage' | ~/.local/bin/claude -p --effort medium --tools "" --str
 - Include the starting figures and the usage instruction below in **every task prompt**. Use `--output-format json` for both research and implementation. For `--output-format stream-json --verbose`, read the final `result` event. For web research, replace the first two strings and run outside a checkout.
 
 ```bash
+set -o pipefail
 printf '%s\n' 'Your research question' 'Starting plan usage: <used percentages and resets>' \
   'Conserve the available allowance. If a limit is close, stop at a safe point and list unfinished work. End with a brief usage report covering tokens used, plan usage, resets and warnings. Label starting figures and mark anything you cannot measure as unknown. Do not guess.' |
   ~/.local/bin/claude -p --effort medium --output-format json \
     --tools WebSearch,WebFetch --allowedTools WebSearch,WebFetch \
     --strict-mcp-config --disable-slash-commands --permission-mode dontAsk |
-  jq '{is_error, result, modelUsage}'
+  jq '{is_error, result, modelUsage, deniedTools: [.permission_denials[]?.tool_name]}'
 ```
+
+The 29 December 2026 read-only audit used `--effort high` with only `Read,Glob,Grep` on private, read-only snapshots of all 14 default branches and sanitized live observations. ChatGPT checked the findings against Git history and live systems.
 
 ## Verify the result
 

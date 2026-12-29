@@ -20,7 +20,7 @@ id -un
 LAB
 ```
 
-The quoted delimiter keeps variable expansion on the LAB host. Keep host identifiers, keys and raw output private. For GitHub operations unavailable through the connector, use the authenticated `gh` or Git client on LAB after checking the account, origin and branch. Match the repository’s object format when creating a temporary checkout.
+The quoted delimiter keeps variable expansion on the LAB host. Keep host identifiers, keys and raw output private. For GitHub operations unavailable through the connector, check the account, origin and branch before using `gh` or Git on LAB. Install and authenticate `gh` separately when needed. Host bootstrap does not provide it. Match the repository’s object format when creating a temporary checkout.
 
 ## Long operations and recovery
 
