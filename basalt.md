@@ -1,4 +1,4 @@
-# Basalt handover
+# Basalt context
 
 [Local AI on Wiki.js](https://labonsky.com/local-ai) is the source of truth for both models. Keep operational instructions and measurements there. The [launcher repository](https://github.com/labonsky/basalt-cloud-lab) contains the implementation.
 

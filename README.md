@@ -1,4 +1,9 @@
-# handover-cloud-lab
+# context-cloud-lab
+
+This repository holds persistent LAB project context shared across AI agents.
+
+- Start here, then read the [Basalt context](basalt.md) or [Wiki.js sync and navigation notes](wiki-sidebar.md) as needed. Check live state before acting on dated results.
+- When the LAB changes, update the relevant sections with verified results, decisions and open work. Keep context that still applies across sessions. Git retains prior versions.
 
 ## All four projects complete · 27 December 2026
 
@@ -27,7 +32,7 @@
 - [Local AI on Wiki.js](https://labonsky.com/local-ai) contains the [Basalt operating guide](https://labonsky.com/local-ai/basalt) and the [DeepSeek](https://labonsky.com/local-ai/deepseek) and [Mistral](https://labonsky.com/local-ai/mistral) benchmarks.
 - [Model library](https://labonsky.com/local-ai/model-library) is live over tailnet HTTPS on port `28443`. It stays online while inference is stopped. Use the private DNS name from `sudo tailscale serve status`.
 - [Check the inventory before each model download](basalt.md#model-download-checks) and verify dashboard discovery afterward.
-- Check the [Basalt handover](basalt.md) for verification status before continuing work.
+- Check the [Basalt context](basalt.md) for verification status before continuing work.
 
 ## Lessons for a repeat run
 
@@ -100,7 +105,7 @@ printf '%s\n' 'Your research question' | ~/.local/bin/claude -p \
 - [virtualization-cloud-lab](https://github.com/labonsky/virtualization-cloud-lab) — KVM, libvirt and guest SSH key setup.
 - [lifecycle-cloud-lab](https://github.com/labonsky/lifecycle-cloud-lab) — park, start and inspect the completed lab.
 - [cloud-lab](https://github.com/labonsky/cloud-lab) — OpenStack, operations, bare metal, then Kubernetes.
-- [handover-cloud-lab](https://github.com/labonsky/handover-cloud-lab) — replace this handover each session. Git retains prior versions.
+- [context-cloud-lab](https://github.com/labonsky/context-cloud-lab) — shared project context for AI agents.
 
 ## Working rules
 
