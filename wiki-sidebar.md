@@ -1,4 +1,18 @@
-# Wiki.js navigation
+# Wiki.js context
+
+[Shared LAB context](README.md) · [Private wiki repository](https://github.com/labonsky/wiki) · [Publishing guide](https://labonsky.com/applications/wikijs/github-integration)
+
+## Documentation workflow
+
+- Edit public English Markdown and attachments in Wiki.js or on the private repository’s `main` branch. [Both directions sync](#two-way-synchronization). Keep Home published. Exclude drafts, private content, operational state and secrets from the public tree.
+- The [Hetzner timer](#hourly-verification) dispatches **Publish Wiki.js** at minute 30 UTC each hour. Relevant pushes and manual runs also sync both ways. GitHub cron is off. Keep the $0 Actions budget with overages blocked. Sync can pause when included compute runs out.
+- Only Actions writes `wiki-live`. Keep Wiki.js on **Pull only** at `0m`. Never reset that branch, edit its verification file, use the retired laptop helper or run Force Sync to settle conflicts.
+- Preserve both versions during a conflict. [Reconcile the affected path](https://labonsky.com/applications/wikijs/github-integration#resolve-a-conflict), rerun the workflow and check the guest page, attachments and sidebar.
+- Keep `articleId` and `dateCreated` on [article moves](#article-moves). Move a [section](#section-discovery) with its directory and preserve every ID. Deleting only the overview retains its children.
+- Keep the marked regions on Home and [nested overviews](#nested-sections) intact. Actions generates [article indexes](#article-indexes) and rebuilds the [sidebar](#recursive-sidebar-menus) after sync and cleanup. The theme groups links by path. Leave the separate folder panel off.
+- See [maintenance and recovery](#maintenance-and-recovery) for the database restore tested before upgrading to Wiki.js 3.13.0, SHA-256 checkouts and guest validation before navigation changes.
+
+## Wiki.js navigation
 
 **29 December 2026 · Wiki.js 3.13.0 and publication checks**
 

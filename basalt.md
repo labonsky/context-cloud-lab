@@ -1,9 +1,17 @@
 # Basalt context
 
-[Local AI on Wiki.js](https://labonsky.com/local-ai) is the source of truth for both models. Keep operational instructions and measurements there. The [launcher repository](https://github.com/labonsky/basalt-cloud-lab) contains the implementation.
+[Shared LAB context](README.md) · [Launcher](https://github.com/labonsky/basalt-cloud-lab) · [Dashboard](https://github.com/labonsky/models-cloud-lab)
+
+## Local inference
+
+[Local AI on Wiki.js](https://labonsky.com/local-ai) is the source of truth for both models. Keep operational instructions and measurements there. The standalone launcher runs DeepSeek or Mistral on both GPUs independently of host bootstrap.
 
 - [Operating guide](https://labonsky.com/local-ai/basalt) covers installation, switching, Tailscale access, troubleshooting and verification history.
+- [Model library](https://labonsky.com/local-ai/model-library) is live over tailnet HTTPS on port `28443`. It stays online while inference is stopped. Use the private DNS name from `sudo tailscale serve status`.
+- [Check the inventory before each model download](#model-download-checks) and verify dashboard discovery afterward.
 - [DeepSeek benchmarks](https://labonsky.com/local-ai/deepseek) and [Mistral benchmarks](https://labonsky.com/local-ai/mistral) preserve the test conditions and limitations.
+
+## Model selection
 
 - **Keep DeepSeek STQ 3.250 in split mode.** It led both benchmark suites with no expert spill to NVMe. The tests did not compare answer quality.
 - If native MXFP4 is required, prefer split for throughput. Peer mode reduced spill but slowed generation. Verify placement after startup. The planner predicted zero spill, yet both peer starts left experts on NVMe.
@@ -19,6 +27,7 @@
 
 ## Model library · 29 December 2026
 
+- Bootstrap installs the read-only dashboard. The [host checker](host.md#setup-and-verification) verifies it.
 - [Operating guide and rollback](https://labonsky.com/local-ai/model-library) · [Dashboard #5](https://github.com/labonsky/models-cloud-lab/pull/5) · [Bootstrap #26](https://github.com/labonsky/bootstrap-cloud-lab/pull/26) · [Host checker #7](https://github.com/labonsky/check-cloud-lab/pull/7)
 - The library defaults to **Group by family** and **Largest first**. Each block sums all matching variant sizes. Choose **Individual models** to compare models across families. Gemma includes TranslateGemma. Unrecognized model labels stay separate. Browser storage remembers the search, filters and sort order.
 - Chromium replayed the HTTPS responses at five widths. All nine family blocks, variant-level filtering, totals, load status, file expansion, sorting, reload and recovery passed. The Gemma block contained six models and seven variants totaling 84.47 GiB.
