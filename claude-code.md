@@ -1,20 +1,20 @@
 # Claude Code context
 
-[Shared LAB context](README.md) · [MCP access](mcp.md)
+[Shared LAB context](README.md) · [LAB assignments](assignments.md) · [MCP access](mcp.md)
 
-ChatGPT remains responsible for the task, verification and GitHub workflow. Use Claude for an independent opinion or a scoped part of authorized work. Run it on the LAB host as the regular signed-in user through [MCP](mcp.md#reach-the-lab-host).
+ChatGPT remains responsible for the task, verification and GitHub workflow. Claude bids on every [LAB assignment](assignments.md) and executes the ones it wins. Bids are read-only and use `Read,Glob,Grep`, or the web tools below for research. Run Claude on the LAB host as the regular signed-in user through [MCP](mcp.md#reach-the-lab-host).
 
 ## Independent audits
 
-- For substantial maintenance and cross-repository reviews, run a read-only audit through MCP with `--effort high` by default. Skip it for routine changes, even when a small edit needs matching updates in several repositories.
+- Use `--effort high` for independent audits. A review of commissioned work is an internal step. Start a fresh session and keep both the bid and the review read-only.
 - Give Claude the scope and relevant evidence without sharing your conclusions. The 29 December 2026 audit used `Read,Glob,Grep` on read-only repository snapshots with sanitized live observations.
 - Review the work independently. Check Claude’s findings against the source and live state where applicable. Explain which findings you accepted or rejected. Fix only confirmed issues within the user’s authorization.
-- Follow the usage checks and reporting rules below. If quota limits the audit, finish the review yourself and report the gap.
+- Follow the usage checks and reporting rules below. If quota limits a review, finish safe independent checks, report partial coverage and follow [missing agent or quota](assignments.md#missing-agent-or-quota).
 
 ## Ask Claude directly
 
 - Check that `jq` is on PATH and that the regular LAB user has installed and signed in to Claude Code at `~/.local/bin/claude`. Host bootstrap and the host checker do not cover these prerequisites.
-- **Pass `--effort` explicitly on every Claude Code invocation**, including `/usage`, retries, resumed sessions and background jobs. Use `--effort medium` for usage checks and routine calls. Use `--effort high` for independent audits and harder tasks such as upgrades or diagnosis when quota allows. Never rely on saved defaults or change the user’s interactive settings.
+- **Pass `--effort` explicitly on every Claude Code invocation**, including `/usage`, retries, resumed sessions and background jobs. Use `--effort medium` for usage checks, routine bids and other routine calls. Use `--effort high` for independent audits and harder bids or tasks such as upgrades or diagnosis when quota allows. Never rely on saved defaults or change the user’s interactive settings.
 - **Before and after every Claude task**, including research and implementation, check the subscription as the regular LAB user. Run this separately from the task so `/usage` stays enabled.
 
 ```bash
@@ -25,7 +25,7 @@ printf '%s\n' '/usage' | ~/.local/bin/claude -p --effort medium --tools "" --str
 ```
 
 - Read the session, weekly and any model-specific percentages **used** and reset times. If the rows are missing, check plain `/usage` or report unknown. Keep live figures out of Git.
-- Fit the task to the tightest applicable limit. Send only essential context, request a concise answer and avoid repeated calls. If capacity is low, narrow the task or finish locally. If exhausted, report the reset time and skip retries. Never enable paid usage without approval.
+- Fit the task to the tightest applicable limit. Send only essential context, request a concise answer and avoid repeated calls. If capacity is low, narrow the call. If exhausted, report the reset time, skip retries and follow [missing agent or quota](assignments.md#missing-agent-or-quota). Never enable paid usage without approval.
 
 ## Prepare the prompt
 
@@ -34,7 +34,7 @@ printf '%s\n' '/usage' | ~/.local/bin/claude -p --effort medium --tools "" --str
 
 ```bash
 set -o pipefail
-printf '%s\n' 'Your research question' 'Starting plan usage: <used percentages and resets>' \
+printf '%s\n' 'You are a read-only researcher. Do not delegate or open new bids. <Your research question>' 'Starting plan usage: <used percentages and resets>' \
   'Conserve the available allowance. If a limit is close, stop at a safe point and list unfinished work. End with a brief usage report covering tokens used, plan usage, resets and warnings. Label starting figures and mark anything you cannot measure as unknown. Do not guess.' |
   ~/.local/bin/claude -p --effort medium --output-format json \
     --tools WebSearch,WebFetch --allowedTools WebSearch,WebFetch \
@@ -51,6 +51,7 @@ printf '%s\n' 'Your research question' 'Starting plan usage: <used percentages a
 
 ## Delegate implementation to Claude
 
+- Commission Claude when it [wins the assignment](assignments.md#bidding-and-execution) or the user explicitly selects it. Execution does not start another round of bidding. Keep a read-only assignment read-only.
 - Record the starting state, define the allowed files and operations, and enable only the tools the task needs. For repository work, prepare the branch first. The [Basalt v0.12.0 upgrade](basalt.md) used `claude -p --effort high`.
 - Require Claude to finish with a report covering files and systems changed, tests and results, skipped or failed steps, remaining risks, rollback instructions and usage.
 - After Claude finishes, independently audit its report against the original request. Review the full diff, check the live system against the starting state and rerun relevant checks. Look for unreported changes and missing work.

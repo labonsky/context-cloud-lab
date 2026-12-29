@@ -35,6 +35,7 @@ Start each in a fresh session on LAB through a [detached job](mcp.md#long-operat
 | Gemini Neon High | Use [plan mode](antigravity-cli.md#run-a-read-only-review) with `--model gemini-4-neon-high`. Follow operator instructions from the documentation into source. Check defaults, dated claims, reproducibility and omissions. |
 
 ```text
+You are a read-only reviewer. Do not start another bidding round or call the other reviewer.
 Review every repository in the supplied inventory and its documentation.
 Read only the supplied evidence. Do not edit, execute commands or contact services.
 Trace dependencies, failure cases, delete, rebuild, restore and rollback.
@@ -46,6 +47,8 @@ to improve the audit.
 
 - Follow each agent’s guide for quota checks immediately before and after **every task**, including failed attempts and follow-ups. Include starting figures and the usage instruction in each prompt. Check exit status, structured results, stderr, denied tools and skipped work. Keep live usage and raw responses out of Git.
 - If a review misses a material area, give that reviewer a scoped follow-up. If a reviewer is unavailable, finish safe independent checks and mark the audit partial. Never silently substitute models or buy extra usage.
+
+For a new audit, use both complete reviews as the [independent bids](assignments.md#bidding-and-execution). Once both are in, summarize the two approaches and explain the choice to the user. Give the winner the combined preliminary findings in a fresh read-only session. Ask it to check evidence, disagreements and omissions. Keep supported findings from either reviewer. If a review is missing, report partial coverage and continue independent verification without awarding a winner.
 
 ## 3. Verify independently
 
@@ -70,7 +73,7 @@ Read the repository instructions first. In each relevant temporary checkout, ins
 
 ## 5. Return one report
 
-1. **Outcome** — UTC date, scope, highest verified risk and any changes to live state. Report coverage separately from health. Flag partial coverage for any missing reviewer, excluded source or unverified required check.
+1. **Outcome** — UTC date, scope, highest verified risk and any changes to live state. Include the winner and reason or the coverage gap. Report coverage separately from health. Flag partial coverage for any missing reviewer, excluded source or unverified required check.
 2. **Coverage** — One row per repository with commit, deployment match where applicable, each agent’s coverage, independent checks and exclusions. Separate automated checks, live checks and untested behavior.
 3. **Findings** — Stable ID, priority, trigger and impact, expected and observed behavior, revision and file or line evidence, reporter, decision, smallest correction and how to verify it. Compare with the last report. Keep IDs stable and mark new, recurring, fixed or untested items. Explain rejected claims briefly.
 4. **Usage** — Before and after quotas, resets, warnings and model token counts from both CLIs. Label used versus remaining. Count each call once. Mark unavailable totals unknown.
@@ -82,10 +85,10 @@ Read the repository instructions first. In each relevant temporary checkout, ins
 
 ## 6. Commission fixes when requested
 
-A review alone ends at the report. When the user authorizes fixes, keep the same finding IDs.
+A review alone ends at the report. When the user authorizes fixes, run the [assignment workflow](assignments.md#bidding-and-execution) with these additions.
 
-1. Give Claude Code and Gemini Neon High the same evidence for **every** assignment. Ask each for an independent solution, its trade-offs, verification and rollback. Keep the two proposals separate until both are in.
-2. Present both options for each finding. The coordinator decides using reproducible evidence, risk to data and access, fit with the current installation, simplicity and test coverage. Explain the deciding difference. If neither solution is safe, return it for revision.
-3. Commission the winning agent for that assignment. Give it the agreed scope and acceptance checks. Use separate working copies for overlapping files. Apply the same before-and-after quota checks to every bid, execution, retry and review.
+1. Keep the same finding IDs in the briefs, bids, commissions and report. Judge each authorized fix separately.
+2. Present both options and the deciding difference for each finding.
+3. Use separate working copies when commissions touch the same files.
 4. The coordinator reviews each diff, reconciles overlaps and tests the failure case and normal operation independently. Follow the [repository workflow](README.md#working-rules). Verify the merged source and any deployment before closing the finding.
-5. Run the audit again against the merged revisions. Return the decision, implementer, tests, rollback and remaining risks for each ID. Keep proposals and usage figures private.
+5. Repeat the original audit scope with both reviewers against the merged revisions. This is [internal verification](assignments.md#assignments-and-internal-steps), with no new bidding or award. Return the decision, implementer, tests, rollback and remaining risks for each ID. Keep proposals and usage figures private.
