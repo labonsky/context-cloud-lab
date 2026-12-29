@@ -14,7 +14,13 @@ cd ~/projects/check-cloud-lab && ./check-cloud-lab.py
 
 - Inspect the summary and any warnings. Exit 0 means all checks passed, 1 means failure and 2 means warnings or skipped checks. If privileged reads are unavailable, the checker can still run with reduced coverage.
 - Check the login environment before diagnosing PATH or editor failures. After group changes, verify from a fresh login. The audit does not test failover or measure GPU clocks under load.
-- On 29 December 2026, the live audit passed 113 checks with no warnings or failures after aligning the `~/projects/bootstrap-cloud-lab` and `~/projects/network-fixes-cloud-lab` checkouts with their GitHub names and default branches. No installer ran. Recheck after changes.
+- On 29 December 2026, [checker #8](https://github.com/labonsky/check-cloud-lab/pull/8) and [#9](https://github.com/labonsky/check-cloud-lab/pull/9) were verified with 113 passing live checks without warnings or failures. The checker verifies the exact managed bond block, duplicate declarations, the private model library route and cooling recovery state. Recheck after changes.
+
+## Cooling recovery
+
+- Before bootstrap, enable tailnet HTTPS and leave port `28443` free or keep the existing private model library route. Check the [installation prerequisites](https://github.com/labonsky/bootstrap-cloud-lab#install).
+- Follow [interrupted cooling setup](https://github.com/labonsky/bootstrap-cloud-lab#interrupted-cooling-setup). Only a fresh install with unchanged saved settings resumes automatically after configuration. For `manual` or a failed boot marked `attempted`, inspect the journal and complete manual recovery before acknowledging it. Never rearm a failed job or overwrite later settings.
+- [Bootstrap #28](https://github.com/labonsky/bootstrap-cloud-lab/pull/28) added resumable staging. [Bootstrap #29](https://github.com/labonsky/bootstrap-cloud-lab/pull/29) pins [fancontrol #11](https://github.com/labonsky/fancontrol-cloud-lab/pull/11). The driver reports decimal GPU temperatures. An isolated test on 29 December 2026 resumed after a simulated CUDA interruption, used real sensor readings and CoolerControl to restore the snapshot, then rolled back to matching file hashes. The test left live settings untouched and did not reinstall or reboot the host.
 
 ## Installer dependencies
 
