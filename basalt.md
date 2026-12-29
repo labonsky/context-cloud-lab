@@ -20,3 +20,8 @@
 - The lab host verified trusted HTTPS and matched 38 primary weight files across 29 model cards and 36 variants. Mistral MXFP4 → idle → DeepSeek STQ 3.250 → idle displayed correctly. Native DeepSeek MXFP4 stayed on the same card and remained unmarked.
 - The effective policy allows FW13 on TCP 28443. The VPS is restricted to SSH. No browser check from FW13 was performed. Both GPUs returned to idle and the guests stayed parked.
 - The 13 dashboard tests and the pinned bootstrap installer passed. The host checker passed all 113 checks after accepting btop’s lowercase booleans. Boot enablement was verified without a reboot. For future releases update the installer pin, installer digest, bootstrap README checksum and checker baseline together.
+
+## Model download checks
+
+- **Before downloading**, query `http://127.0.0.1:28443/api/models` on the lab host. Match the model, format, quantization and filenames to avoid duplicates. An unloaded model can already be on disk.
+- **After downloading**, query the inventory again and verify the dashboard shows the expected variant, size and all shard paths. If it is missing, check the [download guide](https://labonsky.com/local-ai/model-library#check-model-downloads) before retrying. Verify checksums separately.

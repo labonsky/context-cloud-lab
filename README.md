@@ -26,6 +26,7 @@
 
 - [Local AI on Wiki.js](https://labonsky.com/local-ai) contains the [Basalt operating guide](https://labonsky.com/local-ai/basalt) and the [DeepSeek](https://labonsky.com/local-ai/deepseek) and [Mistral](https://labonsky.com/local-ai/mistral) benchmarks.
 - [Model library](https://labonsky.com/local-ai/model-library) is live over tailnet HTTPS on port `28443`. It stays online while inference is stopped. Use the private DNS name from `sudo tailscale serve status`.
+- [Check the inventory before each model download](basalt.md#model-download-checks) and verify dashboard discovery afterward.
 - Check the [Basalt handover](basalt.md) for verification status before continuing work.
 
 ## Lessons for a repeat run
