@@ -4,11 +4,17 @@
 
 ChatGPT remains responsible for the task, verification and GitHub workflow. Use Claude for an independent opinion or a scoped part of authorized work. Run it on the LAB host as the regular signed-in user through [MCP](mcp.md#reach-the-lab-host).
 
+## Independent audits
+
+- For substantial maintenance and cross-repository reviews, run a read-only audit through MCP with `--effort high` by default. Skip it for routine changes, even when a small edit needs matching updates in several repositories.
+- Give Claude the scope and relevant evidence without sharing your conclusions. The 29 December 2026 audit used `Read,Glob,Grep` on read-only repository snapshots with sanitized live observations.
+- Review the work independently. Check Claude’s findings against the source and live state where applicable. Explain which findings you accepted or rejected. Fix only confirmed issues within the user’s authorization.
+- Follow the usage checks and reporting rules below. If quota limits the audit, finish the review yourself and report the gap.
+
 ## Ask Claude directly
 
 - Check that `jq` is on PATH and that the regular LAB user has installed and signed in to Claude Code at `~/.local/bin/claude`. Host bootstrap and the host checker do not cover these prerequisites.
-
-- **Pass `--effort` explicitly on every Claude Code invocation**, including `/usage`, retries, resumed sessions and background jobs. Use `--effort medium` for routine work and `--effort high` for harder tasks such as upgrades or diagnosis when quota allows. Never rely on saved defaults or change the user’s interactive settings.
+- **Pass `--effort` explicitly on every Claude Code invocation**, including `/usage`, retries, resumed sessions and background jobs. Use `--effort medium` for usage checks and routine calls. Use `--effort high` for independent audits and harder tasks such as upgrades or diagnosis when quota allows. Never rely on saved defaults or change the user’s interactive settings.
 - **Before and after every Claude task**, including research and implementation, check the subscription as the regular LAB user. Run this separately from the task so `/usage` stays enabled.
 
 ```bash
@@ -35,8 +41,6 @@ printf '%s\n' 'Your research question' 'Starting plan usage: <used percentages a
     --strict-mcp-config --disable-slash-commands --permission-mode dontAsk |
   jq '{is_error, result, modelUsage, deniedTools: [.permission_denials[]?.tool_name]}'
 ```
-
-The 29 December 2026 read-only audit used `--effort high` with only `Read,Glob,Grep` on private, read-only snapshots of all 14 default branches and sanitized live observations. ChatGPT checked the findings against Git history and live systems.
 
 ## Verify the result
 
