@@ -16,12 +16,12 @@ Use the regular account on LAB through MCP. [Local AI](https://labonsky.com/loca
 
 - **DeepSeek V4.1 Flash** — Keep STQ 3.250 in split mode with direct Engram reads. It avoided NVMe expert spill in both benchmark suites. For native MXFP4 prefer split for throughput. Verify placement after startup. Peer mode reduced spill but slowed generation and left experts on NVMe despite the planner’s prediction.
 - **Mistral 5 Nano** — Use MXFP4 in tensor mode, INT8 KV, speculation 4 and one text slot. Both launcher profiles use two GPUs and a 1,048,576-token context.
-- [DeepSeek](https://labonsky.com/local-ai/deepseek) and [Mistral](https://labonsky.com/local-ai/mistral) benchmarks used v0.11.0. They did not compare answer quality.
+- [DeepSeek](https://labonsky.com/local-ai/benchmarks/deepseek) and [Mistral](https://labonsky.com/local-ai/benchmarks/mistral) benchmarks used v0.11.0. They did not compare answer quality.
 
 ## Engine upgrades
 
 - Check the [launcher pin](https://github.com/labonsky/basalt-cloud-lab/blob/main/basalt.py), installed binary and release compatibility independently. Verify the release archive against the published digest. The installer’s model checksums cover new packs.
-- Follow the [operating guide](https://labonsky.com/local-ai/basalt) for upgrades and rollback. Preserve existing packs, the API key and the prior versioned engine. Check `basalt doctor` and each affected profile. For rollback, stop the engine and use the matching previous launcher and installation.
+- Follow the [operating guide](https://labonsky.com/local-ai/inference-engines/basalt) for upgrades and rollback. Preserve existing packs, the API key and the prior versioned engine. Check `basalt doctor` and each affected profile. For rollback, stop the engine and use the matching previous launcher and installation.
 - [Launcher #9](https://github.com/labonsky/basalt-cloud-lab/pull/9) pinned v0.12.0 on 29 December 2026. A [Claude Code](claude-code.md) run at `--effort high` installed it alongside v0.11.0. Independent checks matched the archive digest and 319 packaged files. Both GPUs passed doctor. Both profiles passed health, chat, dashboard detection and shutdown. Long prompts, throughput and a second client were outside the upgrade test.
 
 ## Model library

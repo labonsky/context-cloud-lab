@@ -37,11 +37,11 @@
 ### Article moves
 
 - [Move a page](https://labonsky.com/applications/wikijs/github-integration#move-an-article) with its original UUID and creation date. A Wiki.js page ID can change. Omit the original UUID on copies. Actions fills missing IDs. Assign a fresh UUID before an immediate move of a new page.
-- Keep full Git history and generated JSON. The publisher maintains direct redirects and rewrites same-site links. Check handwritten labels, relative links and heading fragments separately.
+- Keep full Git history and generated JSON. The publisher maintains direct redirects and rewrites same-site links. The first pull clears an old Markdown page and the second installs its redirect. Watch the publish run through both pulls. Test old addresses in a signed-out browser, including real heading fragments. Review labels, relative links and links in other repositories separately.
 
 ### Article indexes
 
-- Edit prose outside paired `sections` and `index:` markers. Merge the source change and let [index generation](https://labonsky.com/applications/wikijs/github-integration#automatic-article-indexes) update Home and overviews. Preserve UUIDs, order, custom labels and hidden entries in `.github/indexes.json`.
+- Edit prose outside paired `sections` and `index:` markers. Merge the source change and let [index generation](https://labonsky.com/applications/wikijs/github-integration#automatic-article-indexes) update Home and overviews. Home shows linked section headings and only their first level of links. Keep descriptions and nested lists on the overview pages. Preserve UUIDs, order, custom labels and hidden entries in `.github/indexes.json`.
 
 ### Section discovery
 
@@ -49,11 +49,13 @@
 
 ### Nested sections
 
-- [Nested overviews](https://labonsky.com/applications/wikijs/github-integration#nested-sections) list descendants with direct children first. Check Home, the parent and the moved subtree. A truncated API tree must stop cleanup.
+- [Nested overviews](https://labonsky.com/applications/wikijs/github-integration#nested-sections) group descendants under their nearest listed overview. A missing overview passes its articles up one level. Check Home, parent pages and the moved subtree. A truncated API tree must stop cleanup.
+- Networking groups **Private Access** and **Public Access**. Infrastructure groups **Cloud Lab** and **VPS Hosting**. Hardware groups the IEC guides under **Connectors**.
+- Under Local AI, keep **Model library** directly accessible. Use [Inference Engines](https://labonsky.com/local-ai/inference-engines) for Basalt and [Benchmarks](https://labonsky.com/local-ai/benchmarks) for the comparison, test environment and model reports. Preserve the existing Local AI heading links.
 
 ### Recursive sidebar menus
 
-- The shared menu comes from Actions. Wiki.js groups links using the reviewed `.github/theme/sidebar.html` block in **Body HTML Injection**. After theme changes or upgrades, test [expansion, direct loads and navigation](https://labonsky.com/applications/wikijs/github-integration#recursive-sidebar-menus) signed out. To undo the theme, remove only the marked `lab:recursive-sidebar` block and reload.
+- The shared menu comes from Actions. Wiki.js groups links using the reviewed `.github/theme/sidebar.html` block in **Body HTML Injection**. Back up the installed block before replacing it. The theme shades open buttons and nested panels by depth. It also retains query strings and fragments when an incoming article bookmark redirects one folder deeper within a section with the same slug. After theme changes or upgrades, test [expansion, direct loads and navigation](https://labonsky.com/applications/wikijs/github-integration#recursive-sidebar-menus) signed out. Restore the saved block to undo a change. Removing only the marked `lab:recursive-sidebar` block restores the native menu and removes bookmark handling.
 
 ### Section deletion
 
@@ -63,5 +65,6 @@
 ## Maintenance and recovery
 
 - For [rollback](https://labonsky.com/applications/wikijs/github-integration#roll-back-a-change), review original and generated changes together. Reverse moves with the same IDs or revert the affected changes through a PR. Verify both sources and the guest result.
-- Before a [Wiki.js upgrade](https://labonsky.com/applications/wikijs/maintenance-troubleshooting#update-wikijs), verify the backup restores independently. [Recovery](https://labonsky.com/applications/wikijs/maintenance-troubleshooting#roll-back-wikijs) requires the matching database and image. [Compose](https://labonsky.com/infrastructure/docker-compose) uses SHA-256 for fresh Git checkouts.
-- On 29 December 2026, [wiki #101](https://github.com/labonsky/wiki/pull/101) and [its publication](https://github.com/labonsky/wiki/actions/runs/52532795478) reconciled the operating guides with the deployed lab. Checked all 47 public pages, five attachments, nine indexes and the guest menu on Wiki.js 3.13.0. The Git trees, receipt, VPS checkout and storage cursor agreed. See the [earlier verification record](https://github.com/labonsky/context-cloud-lab/blob/785c199298fac88e6a8f50800f36e68acc9f09b85db064448589f12e898f2abf/wiki-sidebar.md) for run IDs, rollback tests, navigation fixtures and known limitations.
+- Before a [Wiki.js upgrade](https://labonsky.com/applications/wikijs/maintenance-troubleshooting#update-wikijs), verify the backup restores independently. [Recovery](https://labonsky.com/applications/wikijs/maintenance-troubleshooting#roll-back-wikijs) requires the matching database and image. [Compose](https://labonsky.com/infrastructure/vps-hosting/docker-compose) uses SHA-256 for fresh Git checkouts.
+- On 29 December 2026, [wiki #104](https://github.com/labonsky/wiki/pull/104) and [its publication](https://github.com/labonsky/wiki/actions/runs/52539736264) moved 14 articles and added seven overviews on Wiki.js 3.13.0. Verified 54 Markdown pages, 14 direct redirects, five attachments, 16 indexes and the guest menu. The Git trees, receipt, VPS checkout and storage cursor agreed.
+- Verified the installed theme against Git. Signed-out Chromium followed all 14 old URLs and landed on the original Basalt and virtualization headings. Checked the 22 Home links, expanded folder shading, keyboard controls, Back and Forward. Also verified the mobile drawer with touch input at a width of 390 pixels. See the [earlier verification record](https://github.com/labonsky/context-cloud-lab/blob/785c199298fac88e6a8f50800f36e68acc9f09b85db064448589f12e898f2abf/wiki-sidebar.md) for run IDs, rollback tests, navigation fixtures and known limitations.
