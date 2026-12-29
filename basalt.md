@@ -13,8 +13,8 @@
 
 ## Model library · 29 December 2026
 
-- [Operating guide and rollback](https://labonsky.com/local-ai/model-library) · [Dashboard #2](https://github.com/labonsky/models-cloud-lab/pull/2) · [Bootstrap #23](https://github.com/labonsky/bootstrap-cloud-lab/pull/23) · [Host checker #4](https://github.com/labonsky/check-cloud-lab/pull/4)
-- All model cards now share one scrollable grid. The loaded count jumps to each active variant in turn. Chromium replayed the HTTPS responses at five widths and verified sorting, the last card, expanded files and scrolling across refreshes.
+- [Operating guide and rollback](https://labonsky.com/local-ai/model-library) · [Dashboard #3](https://github.com/labonsky/models-cloud-lab/pull/3) · [Bootstrap #24](https://github.com/labonsky/bootstrap-cloud-lab/pull/24) · [Host checker #5](https://github.com/labonsky/check-cloud-lab/pull/5)
+- The single grid opens with the largest models first. Each card totals the sizes of all its variants. The loaded count jumps to each active variant in turn. Chromium replayed the HTTPS responses at five widths and verified sorting, the last card, expanded files and scrolling across refreshes.
 - `models-cloud-lab.service` is enabled. Tailscale Serve proxies persistent HTTPS 28443 to the loopback HTTP service on the same port. The model directory is mounted read-only and the API key is outside the mount. No Funnel or policy changes.
 - The lab host verified trusted HTTPS and matched 38 primary weight files across 29 model cards and 36 variants. Mistral MXFP4 → idle → DeepSeek STQ 3.250 → idle displayed correctly. Native DeepSeek MXFP4 stayed on the same card and remained unmarked.
 - The effective policy allows FW13 on TCP 28443. The VPS is restricted to SSH. No browser check from FW13 was performed. Both GPUs returned to idle and the guests stayed parked.
