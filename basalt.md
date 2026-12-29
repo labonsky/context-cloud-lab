@@ -16,7 +16,16 @@ Use the regular account on LAB through MCP. [Local AI](https://labonsky.com/loca
 
 - **DeepSeek V4.1 Flash** — Keep STQ 3.250 in split mode with direct Engram reads. It avoided NVMe expert spill in both benchmark suites. For native MXFP4 prefer split for throughput. Verify placement after startup. Peer mode reduced spill but slowed generation and left experts on NVMe despite the planner’s prediction.
 - **Mistral 5 Nano** — Use MXFP4 in tensor mode, INT8 KV, speculation 4 and one text slot. Both launcher profiles use two GPUs and a 1,048,576-token context.
-- [DeepSeek](https://labonsky.com/local-ai/benchmarks/deepseek) and [Mistral](https://labonsky.com/local-ai/benchmarks/mistral) benchmarks used v0.11.0. They did not compare answer quality.
+- [DeepSeek](https://labonsky.com/local-ai/benchmarks/deepseek) and [Mistral](https://labonsky.com/local-ai/benchmarks/mistral) engine comparisons used v0.11.0. See the separate [v0.12.0 lens results](#optional-deepseek-lenses) for answer checks.
+
+## Optional DeepSeek lenses
+
+- [Launcher #12](https://github.com/labonsky/basalt-cloud-lab/pull/12) keeps stock as the default. Both adapters are already installed on LAB. Use `python3 basalt.py start deepseek --lenses` for one split-mode engine. Set `model` explicitly to `deepseek`, `deepseek-piecrust` or `deepseek-blaschke`. The same key grants access to all three. Stop and start ordinary DeepSeek to disable adapter selection.
+- Follow the [operating guide](https://labonsky.com/local-ai/inference-engines/basalt#optional-deepseek-lenses) for recovery. `install-lenses` requires a stopped service and the existing STQ pack. It uses pinned inputs, converts the Piecrust edit, verifies both outputs and installs the pair with `models.json` in `~/.local/share/basalt-cloud-lab/lenses/`. Keep them outside `models/`. On an engine upgrade, check converter compatibility and router behavior again.
+- Expect three IDs under `/v1/models` with both adapters parented to `deepseek`, and just one loaded STQ 3.250 variant on the dashboard. Authenticated chat with a missing or unknown model returned 404. Repeat starts and incompatible launch attempts preserved the running process.
+- On 29 December 2026 Claude Code staged the adapters and ran the first comparison. A separate installation reproduced both adapter files byte for byte. Seventeen isolated checks passed. The merged launcher passed authenticated loopback and same-host tailnet tests for all three IDs. A second device remains untested. After shutdown both GPUs were idle and both transient units and the temporary mapping were gone. All 6 park checks and 113 host checks passed.
+- [Local lens results](https://labonsky.com/local-ai/benchmarks/deepseek#optional-lenses) cover two runs with all three IDs and a standalone stock control. Neither lens showed a consistent advantage across tasks. With reasoning off, Piecrust passed 8/10 checks twice, the stock alias passed 8/10 then 7/10, and Blaschke passed 7/10 twice. All three answered the three missed questions correctly with default reasoning on retest. Keep stock as the default.
+- To repeat the comparison, run `python3 benchmark_lenses.py` in lens mode or add `--stock` on ordinary DeepSeek. Both commands leave the server running.
 
 ## Engine upgrades
 
