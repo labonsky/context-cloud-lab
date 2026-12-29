@@ -20,8 +20,10 @@ Use the regular account on LAB through MCP. [Local AI](https://labonsky.com/loca
 
 ## Engine upgrades
 
-- Check the [launcher pin](https://github.com/labonsky/basalt-cloud-lab/blob/main/basalt.py), installed binary and release compatibility independently. Verify the release archive against the published digest. The installer’s model checksums cover new packs.
+- A repeated start checks the versioned service description and working directory as well as profile, mode, context, health and Serve. An unversioned or mismatched unit stays running. Finish requests before stopping it.
+- Check the [launcher pin](https://github.com/labonsky/basalt-cloud-lab/blob/main/basalt.py), installed binary and release compatibility independently. Update `VERSION` and `ARCHIVE_SHA256` together. The launcher checks new Linux x64 archives before extraction and new model packs separately. Existing engine directories are reused without a fresh integrity check.
 - Follow the [operating guide](https://labonsky.com/local-ai/inference-engines/basalt) for upgrades and rollback. Preserve existing packs, the API key and the prior versioned engine. Check `basalt doctor` and each affected profile. For rollback, stop the engine and use the matching previous launcher and installation.
+- [Launcher #11](https://github.com/labonsky/basalt-cloud-lab/pull/11) passed 11 isolated checks on 29 December 2026. All 319 packaged files matched the verified v0.12.0 archive. Mistral tensor and DeepSeek STQ split each passed authenticated health and chat on loopback and the host’s own tailnet address. The dashboard identified both variants. Repeat and conflicting starts preserved the process. Both units and the temporary mapping were gone after shutdown.
 - [Launcher #9](https://github.com/labonsky/basalt-cloud-lab/pull/9) pinned v0.12.0 on 29 December 2026. A [Claude Code](claude-code.md) run at `--effort high` installed it alongside v0.11.0. Independent checks matched the archive digest and 319 packaged files. Both GPUs passed doctor. Both profiles passed health, chat, dashboard detection and shutdown. Long prompts, throughput and a second client were outside the upgrade test.
 
 ## Model library
