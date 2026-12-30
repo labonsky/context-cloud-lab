@@ -37,9 +37,10 @@ Use the regular account on LAB through MCP. [Local AI](https://labonsky.com/loca
 
 ## Model library
 
-- [Operating guide and rollback](https://labonsky.com/local-ai/model-library) · [Dashboard #5](https://github.com/labonsky/models-cloud-lab/pull/5) · [Bootstrap #26](https://github.com/labonsky/bootstrap-cloud-lab/pull/26) · [Host checker #7](https://github.com/labonsky/check-cloud-lab/pull/7)
+- [Operating guide and rollback](https://labonsky.com/local-ai/model-library) · [Dashboard #6](https://github.com/labonsky/models-cloud-lab/pull/6) · [Bootstrap #31](https://github.com/labonsky/bootstrap-cloud-lab/pull/31) · [Host checker #10](https://github.com/labonsky/check-cloud-lab/pull/10)
 - `models-cloud-lab.service` stays online when inference stops. Tailscale Serve proxies tailnet HTTPS on `28443` to loopback HTTP on that port. Use the private DNS name from `sudo -n tailscale serve status`. Keep the model mount read-only, the key outside it and Funnel off. The workstation has access to `28443`. The VPS has SSH access only, so run dashboard checks on LAB.
 - The [host checker](host.md#setup-and-verification) verifies the dashboard. For a dashboard release, update [bootstrap and checker dependencies](host.md#installer-dependencies). Test the family and individual views, filters, sorting, reload and live model detection.
+- [Installer #6](https://github.com/labonsky/models-cloud-lab/pull/6) backs up application and unit files, validates the JSON inventory before enabling the service and attempts to restore the previous service and private Serve route on failure. On 29 December 2026, 146 isolated scenarios passed. Live files matched, and the API (36 variants) and intended route passed without a reinstall.
 - The default groups by family and sorts by total matching variant size, largest first. TranslateGemma belongs to Gemma. Unknown labels stay separate. Browser storage retains preferences. [Prior dashboard checks](https://github.com/labonsky/context-cloud-lab/blob/785c199298fac88e6a8f50800f36e68acc9f09b85db064448589f12e898f2abf/basalt.md) cover five viewport widths, access limits and model switching.
 
 ## Model download checks
