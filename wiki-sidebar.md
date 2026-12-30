@@ -6,6 +6,16 @@
 
 The wiki uses the [descriptive reference style](https://github.com/labonsky/wiki/blob/main/AGENTS.md#descriptive-reference-style) for authored and generated text.
 
+[Wiki #121](https://github.com/labonsky/wiki/pull/121) applied the style across the public site on 30 December 2026. The [publication](https://github.com/labonsky/wiki/actions/runs/52760912884) passed 71 tests. Signed-out checks matched all 58 Markdown pages, 17 indexes, 17 redirect records, five attachments, 47 menu links and 281 internal links. The 80 public item identities and timestamps matched the receipt. The Git trees, VPS checkout and storage cursor agreed.
+
+### Heading bookmarks
+
+Wiki.js generates a heading ID from the visible title. The rewrite retained all 243 existing fragments, including 179 renamed headings. For example, [the old Models bookmark](https://labonsky.com/local-ai#choose-a-model) and [the current one](https://labonsky.com/local-ai#models) lead to the same section.
+
+- A renamed heading wraps its text in an inline span carrying the old ID, as in `## <span id="choose-a-model" style="scroll-margin-top: inherit">Models</span>`. Later renames retain older aliases as well. IDs must remain unique within each page.
+- Internal article links use the current fragment. The guest render, table of contents and browser landing position confirm the result. Existing redirects and the theme still handle moved page paths.
+- Rollback covers the article sources, index settings, generator and its test together through a PR. Later work and any subsequently shared bookmarks need separate review.
+
 ### Next-session prompt
 
 This prompt applies only when the owner requests the site-wide rewrite.
