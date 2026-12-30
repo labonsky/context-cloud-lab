@@ -12,6 +12,8 @@ The wiki uses the [descriptive reference style](https://github.com/labonsky/wiki
 
 Wiki.js generates a heading ID from the visible title. The rewrite retained all 243 existing fragments, including 179 renamed headings. For example, [the old Models bookmark](https://labonsky.com/local-ai#choose-a-model) and [the current one](https://labonsky.com/local-ai#models) lead to the same section.
 
+[Wiki #122](https://github.com/labonsky/wiki/pull/122) refined the wording on 20 pages and changed nine more headings. After [publication](https://github.com/labonsky/wiki/actions/runs/52762982198), a signed-out browser verified all 188 earlier heading IDs across 33 pages. On the [installation page](https://labonsky.com/applications/wikijs/installation#debian-host-configuration), nested spans preserve both `#1-prepare-debian` and `#1-debian-host` under `#debian-host-configuration`.
+
 - A renamed heading wraps its text in an inline span carrying the old ID, as in `## <span id="choose-a-model" style="scroll-margin-top: inherit">Models</span>`. Later renames retain older aliases as well. IDs must remain unique within each page.
 - Internal article links use the current fragment. The guest render, table of contents and browser landing position confirm the result. Existing redirects and the theme still handle moved page paths.
 - Rollback covers the article sources, index settings, generator and its test together through a PR. Later work and any subsequently shared bookmarks need separate review.
