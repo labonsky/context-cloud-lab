@@ -4,7 +4,7 @@ This [shared context](https://github.com/labonsky/context-cloud-lab) is for Chat
 
 **Use competitive bidding for every LAB assignment by default.** Claude Code and Gemini Neon High bid independently. ChatGPT (Astra) presents both bids, combines their strongest compatible parts into one proposal and chooses one agent to carry it out. Follow [LAB assignments](assignments.md) unless the user says otherwise. If you were called as a bidder, executor or reviewer, do only that step.
 
-The [Work Commissioning Playbook](https://labonsky.com/playbooks/operations-playbook) includes a reusable assignment brief and a worked example.
+The [Work Commissioning Playbook](https://labonsky.com/playbooks/work-commissioning-playbook) includes a reusable assignment brief and a worked example.
 
 | Task | Context |
 |---|---|
