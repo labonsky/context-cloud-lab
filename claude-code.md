@@ -2,7 +2,7 @@
 
 [Shared LAB context](README.md) · [LAB assignments](assignments.md) · [MCP access](mcp.md)
 
-ChatGPT remains responsible for the task, verification and GitHub workflow. Claude bids on every [LAB assignment](assignments.md) and executes the ones it wins. Bids are read-only and use `Read,Glob,Grep`, or the web tools below for research. Run Claude on the LAB host as the regular signed-in user through [MCP](mcp.md#reach-the-lab-host).
+ChatGPT remains responsible for the task, verification and GitHub workflow. Claude and Gemini bid independently on each [LAB assignment](assignments.md). Astra combines their strongest compatible ideas into one proposal and chooses one agent to carry it out. Claude’s bids are read-only and use `Read,Glob,Grep`, or the web tools below for research. Run Claude on the LAB host as the regular signed-in user through [MCP](mcp.md#reach-the-lab-host).
 
 ## Independent audits
 
@@ -51,8 +51,8 @@ printf '%s\n' 'You are a read-only researcher. Do not delegate or open new bids.
 
 ## Delegate implementation to Claude
 
-- Commission Claude when it [wins the assignment](assignments.md#bidding-and-execution) or the user explicitly selects it. Execution does not start another round of bidding. Keep a read-only assignment read-only.
+- When Astra [selects Claude](assignments.md#bidding-and-execution), give Claude the combined proposal, agreed scope and acceptance checks. Honor any explicit agent choice from the user. Execution does not start another round of bidding. Keep a read-only assignment read-only.
 - Record the starting state, define the allowed files and operations, and enable only the tools the task needs. For repository work, prepare the branch first. The [Basalt v0.12.0 upgrade](basalt.md) used `claude -p --effort high`.
 - Require Claude to finish with a report covering files and systems changed, tests and results, skipped or failed steps, remaining risks, rollback instructions and usage.
-- After Claude finishes, independently audit its report against the original request. Review the full diff, check the live system against the starting state and rerun relevant checks. Look for unreported changes and missing work.
+- After Claude finishes, independently check the result against the request and the commissioned proposal. Review the full diff, check the live system against the starting state and rerun relevant checks. Look for unreported changes and missing work.
 - Complete the audit before merging or declaring success. Tell the user what you verified and flag any unresolved discrepancies.
