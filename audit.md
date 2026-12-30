@@ -88,7 +88,7 @@ Read the repository instructions first. In each relevant temporary checkout, ins
 A review alone ends at the report. When the user authorizes fixes, run the [assignment workflow](assignments.md#bidding-and-execution) with these additions.
 
 1. Keep the same finding IDs in the briefs, bids, commissions and report. Judge each authorized fix separately.
-2. Present both options and the deciding difference for each finding.
+2. For each finding, present both bids, the combined proposal and why you chose the agent to carry it out.
 3. Use separate working copies when commissions touch the same files.
 4. The coordinator reviews each diff, reconciles overlaps and tests the failure case and normal operation independently. Authority to fix does not cover [experiments](assignments.md#experiments-need-written-permission). Follow the [repository workflow](README.md#working-rules). Verify the merged source and any deployment before closing the finding.
 5. Repeat the original audit scope with both reviewers against the merged revisions. This is [internal verification](assignments.md#assignments-and-internal-steps), with no new bidding or award. Return the decision, implementer, tests, rollback and remaining risks for each ID. Keep proposals and usage figures private.
