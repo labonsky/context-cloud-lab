@@ -15,7 +15,7 @@ cd ~/projects/check-cloud-lab && ./check-cloud-lab.py
 - Inspect the summary and any warnings. Exit 0 means all checks passed, 1 means failure and 2 means warnings or skipped checks. If privileged reads are unavailable, the checker can still run with reduced coverage.
 - Check the login environment before diagnosing PATH or editor failures. After group changes, verify from a fresh login. The audit does not test failover or measure GPU clocks under load.
 - On 30 December 2026, [checker #10](https://github.com/labonsky/check-cloud-lab/pull/10), tied to [bootstrap #31](https://github.com/labonsky/bootstrap-cloud-lab/pull/31), passed 113 live checks with zero warnings or failures (no staging on the existing install), plus 13 isolated marker and digest cases.
-- The [30 December 2026 experiment record](https://labonsky.com/infrastructure/cloud-lab/experiments-2026-12-30) covers separate CPU and GPU loads, recovery on isolated copies and a managed cloud start and return to park. These runs were outside the regular host check.
+- The [30 December 2026 Operational Validation record](https://labonsky.com/infrastructure/cloud-lab/operational-validation-2026-12-30) covers separate CPU and GPU loads, recovery on isolated copies and a managed cloud start and return to park. These runs were outside the regular host check.
 - On 29 December 2026, [checker #8](https://github.com/labonsky/check-cloud-lab/pull/8) and [#9](https://github.com/labonsky/check-cloud-lab/pull/9) were verified with 113 passing live checks without warnings or failures. The checker verifies the exact managed bond block, duplicate declarations, the private model library route and cooling recovery state. Recheck after changes.
 
 ## Cooling recovery
