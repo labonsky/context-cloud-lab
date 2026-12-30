@@ -64,6 +64,7 @@ Wiki.js generates a heading ID from the visible title. The rewrite retained all 
 
 ### Article indexes
 
+- The publisher reads `.github/indexes.json` from `main`. [Wiki #124](https://github.com/labonsky/wiki/pull/124) removed the unused copy from `wiki-live`. The [cleanup run](https://github.com/labonsky/wiki/actions/runs/52766463829) changed only that file and synchronized the VPS without changing `en/` or the receipt. The [next run](https://github.com/labonsky/wiki/actions/runs/52766624688) verified all 80 public items and 17 indexes without another commit.
 - Edit prose outside paired `sections` and `index:` markers. Merge the source change and let [index generation](https://labonsky.com/applications/wikijs/github-integration#automatic-article-indexes) update Home and overviews. Home shows linked section headings and only their first level of links. Keep descriptions and nested lists on the overview pages. Preserve UUIDs, order, custom labels and hidden entries in `.github/indexes.json`.
 
 ### Section discovery
