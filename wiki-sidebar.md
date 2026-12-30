@@ -48,7 +48,7 @@
 
 - [Add a section](https://labonsky.com/applications/wikijs/github-integration#add-or-rename-a-section) with its overview and at least one child. Change the overview title to rename a label. For a path change, move the overview and directory together with their IDs intact.
 
-[Playbooks](https://labonsky.com/playbooks) is a top-level section. [Wiki #114](https://github.com/labonsky/wiki/pull/114) moved the [LAB operations playbook](https://labonsky.com/playbooks/operations-playbook) out of Cloud Lab. After [publication](https://github.com/labonsky/wiki/actions/runs/52749711112), signed-out desktop and mobile checks confirmed one sidebar entry. The old address redirects to the article but drops the query string and heading fragment. Use the new address for deep links.
+[Playbooks](https://labonsky.com/playbooks) is a top-level section. [Wiki #114](https://github.com/labonsky/wiki/pull/114) moved the [LAB operations playbook](https://labonsky.com/playbooks/operations-playbook) out of Cloud Lab. After [publication](https://github.com/labonsky/wiki/actions/runs/52749711112), signed-out desktop and mobile checks confirmed one sidebar entry. [Wiki #115](https://github.com/labonsky/wiki/pull/115) restored query strings and heading fragments on old playbook links, including the `/en/` form. Signed-out desktop and mobile checks confirmed the heading was visible and Back and Forward worked.
 
 ### Nested sections
 
@@ -58,7 +58,7 @@
 
 ### Recursive sidebar menus
 
-- The shared menu comes from Actions. Wiki.js groups links using the reviewed `.github/theme/sidebar.html` block in **Body HTML Injection**. Back up the installed block before replacing it. The theme shades open buttons and nested panels by depth. It also retains query strings and fragments when an incoming article bookmark redirects one folder deeper within a section with the same slug. After theme changes or upgrades, test [expansion, direct loads and navigation](https://labonsky.com/applications/wikijs/github-integration#recursive-sidebar-menus) signed out. Restore the saved block to undo a change. Removing only the marked `lab:recursive-sidebar` block restores the native menu and removes bookmark handling.
+- The shared menu comes from Actions. Wiki.js groups links using the reviewed `.github/theme/sidebar.html` block in **Body HTML Injection**. Back up the installed block before replacing it. The theme shades open buttons and nested panels by depth. It retains the original query and fragment on the first automatic redirect for a move one folder deeper within a section with the same slug, or for the Cloud Lab to Playbooks move above. Keep `?redirect=no` available for inspection. After theme changes or upgrades, test [expansion, direct loads and navigation](https://labonsky.com/applications/wikijs/github-integration#recursive-sidebar-menus) signed out. Restore the saved block to undo a change. Removing only the marked `lab:recursive-sidebar` block restores the native menu and removes bookmark handling.
 
 ### Section deletion
 
