@@ -15,6 +15,7 @@ The [Work Commissioning Playbook](https://labonsky.com/playbooks/work-commission
 | Debian setup, hardware, networking, installer pins or host checks | [LAB host](host.md) |
 | OpenStack, Kolla, Terraform, Ironic, K3s or the cloud lab lifecycle | [OpenStack lab](openstack.md) |
 | Basalt inference, benchmarks, model downloads or the model library | [Basalt](basalt.md) |
+| New Wiki.js articles and updates | [Default writing style](wiki-sidebar.md#wiki-writing-style) |
 | Wiki.js publishing, synchronization, navigation or recovery | [Wiki.js](wiki-sidebar.md) |
 | Any Claude Code invocation, including usage checks, retries and delegated work | [Claude Code](claude-code.md) |
 | Any Antigravity CLI (`agy`) task, including Gemini reviews, quota checks and retries | [Antigravity CLI](antigravity-cli.md) |

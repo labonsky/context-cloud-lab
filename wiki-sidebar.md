@@ -4,7 +4,13 @@
 
 ## Wiki writing style
 
-The wiki uses the [descriptive reference style](https://github.com/labonsky/wiki/blob/main/AGENTS.md#descriptive-reference-style) for authored and generated text.
+**Every new Wiki.js article and every update follows the [descriptive reference style](https://github.com/labonsky/wiki/blob/main/AGENTS.md#descriptive-reference-style) by default.** This covers changes in Git and in Wiki.js, including playbooks, Home, section overviews and generated indexes.
+
+Headings name topics. Openings explain the subject directly. The text describes how the system works and why it is configured that way, without directing the reader to the next task. Procedures retain their technical meaning, commands, dependencies, order, warnings, approval requirements and rollback details.
+
+Editorial review covers the changed text, including titles, descriptions, link text, tables, diagrams, captions, navigation labels and generated summaries. Renamed headings retain [all earlier bookmarks](#heading-bookmarks).
+
+### Publication history
 
 [Wiki #121](https://github.com/labonsky/wiki/pull/121) applied the style across the public site on 30 December 2026. The [publication](https://github.com/labonsky/wiki/actions/runs/52760912884) passed 71 tests. Signed-out checks matched all 58 Markdown pages, 17 indexes, 17 redirect records, five attachments, 47 menu links and 281 internal links. The 80 public item identities and timestamps matched the receipt. The Git trees, VPS checkout and storage cursor agreed.
 
@@ -17,20 +23,6 @@ Wiki.js generates a heading ID from the visible title. The rewrite retained all 
 - A renamed heading wraps its text in an inline span carrying the old ID, as in `## <span id="choose-a-model" style="scroll-margin-top: inherit">Models</span>`. Later renames retain older aliases as well. IDs must remain unique within each page.
 - Internal article links use the current fragment. The guest render, table of contents and browser landing position confirm the result. Existing redirects and the theme still handle moved page paths.
 - Rollback covers the article sources, index settings, generator and its test together through a PR. Later work and any subsequently shared bookmarks need separate review.
-
-### Next-session prompt
-
-This prompt applies only when the owner requests the site-wide rewrite.
-
-```text
-Read https://github.com/labonsky/context-cloud-lab and https://github.com/labonsky/wiki/blob/main/AGENTS.md.
-
-Rewrite the entire Wiki.js site at https://labonsky.com in the style of a descriptive technical reference. Cover every article and playbook, Home, section overviews, navigation labels, descriptions and generated indexes.
-
-Explain how systems work and why they are configured as they are. Avoid telling the reader what to do next. Use topic headings such as “Models” in place of “Choose a model”. Replace openings like “Start with…” with a direct explanation of the subject.
-
-Preserve technical meaning, commands, procedure order, warnings and approval requirements. Keep existing links and bookmarks working, including links to renamed headings. Publish the rewrite and verify the result across the live wiki.
-```
 
 ## Documentation workflow
 
