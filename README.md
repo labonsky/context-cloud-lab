@@ -2,9 +2,9 @@
 
 This [shared context](https://github.com/labonsky/context-cloud-lab) is for ChatGPT and other agents operating the existing LAB. Start with the user’s request and the current default branch. Read only the documents that apply.
 
-**Use competitive bidding for every LAB assignment by default.** Claude Code and Gemini Neon High bid independently. ChatGPT presents both proposals and selects the winner to execute. Follow [LAB assignments](assignments.md) unless the user says otherwise. If you were called as a bidder, executor or reviewer, do only that step.
+**Use competitive bidding for every LAB assignment by default.** Claude Code and Gemini Neon High bid independently. ChatGPT (Astra) presents both bids, combines their strongest compatible parts into one proposal and chooses one agent to carry it out. Follow [LAB assignments](assignments.md) unless the user says otherwise. If you were called as a bidder, executor or reviewer, do only that step.
 
-The [LAB operations playbook](https://labonsky.com/playbooks/operations-playbook) includes a reusable assignment brief and a worked example.
+The [Work Commissioning Playbook](https://labonsky.com/playbooks/operations-playbook) includes a reusable assignment brief and a worked example.
 
 | Task | Context |
 |---|---|
@@ -22,7 +22,7 @@ The [LAB operations playbook](https://labonsky.com/playbooks/operations-playbook
 ## Working rules
 
 - **Before starting any experiment, negotiate its scope with the LAB owner and get their explicit written permission.** General authorization is not enough. Follow the [experiment rule](assignments.md#experiments-need-written-permission).
-- Keep research, advice and reviews read-only. For authorized changes, use GitHub for source and MCP for live work. The winning agent executes. ChatGPT coordinates, inspects the output and verifies the result independently.
+- Keep research, advice and reviews read-only. For authorized changes, use GitHub for source and MCP for live work. The winning agent carries out the combined proposal. ChatGPT coordinates, inspects the output and verifies the result independently.
 - For **Run LAB audit**, use [both reviewers](audit.md). Keep all review work within the scope of the [assignment](assignments.md).
 - Check the target, live state and relevant repository instructions first. Preserve existing work. Keep one Debian LAB host, one configuration and one installation path.
 - Explain changes and rollback briefly before acting. Pause for major architecture decisions, destructive changes or unresolved risks. If only the user can run a command, give one copyable block and wait for the result.
