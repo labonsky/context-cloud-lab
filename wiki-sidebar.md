@@ -2,6 +2,24 @@
 
 [Shared LAB context](README.md) · [Private wiki repository](https://github.com/labonsky/wiki) · [Publishing guide](https://labonsky.com/applications/wikijs/github-integration) · [MCP access](mcp.md)
 
+## Wiki writing style
+
+The wiki uses the [descriptive reference style](https://github.com/labonsky/wiki/blob/main/AGENTS.md#descriptive-reference-style) for authored and generated text.
+
+### Next-session prompt
+
+This prompt applies only when the owner requests the site-wide rewrite.
+
+```text
+Read https://github.com/labonsky/context-cloud-lab and https://github.com/labonsky/wiki/blob/main/AGENTS.md.
+
+Rewrite the entire Wiki.js site at https://labonsky.com in the style of a descriptive technical reference. Cover every article and playbook, Home, section overviews, navigation labels, descriptions and generated indexes.
+
+Explain how systems work and why they are configured as they are. Avoid telling the reader what to do next. Use topic headings such as “Models” in place of “Choose a model”. Replace openings like “Start with…” with a direct explanation of the subject.
+
+Preserve technical meaning, commands, procedure order, warnings and approval requirements. Keep existing links and bookmarks working, including links to renamed headings. Publish the rewrite and verify the result across the live wiki.
+```
+
 ## Documentation workflow
 
 1. Inspect the current `main` source, the live article and recent **Publish Wiki.js** runs. Look for pending edits on either side. Use GitHub for repository work and MCP on the Hetzner VPS for the installation and timer.
