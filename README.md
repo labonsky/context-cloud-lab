@@ -4,7 +4,7 @@ This [shared context](https://github.com/labonsky/context-cloud-lab) is for Chat
 
 **Use competitive bidding for every LAB assignment by default.** Claude Code and Gemini Neon High bid independently. ChatGPT presents both proposals and selects the winner to execute. Follow [LAB assignments](assignments.md) unless the user says otherwise. If you were called as a bidder, executor or reviewer, do only that step.
 
-The [LAB operations playbook](https://labonsky.com/infrastructure/cloud-lab/operations-playbook) includes a reusable assignment brief and a worked example.
+The [LAB operations playbook](https://labonsky.com/playbooks/operations-playbook) includes a reusable assignment brief and a worked example.
 
 | Task | Context |
 |---|---|
