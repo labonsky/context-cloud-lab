@@ -30,9 +30,10 @@ The quoted delimiter keeps variable expansion on the LAB host. Keep host identif
 
 ## Installer recovery
 
-- [Installer #10](https://github.com/labonsky/mcp-cloud-lab/pull/10) checks the input format before granting sudo. It starts the persistent service and enables it after readiness. A failed reinstall restores the previous files and leaves the previous service stopped. Check the [recovery instructions](https://labonsky.com/applications/mcp-cloud-lab) before restarting it from an independent console.
+- [Installer #10](https://github.com/labonsky/mcp-cloud-lab/pull/10) checks the input format before granting sudo. It starts the persistent service and enables it after readiness.
+- [Installer #11](https://github.com/labonsky/mcp-cloud-lab/pull/11) preserves an existing grant and enablement after confirming the unit’s load, activity and enablement states. On failure it rolls back only its own changes and revokes a new grant. If shutdown is uncertain, it does not swap files. It keeps a private backup and reports incomplete recovery. After a successful rollback the prior service remains stopped. Check the service state and [recovery instructions](https://labonsky.com/applications/mcp-cloud-lab) before restarting from an independent console.
 - Ordinary failure handling cannot run after power loss or SIGKILL. Check the grant, service, saved environment and root-only backup before retrying. Keep the backup private.
-- The installer was exercised with isolated stand-ins for setup failures. The live service retained its existing configuration.
+- On 29 December 2026, #11 passed 46 isolated scenarios. The deployed files matched, the service was active and enabled, and readiness returned 200. The installer was not rerun live.
 
 ## Verification · 29 December 2026
 
