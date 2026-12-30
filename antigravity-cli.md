@@ -2,7 +2,7 @@
 
 [Shared LAB context](README.md) · [LAB assignments](assignments.md) · [MCP access](mcp.md) · [CLI reference](https://antigravity.google/docs/cli/reference/)
 
-Gemini Neon High bids on every [LAB assignment](assignments.md) through Google Antigravity CLI (`agy`) and executes the ones it wins. Bids are read-only. ChatGPT owns verification and the GitHub workflow.
+Gemini Neon High and Claude bid independently on each [LAB assignment](assignments.md). Gemini uses Google Antigravity CLI (`agy`). Astra combines their strongest compatible ideas into one proposal and chooses one agent to carry it out. Bids are read-only. ChatGPT owns verification and the GitHub workflow.
 
 ## Before delegating
 
@@ -66,7 +66,7 @@ jq -e '.status == "SUCCESS" and ((.response // "") | length > 0)' "$run/result.j
 
 - Check the exit code, JSON `status`, `error`, answer and stderr. In [headless mode](https://antigravity.google/docs/cli/headless/) a denied tool can leave the exit code at zero. Look for skipped steps or pending subagents. Verify findings against the exact source revision and check the working tree and relevant live state.
 - Report the model, before/after percentages remaining by group and window, reset times and warnings. Take `input_tokens`, `output_tokens`, `thinking_tokens`, `cache_read_tokens` and `total_tokens` from the final task JSON’s `usage`. Use the reported total directly. Keep separate calls distinct and mark missing counts unknown. Quota percentages cannot be converted to token counts.
-- For authorized implementation after a win, keep the same model pin and quota checks. Prepare the branch first, scope files and operations, and request changes, tests, skipped work, risks, rollback and usage in the report. Review the diff and rerun checks before merging. The example above is read-only. For file edits, LAB has used `--mode accept-edits` in a disposable working copy. Review the result before applying it to the branch.
+- When Astra selects Gemini, give it the combined proposal, agreed scope and acceptance checks. Keep the same model pin and quota checks. For authorized changes, prepare the branch first, scope files and operations, and request changes, tests, skipped work, risks, rollback and usage in the report. Review the diff against the request and the commissioned proposal. Rerun checks before merging. The example above is read-only. For file edits, LAB has used `--mode accept-edits` in a disposable working copy. Review the result before applying it to the branch.
 
 ## Verified on LAB · 29 December 2026
 
