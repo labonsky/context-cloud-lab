@@ -9,6 +9,7 @@ The [LAB operations playbook](https://labonsky.com/infrastructure/cloud-lab/oper
 | Task | Context |
 |---|---|
 | Any new assignment, including routine changes, documentation, lookups, research and live work | [LAB assignments](assignments.md) |
+| Any experiment, including workloads, benchmarks and trials on copies | [Experiment permission](assignments.md#experiments-need-written-permission) |
 | **Run LAB audit** · All repositories, documentation and live state with Claude Code and Gemini Neon High | [LAB audit](audit.md) |
 | ChatGPT Work access, MCP or remote administration | [MCP access](mcp.md) |
 | Debian setup, hardware, networking, installer pins or host checks | [LAB host](host.md) |
@@ -20,6 +21,7 @@ The [LAB operations playbook](https://labonsky.com/infrastructure/cloud-lab/oper
 
 ## Working rules
 
+- **Before starting any experiment, negotiate its scope with the LAB owner and get their explicit written permission.** General authorization is not enough. Follow the [experiment rule](assignments.md#experiments-need-written-permission).
 - Keep research, advice and reviews read-only. For authorized changes, use GitHub for source and MCP for live work. The winning agent executes. ChatGPT coordinates, inspects the output and verifies the result independently.
 - For **Run LAB audit**, use [both reviewers](audit.md). Keep all review work within the scope of the [assignment](assignments.md).
 - Check the target, live state and relevant repository instructions first. Preserve existing work. Keep one Debian LAB host, one configuration and one installation path.
