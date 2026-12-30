@@ -48,6 +48,8 @@
 
 - [Add a section](https://labonsky.com/applications/wikijs/github-integration#add-or-rename-a-section) with its overview and at least one child. Change the overview title to rename a label. For a path change, move the overview and directory together with their IDs intact.
 
+[Playbooks](https://labonsky.com/playbooks) is a top-level section. [Wiki #114](https://github.com/labonsky/wiki/pull/114) moved the [LAB operations playbook](https://labonsky.com/playbooks/operations-playbook) out of Cloud Lab. After [publication](https://github.com/labonsky/wiki/actions/runs/52749711112), signed-out desktop and mobile checks confirmed one sidebar entry. The old address redirects to the article but drops the query string and heading fragment. Use the new address for deep links.
+
 ### Nested sections
 
 - [Nested overviews](https://labonsky.com/applications/wikijs/github-integration#nested-sections) group descendants under their nearest listed overview. A missing overview passes its articles up one level. Check Home, parent pages and the moved subtree. A truncated API tree must stop cleanup.
