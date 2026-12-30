@@ -76,7 +76,8 @@ Wiki.js generates a heading ID from the visible title. The rewrite retained all 
 ### Nested sections
 
 - [Nested overviews](https://labonsky.com/applications/wikijs/github-integration#nested-sections) group descendants under their nearest listed overview. A missing overview passes its articles up one level. Check Home, parent pages and the moved subtree. A truncated API tree must stop cleanup.
-- Networking groups **Private Access** and **Public Access**. Infrastructure groups **Cloud Lab** and **VPS Hosting**. Hardware groups the IEC guides under **Connectors**.
+- Networking groups **Private Access** and **Public Access**. Infrastructure groups **Nodes**, **Cloud Lab** and **VPS Hosting**. Hardware groups the IEC guides under **Connectors**.
+- [Nodes](https://labonsky.com/infrastructure/nodes) covers the host inventory, management connections and guest networks. Its [Unraid NAS](https://labonsky.com/infrastructure/nodes/nas) entry distinguishes local LAB storage from a proposed NAS copy. A direct Tailscale connection confirms reachability. A mirror claim depends on destination evidence and a comparison with the source.
 - Under Local AI, keep **Model library** directly accessible. Use [Inference Engines](https://labonsky.com/local-ai/inference-engines) for Basalt and [Benchmarks](https://labonsky.com/local-ai/benchmarks) for the comparison, test environment and model reports. Preserve the existing Local AI heading links.
 
 ### Recursive sidebar menus
