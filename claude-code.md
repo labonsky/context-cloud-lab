@@ -2,13 +2,22 @@
 
 [Shared LAB context](README.md) · [LAB assignments](assignments.md) · [MCP access](mcp.md)
 
-ChatGPT remains responsible for the task, verification and GitHub workflow. Claude and Gemini bid independently on each [LAB assignment](assignments.md). Astra combines their strongest compatible ideas into one proposal and chooses one agent to carry it out. Claude’s bids are read-only and use `Read,Glob,Grep`, or the web tools below for research. Run Claude on the LAB host as the regular signed-in user through [MCP](mcp.md#reach-the-lab-host).
+The [four rules](assignments.md) apply to Astra, Claude Code and Gemini Neon High. Every brief, including bids, follow-ups, implementation and reviews, carries the same instruction.
+
+```text
+Stay within the request. Report only problems you can show.
+Offer changes only when asked. Use everyday English.
+```
+
+A wiki and repository review compares the documents with the code. Live checks require a request that includes them. Missing evidence is a limit on the answer. Do not list it as a defect.
+
+ChatGPT remains responsible for the task, verification and GitHub workflow. Claude and Gemini normally work independently unless the owner chooses direct work. For requested changes, Astra combines their strongest compatible ideas into one proposal and chooses one agent to carry it out. Claude’s bids are read-only and use `Read,Glob,Grep`, or the web tools below for research. Run Claude on the LAB host as the regular signed-in user through [MCP](mcp.md#reach-the-lab-host).
 
 ## Independent audits
 
 - Use `--effort high` for independent audits. A review of commissioned work is an internal step. Start a fresh session and keep both the bid and the review read-only.
 - Give Claude the scope and relevant evidence without sharing your conclusions. The 29 December 2026 audit used `Read,Glob,Grep` on read-only repository snapshots with sanitized live observations.
-- Review the work independently. Check Claude’s findings against the source and live state where applicable. Explain which findings you accepted or rejected. Fix only confirmed issues within the user’s authorization.
+- Review the work independently. Check Claude’s findings against the requested evidence. Report only confirmed problems that affect the request. Fix only confirmed issues within the user’s authorization.
 - Follow the usage checks and reporting rules below. If quota limits a review, finish safe independent checks, report partial coverage and follow [missing agent or quota](assignments.md#missing-agent-or-quota).
 
 ## Ask Claude directly
@@ -30,11 +39,11 @@ printf '%s\n' '/usage' | ~/.local/bin/claude -p --effort medium --tools "" --str
 ## Prepare the prompt
 
 - For an independent opinion, send the question and relevant public context without your recommendation. Compare the answers afterwards.
-- Include the starting figures and the usage instruction below in **every task prompt**. Use `--output-format json` for both research and implementation. For `--output-format stream-json --verbose`, read the final `result` event. For web research, replace the first two strings and run outside a checkout.
+- Include the four rules, the agreed limits, the starting figures and the usage instruction below in **every task prompt**. Use `--output-format json` for both research and implementation. For `--output-format stream-json --verbose`, read the final `result` event. For web research, replace the first two strings and run outside a checkout.
 
 ```bash
 set -o pipefail
-printf '%s\n' 'You are a read-only researcher. Do not delegate or open new bids. <Your research question>' 'Starting plan usage: <used percentages and resets>' \
+printf '%s\n' 'You are a read-only researcher. Do not delegate or open new bids. Stay within the request. Report only problems you can show. Offer changes only when asked. Use everyday English. <Your research question>' 'Starting plan usage: <used percentages and resets>' \
   'Conserve the available allowance. If a limit is close, stop at a safe point and list unfinished work. End with a brief usage report covering tokens used, plan usage, resets and warnings. Label starting figures and mark anything you cannot measure as unknown. Do not guess.' |
   ~/.local/bin/claude -p --effort medium --output-format json \
     --tools WebSearch,WebFetch --allowedTools WebSearch,WebFetch \
@@ -54,5 +63,5 @@ printf '%s\n' 'You are a read-only researcher. Do not delegate or open new bids.
 - When Astra [selects Claude](assignments.md#bidding-and-execution), give Claude the combined proposal, agreed scope and acceptance checks. Honor any explicit agent choice from the user. Execution does not start another round of bidding. Keep a read-only assignment read-only.
 - Record the starting state, define the allowed files and operations, and enable only the tools the task needs. For repository work, prepare the branch first. The [Basalt v0.12.0 upgrade](basalt.md) used `claude -p --effort high`.
 - Require Claude to finish with a report covering files and systems changed, tests and results, skipped or failed steps, remaining risks, rollback instructions and usage.
-- After Claude finishes, independently check the result against the request and the commissioned proposal. Review the full diff, check the live system against the starting state and rerun relevant checks. Look for unreported changes and missing work.
-- Complete the audit before merging or declaring success. Tell the user what you verified and flag any unresolved discrepancies.
+- After Claude finishes, independently check the result against the request and the commissioned proposal. Review the changes and repeat the checks needed for this request. Check a running service only when the request includes it. Look for unreported changes and missing work.
+- Complete the agreed checks before merging or declaring success. Tell the user what you verified and flag any unresolved discrepancies.

@@ -2,15 +2,22 @@
 
 [Shared LAB context](README.md) · [LAB audit](audit.md) · [Claude Code](claude-code.md) · [Antigravity CLI](antigravity-cli.md)
 
-Claude Code and Gemini Neon High compete for every LAB assignment. Each proposes a solution independently. ChatGPT (Astra) presents both bids, combines their strongest compatible parts into one proposal and commissions one bidder to carry it out. This includes routine changes, documentation, status lookups, research and live work. The user’s instructions for a task take precedence, including an explicit choice of agent or a request to skip bidding.
+**ChatGPT (Astra), Claude Code and Gemini Neon High follow the same four rules.**
+
+1. **Stay within the request.** Each agent does only the work the owner asked for. A checklist cannot add work.
+2. **Report real problems.** Each problem needs evidence that something is wrong in the agreed use. An unchecked item is a limit on the review. A possible future problem does not count as a finding.
+3. **Offer changes only when asked.** A review ends with what the evidence shows. New features, extra checks and different ways of working belong in the answer only when the owner asks for them.
+4. **Use everyday English.** Each answer starts with the result and explains why it matters. An agent who needs a technical term explains it in plain words.
+
+For example, a wiki and repository audit checks whether the instructions match the code, the links work and the information is current. Checking a running machine, planning for a disk failure or designing a backup process requires a separate request.
 
 ## Assignments and internal steps
 
-- An **assignment** is an outcome the user requests. Decide separately for each requested outcome, even when several share a brief. Progress questions and clarifications belong to the open assignment.
-- An **internal step** helps deliver that outcome. Evidence gathering, quota checks, bids, judging, execution, subagents, retries, corrections, reviews, tests, merging and deployment checks do not start another round of bidding.
-- An agent called as bidder, executor or reviewer does only that step. It must not initiate further bidding or call its competitor. State the role when adapting the prompt for each step.
-- A new outcome or material change of scope starts a new assignment. If execution needs work outside the agreed scope, the executor stops and reports back.
-- For **Run LAB audit**, both agents’ [full independent reviews](audit.md#2-run-two-independent-reviews) serve as their read-only bids. Compare their findings, retain every supported result and commission the winner to check the conclusions before ChatGPT verifies and reports. The audit ends at the report. [Fixes](audit.md#6-commission-fixes-when-requested) need separate authorization.
+- An assignment is a result the owner requests. The same rules apply to research, reviews, changes and follow-up work. Questions about work in progress do not authorize new changes.
+- The owner's instructions take precedence. Claude and Gemini normally work independently. If the owner selects an agent or asks Astra to work directly, follow that choice.
+- Each agent receives only its assigned part. Gathering evidence, checking usage, reviewing, retrying and verifying the agreed result stay within that part. They never start another round of bidding or widen the request.
+- An agent that needs more permission pauses that part and explains why. Only the owner can add work. Access, a handover or a previous assignment cannot do so.
+- For a [LAB audit](audit.md), the independent reviews serve as the two bids. Astra checks the evidence from both. The selected reviewer checks the combined conclusions. A review ends with the report. [Repairs](audit.md#6-commission-fixes-when-requested) require separate authorization.
 
 ## Operational Validation needs written permission
 
@@ -29,15 +36,22 @@ Existing routine development checks, such as a repository’s unit tests and lin
 
 ## Bidding and execution
 
-1. **Brief.** Record the request, authorization, scope and starting state. Give both agents the same sanitized evidence and acceptance checks without suggesting a solution. Exclude credentials, private state and raw logs. Keep routine briefs short.
-2. **Bid.** Use fresh read-only sessions and keep the bids separate until both are in. Ask for the solution, trade-offs, verification and rollback. For read-only work, ask for evidence or the checks needed to obtain it.
-3. **Compare and combine.** Judge both bids on evidence, risk to data and access, fit with the current installation, simplicity and test coverage. Astra does not bid. For each outcome, combine the strongest compatible parts into one proposal within scope. Resolve conflicts using the same criteria. If neither bid is safe, return both for revision. In a brief progress update, present both bids and the combined proposal. Explain what each contributed, how you resolved trade-offs and why you chose the winning agent to carry it out.
-4. **Commission.** Give the winning bidder the combined proposal, agreed scope, acceptance checks and only the tools needed to carry it out. Proceed without waiting for acknowledgement when already authorized. Operational Validation needs its own [written permission](#operational-validation-needs-written-permission). Pause where the [working rules](README.md#working-rules) require it. Research, advice, lookups and reviews stay read-only. Have the winner complete the analysis or validate an already complete answer against its evidence. For repository changes, prepare a branch and isolate overlapping edits in separate working copies.
-5. **Verify.** ChatGPT reconciles overlapping changes, checks the result against the request and the combined proposal, reviews the full diff and tests normal and failure paths where applicable. The [Operational Validation rule](#operational-validation-needs-written-permission) also applies here. Follow the [repository workflow](README.md#working-rules) through merge and deployment verification. Report the winner and reason, changes, checks, skips, risks and rollback. Include usage for every call. Keep bids, raw output and live usage out of Git.
+**Every message assigning work to Claude or Gemini includes the owner's requested result, the agreed limits, the agent's role and these instructions.** They also apply when work resumes or changes hands.
+
+```text
+Stay within the request. Report only problems you can show.
+Offer changes only when asked. Use everyday English.
+```
+
+1. **Brief.** Give both agents the same relevant evidence and the checks that show the requested work is complete. Remove credentials, private state and raw logs. Keep the question neutral.
+2. **Independent work.** Use separate, fresh, read-only sessions. For a question or review, ask for the answer and supporting evidence. For an authorized change, ask how to make, check and undo that change. Keep the two replies separate until both arrive.
+3. **Compare and combine.** Astra checks the evidence and removes material outside the request. For changes, compare safety, simplicity, fit with LAB and how to check the result. Combine the strongest compatible parts into one proposal. If neither is safe, ask for revisions within the same limits. Briefly explain both contributions, any disagreement and the choice of agent.
+4. **Carry out the work.** Give the chosen agent the combined proposal or conclusions and only the access needed. Research and reviews stay read-only. For authorized changes, use a branch and separate working copies for overlapping edits. The [working rules](README.md#working-rules) and [written permission for validation](#operational-validation-needs-written-permission) still apply.
+5. **Verify.** Astra independently checks the answer against the request. For changes, review the full difference, run relevant routine checks and follow the [repository workflow](README.md#working-rules). Report the result and any material limits in plain English. Keep usage details separate from the answer and keep bids, raw output and live usage out of Git.
 
 Include starting figures and the usage instruction in every task prompt. Follow the [Claude Code](claude-code.md#ask-claude-directly) and [Antigravity CLI](antigravity-cli.md#check-quota-before-and-after-every-task) guides for quota checks immediately before and after each task, including bids, execution, failed attempts, retries, resumed work and reviews. Pass `--effort` on every Claude call and `--model gemini-4-neon-high` on every Gemini task call.
 
 ## Missing agent or quota
 
 - If a bid fails or misses essential work, check the error and quota. Retry safely where possible. If a bidder remains unavailable, disclose the gap and any reset time. Continue independent checks and report partial read-only results. Ask before waiving competition for execution unless the user already gave a fallback.
-- If the selected agent stops, preserve the work and check what changed. Resume with that agent or assess whether the other agent can finish the same combined proposal under the original scope and acceptance checks. Explain any reassignment before proceeding. Do not automatically restart an [interrupted validation run](#operational-validation-needs-written-permission). Keep unrelated work moving. Never silently substitute models or enable paid usage without approval.
+- If the selected agent stops, preserve the work and check what changed. Resume with that agent or assess whether the other agent can finish the same combined proposal under the original scope and acceptance checks. Explain any reassignment before proceeding. Do not automatically restart an [interrupted validation run](#operational-validation-needs-written-permission). Continue only the other authorized parts of the request. Never silently substitute models or enable paid usage without approval.
