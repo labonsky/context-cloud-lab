@@ -51,7 +51,9 @@ Wiki.js generates a heading ID from the visible title. The rewrite retained all 
 ## Hourly verification
 
 - The Hetzner VPS runs `wiki-dispatch.timer` at minute 30 UTC each hour. GitHub cron is off. Check [timer and journal records](https://labonsky.com/applications/wikijs/github-integration#check-the-hourly-schedule) against the first publish attempt for each run ID. Timer and manual events both appear as `workflow_dispatch`. Check for an accepted run before retrying a timeout.
-- The timer was active and enabled on 29 December 2026. The separate one-time ChatGPT audit of the first 24 slots was paused when checked. Its original window was 29 December 10:30 through 30 December 09:30 UTC. Verify the audit status independently. Reboot catch-up remains untested.
+- The timer was active and enabled on 29 December 2026. The [30 December validation](https://labonsky.com/infrastructure/cloud-lab/operational-validation-2026-12-30#wikijs-database-recovery-and-timer-catch-up) confirmed that all 24 hourly runs from 29 December 10:30 through 30 December 09:30 UTC succeeded on the first attempt.
+- A test VM was off at 08:30 UTC. A copy of the timer ran once about 124 seconds after boot to make up for the missed run. Its local target published nothing. The production VPS stayed up, so catch-up after a reboot there remains untested.
+- The separate one-time ChatGPT audit of those 24 slots was paused when checked. Verify its status independently.
 - Rotate the host-encrypted dispatch credential before **28 December 2027 at 23:00 UTC**. [Installation, rotation and rollback](https://labonsky.com/applications/wikijs/github-integration#install-the-hourly-timer) use the three files under `systemd/`. Stopping the timer alone leaves push and manual publication active.
 
 ## Wiki.js navigation
