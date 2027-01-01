@@ -24,7 +24,7 @@ The quoted delimiter keeps variable expansion on the LAB host. Keep host identif
 
 ## Long operations and recovery
 
-- `run_shell` allows 30 seconds and 64 KiB of combined output. On timeout (124) or overflow (125), admin mode uses `sudo` and `pkill` to stop the local command session, including privileged children and separate process groups. Writes may be incomplete. A cleanup warning means local processes may remain after the fallback. Detached sessions and remote jobs can continue. Check the target before retrying.
+- `run_shell` allows 30 seconds and 64 KiB of combined output. Commands can return 124 or 125 themselves. MCP adds `Timed out` for its own timeout (124) or `Output limit exceeded` for its output limit (125). On either limit, admin mode uses `sudo` and `pkill` to stop the local command session, including privileged children and separate process groups. Writes may be incomplete. A cleanup warning means local processes may remain after the fallback. Detached sessions and remote jobs can continue. Check the target before retrying.
 - Start longer jobs on the target, detached from the MCP call. Use a private working directory, capture output and exit status, and poll from subsequent calls. Verify the actual result and remove only your temporary files. For services that must survive the job, see [cloud lifecycle](openstack.md#park-and-restart).
 - If the connection drops during a restart, check the service and tunnel readiness from an independent administrator session. Refresh plugin tools after schema changes. Keep independent access available. The [revocation procedure](https://labonsky.com/applications/mcp-cloud-lab#revoke-access) covers both hosts.
 

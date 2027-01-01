@@ -23,7 +23,7 @@ For example, a wiki and repository audit checks whether the instructions match t
 
 Use **Operational Validation** for planned checks of how the LAB operates, recovers or handles load. Call each execution a **validation run**. Use more specific terms such as *recovery test*, *stress test* or *benchmark* when describing individual checks.
 
-Before **every validation run**, agree on its specific scope directly with the LAB owner and obtain their explicit written permission to start. This rule covers workloads, benchmarks and trials on copies, personal workstations, live hosts and KVM.
+Before **every validation run**, agree on its specific scope directly with the LAB owner and obtain their explicit written permission to start. This rule covers workloads, benchmarks and trials on copies, personal workstations, live hosts and virtual machines running under KVM, Linux’s built-in virtualization system.
 
 - Describe the purpose, systems affected, expected impact, measurable limits such as duration or number of runs, stop conditions and cleanup. Resolve any uncertainty with the owner before running.
 - Once the owner has agreed to that scope and given written permission to start, proceed within it. General authorization, admin access, idle hardware, trust, Persistent mode, winning a bid or a request to verify something cannot substitute for that permission.
