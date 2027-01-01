@@ -2,7 +2,7 @@
 
 [Shared LAB context](README.md) · [LAB assignments](assignments.md) · [MCP access](mcp.md)
 
-The [four rules](assignments.md) apply to Astra, Claude Code and Gemini Neon High. Every brief, including bids, follow-ups, implementation and reviews, carries the same instruction.
+The [four rules](assignments.md) apply to Astra, Codex CLI, Claude Code and Gemini Neon High. Every brief, including bids, follow-ups, implementation and reviews, carries the same instruction.
 
 ```text
 Stay within the request. Report only problems you can show.
@@ -11,7 +11,7 @@ Offer changes only when asked. Use everyday English.
 
 A wiki and repository review compares the documents with the code. Live checks require a request that includes them. Missing evidence is a limit on the answer. Do not list it as a defect.
 
-ChatGPT remains responsible for the task, verification and GitHub workflow. Claude and Gemini normally work independently unless the owner chooses direct work. For requested changes, Astra combines their strongest compatible ideas into one proposal and chooses one agent to carry it out. Claude’s bids are read-only and use `Read,Glob,Grep`, or the web tools below for research. Run Claude on the LAB host as the regular signed-in user through [MCP](mcp.md#reach-the-lab-host).
+When Astra selects Claude Code for a bid, it normally works independently alongside [Codex CLI](codex-cli.md). Astra [combines the proposals and selects an agent](assignments.md#bidding-and-execution) unless the owner chooses direct work. Astra handles verification and the GitHub workflow. Claude’s bids are read-only and use `Read,Glob,Grep`, or the web tools below for research. Run Claude on the LAB host as the regular signed-in user through [MCP](mcp.md#reach-the-lab-host).
 
 ## Independent audits
 

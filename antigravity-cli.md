@@ -2,7 +2,7 @@
 
 [Shared LAB context](README.md) · [LAB assignments](assignments.md) · [MCP access](mcp.md) · [CLI reference](https://antigravity.google/docs/cli/reference/)
 
-The [four rules](assignments.md) apply to Astra, Claude Code and Gemini Neon High. Every brief, including bids, follow-ups, implementation and reviews, carries the same instruction.
+The [four rules](assignments.md) apply to Astra, Codex CLI, Claude Code and Gemini Neon High. Every brief, including bids, follow-ups, implementation and reviews, carries the same instruction.
 
 ```text
 Stay within the request. Report only problems you can show.
@@ -11,7 +11,7 @@ Offer changes only when asked. Use everyday English.
 
 A wiki and repository review compares the documents with the code. Live checks require a request that includes them. Missing evidence is a limit on the answer. Do not list it as a defect.
 
-Gemini and Claude normally work independently unless the owner chooses direct work. Gemini uses Google Antigravity CLI (`agy`). For requested changes, Astra combines their strongest compatible ideas into one proposal and chooses one agent to carry it out. Bids are read-only. ChatGPT owns verification and the GitHub workflow.
+Gemini Neon High uses Google Antigravity CLI (`agy`). When Astra selects Gemini Neon High for a bid, it normally works independently alongside [Codex CLI](codex-cli.md). Astra [combines the proposals and selects an agent](assignments.md#bidding-and-execution) unless the owner chooses direct work. Astra handles verification and the GitHub workflow. Bids are read-only.
 
 ## Before delegating
 

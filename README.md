@@ -2,7 +2,7 @@
 
 This [shared context](https://github.com/labonsky/context-cloud-lab) is for ChatGPT and other agents operating the existing LAB. Start with the user’s request and the current default branch. Read only the documents that apply.
 
-**ChatGPT (Astra), Claude Code and Gemini Neon High follow the same four rules.**
+**ChatGPT (Astra), Codex CLI, Claude Code and Gemini Neon High follow the same four rules.**
 
 1. **Stay within the request.** Each agent does only the work the owner asked for. A checklist cannot add work.
 2. **Report real problems.** Each problem needs evidence that something is wrong in the agreed use. An unchecked item is a limit on the review. A possible future problem does not count as a finding.
@@ -11,7 +11,7 @@ This [shared context](https://github.com/labonsky/context-cloud-lab) is for Chat
 
 For example, a wiki and repository audit checks whether the instructions match the code, the links work and the information is current. Checking a running machine, planning for a disk failure or designing a backup process requires a separate request.
 
-Claude and Gemini normally work independently. Astra compares their answers and checks the result. For a requested change, Astra combines the best parts of their proposals and chooses one agent to carry it out. A request to work directly skips bidding. The [assignment guide](assignments.md) applies to every role.
+Astra coordinates LAB work and verifies the result. Codex CLI runs separately on LAB and usually leads research, audits, implementation and follow-ups. Astra normally requests two independent read-only answers, one from Codex CLI and one from either Claude Code or Gemini Neon High. For a requested change, Astra combines the best parts of their proposals and chooses one agent to carry it out. A request to work directly skips bidding. The [assignment guide](assignments.md) applies to every role.
 
 The [Work Commissioning Playbook](https://labonsky.com/playbooks/work-commissioning-playbook) includes a reusable assignment brief and a worked example.
 
@@ -26,6 +26,7 @@ The [Work Commissioning Playbook](https://labonsky.com/playbooks/work-commission
 | Basalt inference, benchmarks, model downloads or the model library | [Basalt](basalt.md) |
 | New Wiki.js articles and updates | [Default writing style](wiki-sidebar.md#wiki-writing-style) |
 | Wiki.js publishing, synchronization, navigation or recovery | [Wiki.js](wiki-sidebar.md) |
+| Any Codex CLI task, including quota checks, retries and follow-ups | [Codex CLI](codex-cli.md) |
 | Any Claude Code invocation, including usage checks, retries and delegated work | [Claude Code](claude-code.md) |
 | Any Antigravity CLI (`agy`) task, including Gemini reviews, quota checks and retries | [Antigravity CLI](antigravity-cli.md) |
 
