@@ -2,7 +2,7 @@
 
 A LAB audit is a read-only review of the work the owner names. The [assignment rules](assignments.md) apply from the first check to the final answer.
 
-**ChatGPT (Astra), Claude Code and Gemini Neon High follow the same four rules.**
+**ChatGPT (Astra), Codex CLI, Claude Code and Gemini Neon High follow the same four rules.**
 
 1. **Stay within the request.** Each agent does only the work the owner asked for. A checklist cannot add work.
 2. **Report real problems.** Each problem needs evidence that something is wrong in the agreed use. An unchecked item is a limit on the review. A possible future problem does not count as a finding.
@@ -25,9 +25,12 @@ A wiki and repository audit does not include checking running machines, contacti
 
 Unless the owner asks for direct work or selects a different approach, the reviews serve as independent bids. Each reviewer receives the same request, limits and relevant evidence. Use fresh read-only sessions. Keep private details, credentials, raw logs, unrelated files and the other reviewer's conclusions out of the brief.
 
-- [Claude Code](claude-code.md#independent-audits) checks what the relevant source does. Use `--effort high` and only `Read,Glob,Grep`.
-- [Gemini Neon High](antigravity-cli.md#run-a-read-only-review) checks the written claims against the evidence. Use `--model gemini-4-neon-high` in plan mode.
-- Follow both guides for usage checks before and after each call, including retries. Keep usage records private. Check for errors, missed work and denied access. A missing reviewer follows the [availability rules](assignments.md#missing-agent-or-quota).
+Astra normally pairs Codex CLI with either Claude Code or Gemini Neon High based on relevant expertise and available allowance. Both reviewers check the same claims against the source.
+
+- [Codex CLI](codex-cli.md) uses `--sandbox read-only`.
+- [Claude Code](claude-code.md#independent-audits) uses `--effort high` and only `Read,Glob,Grep`.
+- [Gemini Neon High](antigravity-cli.md#run-a-read-only-review) uses `--model gemini-4-neon-high` in plan mode.
+- Follow the two selected guides for usage checks before and after each call, including retries. Keep usage records private. Check for errors, missed work and denied access. A missing reviewer follows the [availability rules](assignments.md#missing-agent-or-quota).
 
 Each review brief includes the following instructions.
 
@@ -36,6 +39,9 @@ You are a read-only reviewer. Review only the named material.
 Question from the owner — [request]
 Evidence provided — [files, versions and relevant links]
 Limits — [what is included and excluded]
+Starting quota — [private figures and reset times]
+Conserve allowance. If low, stop safely and list unfinished work.
+End with a brief usage note. Mark missing figures unknown.
 
 Stay within the request. Report only problems you can show.
 Offer changes only when asked. Use everyday English.
@@ -45,7 +51,7 @@ If something in the request could not be checked, say so separately.
 Do not edit files, run commands, contact services or delegate.
 ```
 
-Astra compares the independent findings and explains the choice of reviewer in plain English. The chosen reviewer checks the combined conclusions in a fresh read-only session under the same limits. Astra checks the evidence independently. A follow-up covers only missing evidence needed to answer the original question.
+Astra compares the independent findings and explains the choice of reviewer in plain English. The chosen reviewer, usually Codex CLI, checks the combined conclusions in a fresh read-only session under the same limits. Astra checks the evidence independently. A follow-up covers only missing evidence needed to answer the original question.
 
 ## 3. Verify independently
 
