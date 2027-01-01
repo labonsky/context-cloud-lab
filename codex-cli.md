@@ -14,8 +14,16 @@ Offer changes only when asked. Use everyday English.
 ## Start on LAB
 
 - Codex CLI is already installed on the [LAB host](mcp.md#reach-the-lab-host). As the regular LAB user, check `command -v codex`, `codex --version` and `codex login status`. On 1 January 2027 the installed command was `~/.local/bin/codex`, version 0.180.0, signed in with ChatGPT. The [bootstrap](https://github.com/labonsky/bootstrap-cloud-lab#install) installs the CLI. If sign-in is missing, leave it to the owner. Never enable paid fallback.
-- Create a unique disposable subdirectory under the existing `~/Codex` for each assignment. Work there with only the relevant snapshots or an isolated Git branch checkout. Leave application state in `~/.codex`. Never copy it. Keep credentials, private logs and unrelated files out of the workspace.
+- Create a unique disposable subdirectory under `~/Codex` for each session. Work there with only the relevant snapshots or an isolated Git branch checkout. Leave application state in `~/.codex`. Never copy it. Keep credentials, private logs and unrelated files out of the workspace.
 - For an interactive read-only session, start `codex --sandbox read-only` from the prepared directory. The [`/status` command](https://learn.chatgpt.com/docs/developer-commands?surface=cli) shows the session settings and token use. Check the working directory and permissions before assigning work.
+
+## Parallel Codex sessions
+
+Astra can run multiple Codex CLI instances at the same time to speed up independent parts of one assignment. For example, one session can check the documented cloud start and park commands against `lifecycle.sh` while another checks the Basalt profiles against `basalt.py`.
+
+Astra starts a separate `codex exec` call for each part, with its own brief, working folder and results. All sessions share the same allowance. Astra checks quota before and after each call. For approved edits, each session uses a separate branch checkout. Astra keeps edits to the same file together and waits when one part depends on another.
+
+Astra checks the results and combines them into one Codex answer. The usual [independent review](assignments.md#bidding-and-execution) still comes from Claude Code or Gemini Neon High.
 
 ## Check quota before and after every task
 
