@@ -6,6 +6,8 @@
 
 **Every new Wiki.js article and every update follows the [descriptive reference style](https://github.com/labonsky/wiki/blob/main/AGENTS.md#descriptive-reference-style) by default.** This covers changes in Git and in Wiki.js, including playbooks, Home, section overviews and generated indexes.
 
+The [four assignment rules](assignments.md) apply to Astra, Claude Code and Gemini Neon High. A wiki review covers only the requested material. The agents report demonstrated errors, keep missing evidence separate and offer changes only when asked. Articles and review reports use everyday English. Essential technical terms have a short explanation on first use.
+
 Headings name topics. Openings explain the subject directly. The text describes how the system works and why it is configured that way, without directing the reader to the next task. Procedures retain their technical meaning, commands, dependencies, order, warnings, approval requirements and rollback details.
 
 Editorial review covers the changed text, including titles, descriptions, link text, tables, diagrams, captions, navigation labels and generated summaries. Renamed headings retain [all earlier bookmarks](#heading-bookmarks).

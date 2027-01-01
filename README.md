@@ -2,7 +2,16 @@
 
 This [shared context](https://github.com/labonsky/context-cloud-lab) is for ChatGPT and other agents operating the existing LAB. Start with the user’s request and the current default branch. Read only the documents that apply.
 
-**Use competitive bidding for every LAB assignment by default.** Claude Code and Gemini Neon High bid independently. ChatGPT (Astra) presents both bids, combines their strongest compatible parts into one proposal and chooses one agent to carry it out. Follow [LAB assignments](assignments.md) unless the user says otherwise. If you were called as a bidder, executor or reviewer, do only that step.
+**ChatGPT (Astra), Claude Code and Gemini Neon High follow the same four rules.**
+
+1. **Stay within the request.** Each agent does only the work the owner asked for. A checklist cannot add work.
+2. **Report real problems.** Each problem needs evidence that something is wrong in the agreed use. An unchecked item is a limit on the review. A possible future problem does not count as a finding.
+3. **Offer changes only when asked.** A review ends with what the evidence shows. New features, extra checks and different ways of working belong in the answer only when the owner asks for them.
+4. **Use everyday English.** Each answer starts with the result and explains why it matters. An agent who needs a technical term explains it in plain words.
+
+For example, a wiki and repository audit checks whether the instructions match the code, the links work and the information is current. Checking a running machine, planning for a disk failure or designing a backup process requires a separate request.
+
+Claude and Gemini normally work independently. Astra compares their answers and checks the result. For a requested change, Astra combines the best parts of their proposals and chooses one agent to carry it out. A request to work directly skips bidding. The [assignment guide](assignments.md) applies to every role.
 
 The [Work Commissioning Playbook](https://labonsky.com/playbooks/work-commissioning-playbook) includes a reusable assignment brief and a worked example.
 
@@ -10,7 +19,7 @@ The [Work Commissioning Playbook](https://labonsky.com/playbooks/work-commission
 |---|---|
 | Any new assignment, including routine changes, documentation, lookups, research and live work | [LAB assignments](assignments.md) |
 | Operational Validation, including workloads, benchmarks and trials on copies | [Written permission](assignments.md#operational-validation-needs-written-permission) |
-| **Run LAB audit** · All repositories, documentation and live state with Claude Code and Gemini Neon High | [LAB audit](audit.md) |
+| **Run LAB audit** · Read-only review of the requested material | [LAB audit](audit.md) |
 | ChatGPT Work access, MCP or remote administration | [MCP access](mcp.md) |
 | Debian setup, hardware, networking, installer pins or host checks | [LAB host](host.md) |
 | OpenStack, Kolla, Terraform, Ironic, K3s or the cloud lab lifecycle | [OpenStack lab](openstack.md) |
@@ -22,11 +31,10 @@ The [Work Commissioning Playbook](https://labonsky.com/playbooks/work-commission
 
 ## Working rules
 
-- **Before each validation run, agree on the scope with the LAB owner and get their explicit written permission.** General authorization is not enough. Follow the [Operational Validation rule](assignments.md#operational-validation-needs-written-permission).
-- Keep research, advice and reviews read-only. For authorized changes, use GitHub for source and MCP for live work. The winning agent carries out the combined proposal. ChatGPT coordinates, inspects the output and verifies the result independently.
-- For **Run LAB audit**, use [both reviewers](audit.md). Keep all review work within the scope of the [assignment](assignments.md).
-- Check the target, live state and relevant repository instructions first. Preserve existing work. Keep one Debian LAB host, one configuration and one installation path.
-- Explain changes and rollback briefly before acting. Pause for major architecture decisions, destructive changes or unresolved risks. If only the user can run a command, give one copyable block and wait for the result.
-- For repository changes, work on a branch. Test and review the diff, open a PR and squash-merge when ready. Verify the default branch and any deployment. Delete the merged feature branch after checking it has no newer work.
-- Update affected repositories and documentation. Record durable decisions, verified results and open work in the relevant context file. Use Git history for superseded details.
-- Report what changed, what passed, what remains unverified and how to roll back. Avoid timeline estimates. Keep credentials, private host details, state files and raw logs out of Git.
+- The owner's request sets the limits for every step. Read only the relevant instructions and check the starting state of the requested work. Keep one Debian LAB host, one configuration and one installation path.
+- Research, advice and reviews stay read-only. The [audit guide](audit.md) covers the evidence for the requested review. Access to a live system does not add it to the review.
+- **Every validation run requires prior agreement on its scope and the owner's explicit written permission.** This includes trials on copies. See [Operational Validation](assignments.md#operational-validation-needs-written-permission).
+- For authorized changes, explain what will change and how it can be undone. Pause for a major design decision, a destructive action or an unresolved risk. If only the owner can run a command, provide one copyable block and wait for the output.
+- Use GitHub for source changes and the LAB connection for requested live work. Preserve existing edits. Work on a branch, test and review the changes, open a pull request and squash-merge when ready. Verify the default branch and any authorized publication or deployment. Delete the merged branch after checking it has no newer work.
+- Keep the affected documentation and handover current within the agreed task. Keep credentials, private host details, state files and raw logs out of Git.
+- Report the result, relevant checks and any limits in plain English. For changes, include remaining risks and how to undo the work. Avoid time estimates.
