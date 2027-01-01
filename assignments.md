@@ -45,6 +45,8 @@ Offer changes only when asked. Use everyday English.
 
 Astra coordinates LAB work and verifies the result. Codex CLI runs separately on LAB and usually leads research, audits, implementation and follow-ups. Astra normally requests two independent read-only answers, one from Codex CLI and one from either Claude Code or Gemini Neon High. Astra chooses the second agent for relevant expertise and available allowance. Direct work skips bidding.
 
+Astra can use [parallel Codex sessions](codex-cli.md#parallel-codex-sessions) to speed up independent parts of one assignment. Together they count as one Codex answer.
+
 1. **Brief.** Give both agents the same relevant evidence and the checks that show the requested work is complete. Remove credentials, private state and raw logs. Keep the question neutral.
 2. **Independent work.** Use separate, fresh, read-only sessions. For a question or review, ask for the answer and supporting evidence. For an authorized change, ask how to make, check and undo that change. Keep the two replies separate until both arrive.
 3. **Compare and combine.** Astra checks the evidence and removes material outside the request. For changes, compare safety, simplicity, fit with LAB and how to check the result. Combine the strongest compatible parts into one proposal. If neither is safe, ask for revisions within the same limits. Briefly explain both contributions, any disagreement and the choice of agent.
