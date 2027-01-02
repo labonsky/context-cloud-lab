@@ -33,7 +33,7 @@ The [Work Commissioning Playbook](https://labonsky.com/playbooks/work-commission
 ## Working rules
 
 - The owner's request sets the limits for every step. Read only the relevant instructions and check the starting state of the requested work. Keep one Debian LAB host, one configuration and one installation path.
-- Research, advice and reviews leave the original material and live systems unchanged. For a [LAB audit](audit.md#prepare-the-evidence), Astra may download repositories into private temporary copies on LAB. Reviewers have read-only access to the evidence. Fixes require separate authorization.
+- Research, advice and reviews leave the original material and live systems unchanged. For a [LAB audit](audit.md#prepare-the-evidence), Astra may download repositories into private temporary copies on LAB. Reviewers have read-only access to the evidence. Fixes require separate authorization. Access to a live system does not add it to the review.
 - **Every validation run requires prior agreement on its scope and the owner's explicit written permission.** This includes trials on copies. See [Operational Validation](assignments.md#operational-validation-needs-written-permission).
 - For authorized changes, explain what will change and how it can be undone. Pause for a major design decision, a destructive action or an unresolved risk. If only the owner can run a command, provide one copyable block and wait for the output.
 - Use GitHub for source changes and the LAB connection for requested live work. Preserve existing edits. Work on a branch, test and review the changes, open a pull request and squash-merge when ready. Verify the default branch and any authorized publication or deployment. Delete the merged branch after checking it has no newer work.
