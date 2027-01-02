@@ -75,6 +75,8 @@ Wiki.js generates a heading ID from the visible title. The rewrite retained all 
 
 - [Add a section](https://labonsky.com/applications/wikijs/github-integration#add-or-rename-a-section) with its overview and at least one child. Change the overview title to rename a label. For a path change, move the overview and directory together with their IDs intact.
 
+[Automations](https://labonsky.com/automations) is a top-level section. [Wiki #146](https://github.com/labonsky/wiki/pull/146) added the overview and nine articles covering the LAB repositories and wiki publisher. Each entry describes its trigger and effect and links to the reviewed source revision. The publisher generates the article list, Home links and sidebar.
+
 [Playbooks](https://labonsky.com/playbooks) is a top-level section. [Wiki #114](https://github.com/labonsky/wiki/pull/114) moved the [Work Commissioning Playbook](https://labonsky.com/playbooks/work-commissioning-playbook) out of Cloud Lab. After [publication](https://github.com/labonsky/wiki/actions/runs/52749711112), signed-out desktop and mobile checks confirmed one sidebar entry. [Wiki #115](https://github.com/labonsky/wiki/pull/115) restored query strings and heading fragments on old playbook links, including the `/en/` form. Signed-out desktop and mobile checks confirmed the heading was visible and Back and Forward worked. Both `/infrastructure/cloud-lab/operations-playbook` and `/playbooks/operations-playbook` now point directly to `/playbooks/work-commissioning-playbook`. Check both with and without `/en/`, including a query and a heading.
 
 ### Nested sections
