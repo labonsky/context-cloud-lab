@@ -17,7 +17,7 @@ For example, a wiki and repository audit checks whether the instructions match t
 - The owner's instructions take precedence. If the owner selects an agent or asks Astra to work directly, follow that choice.
 - Each agent receives only its assigned part. Gathering evidence, checking usage, reviewing, retrying and verifying the agreed result stay within that part. They never start another round of bidding or widen the request.
 - An agent that needs more permission pauses that part and explains why. Only the owner can add work. Access, a handover or a previous assignment cannot do so.
-- For a [LAB audit](audit.md), the independent reviews serve as the two bids. Astra checks the evidence from both. The selected reviewer checks the combined conclusions. A review ends with the report. [Repairs](audit.md#6-commission-fixes-when-requested) require separate authorization.
+- For a [LAB audit](audit.md), Astra may [prepare local copies](audit.md#prepare-the-evidence) for investigation. The two independent read-only reviews serve as the bids. Astra checks the evidence from both. The selected reviewer checks the combined conclusions. A review ends with the report. [Repairs](audit.md#6-commission-fixes-when-requested) require separate authorization.
 
 ## Operational Validation needs written permission
 

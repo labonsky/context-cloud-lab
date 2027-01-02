@@ -21,6 +21,13 @@ Use the owner's words to decide what to check. A request to review the wiki and 
 
 A wiki and repository audit does not include checking running machines, contacting storage, testing recovery or designing new procedures. A reference to a service in a document does not add that service to the review. Unrelated projects stay outside it. If the owner simply says **Run LAB audit**, use the scope already agreed in the conversation. If the target is unclear, ask what to review before accessing additional systems.
 
+### Prepare the evidence
+
+- **Coordinator.** Astra may download, clone or pull the relevant GitHub repositories, including private ones, into a new private audit directory under `~/Codex` on LAB. Astra may create temporary scripts, snapshots, briefs and result files there. Record the revisions so both reviewers examine the same material.
+- **Reviewers.** Give each reviewer read-only access to the relevant evidence. Reviewers inspect it and report findings. They leave the copies, original repositories and live systems unchanged.
+- **Cleanup.** After verifying the results, Astra removes only the files and directories created for this audit. Never pull into, reset or clean an existing working checkout.
+- **Fixes.** The audit ends with a report. Implement fixes only after the owner authorizes them separately.
+
 ## 2. Run two independent reviews
 
 Unless the owner asks for direct work or selects a different approach, the reviews serve as independent bids. Each reviewer receives the same request, limits and relevant evidence. Use fresh read-only sessions. Keep private details, credentials, raw logs, unrelated files and the other reviewer's conclusions out of the brief.
@@ -57,7 +64,6 @@ Astra compares the independent findings and explains the choice of reviewer in p
 
 - Use the relevant version of the requested material. For a wiki review, compare the published text with its source and related code. Check the affected links, examples and dates. A historical result can remain accurate even when today's numbers differ.
 - Check each claim at its source. For example, if the guide names one version and the program prints another, cite both places. No machine needs to be started to read those files.
-- Keep the original material intact. Never pull, reset or clean a working checkout during an audit. Use private temporary copies when needed and remove only the review's own files.
 - A review cannot authorize deployment, edits, experiments or tests on running equipment. Each [validation run](assignments.md#operational-validation-needs-written-permission) needs its own agreed scope and the owner's explicit written approval, even on a copy.
 
 ## 4. Resolve findings
