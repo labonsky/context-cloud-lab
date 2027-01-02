@@ -14,16 +14,13 @@ cd ~/projects/check-cloud-lab && ./check-cloud-lab.py
 
 - Inspect the summary and any warnings. Exit 0 means all checks passed, 1 means failure and 2 means warnings or skipped checks. If privileged reads are unavailable, the checker can still run with reduced coverage.
 - Check the login environment before diagnosing PATH or editor failures. After group changes, verify from a fresh login. The audit does not test failover or measure GPU clocks under load.
-- On 30 December 2026, [checker #10](https://github.com/labonsky/check-cloud-lab/pull/10), tied to [bootstrap #31](https://github.com/labonsky/bootstrap-cloud-lab/pull/31), passed 113 live checks with zero warnings or failures (no staging on the existing install), plus 13 isolated marker and digest cases.
-- The [30 December 2026 Operational Validation record](https://labonsky.com/infrastructure/cloud-lab/operational-validation-2026-12-30) covers separate CPU and GPU loads, recovery on isolated copies and a managed cloud start and return to park. These runs were outside the regular host check.
-- On 29 December 2026, [checker #8](https://github.com/labonsky/check-cloud-lab/pull/8) and [#9](https://github.com/labonsky/check-cloud-lab/pull/9) were verified with 113 passing live checks without warnings or failures. The checker verifies the exact managed bond block, duplicate declarations, the private model library route and cooling recovery state. Recheck after changes.
+- Use a new Zellij session after a group change. An existing session retains its previous groups.
+- The [validation record](https://labonsky.com/infrastructure/cloud-lab/operational-validation-2026-12-30) covers past load and recovery checks outside the host audit.
 
 ## Cooling recovery
 
-- Before bootstrap, enable tailnet HTTPS and leave port `28443` free or keep the existing private model library route. Check the [installation prerequisites](https://github.com/labonsky/bootstrap-cloud-lab#prerequisites).
-- Follow [interrupted cooling setup](https://github.com/labonsky/bootstrap-cloud-lab#interrupted-cooling-setup). Only a fresh install with unchanged saved settings resumes automatically after configuration. [Fancontrol #12](https://github.com/labonsky/fancontrol-cloud-lab/pull/12) rechecks the baseline before replacement, creates a private archive without overwriting an earlier backup, attempts rollback on handled `HUP`/`INT`/`TERM` during replacement and refuses to run again after `attempted`. For `manual`, a failed boot marked `attempted` or a hard interruption, inspect the journal and live settings and complete manual recovery before acknowledging it. Never rearm a failed job or overwrite later settings.
-- On 29 December 2026 UTC, an isolated CoolerControl 5.2.1 test of [fancontrol #12](https://github.com/labonsky/fancontrol-cloud-lab/pull/12) restored from six staged files and rolled back to matching file hashes with real sensor readings, leaving live settings and the daemon process unchanged.
-- [Bootstrap #28](https://github.com/labonsky/bootstrap-cloud-lab/pull/28) added resumable staging. [Bootstrap #29](https://github.com/labonsky/bootstrap-cloud-lab/pull/29) pinned [fancontrol #11](https://github.com/labonsky/fancontrol-cloud-lab/pull/11). The driver reports decimal GPU temperatures. An isolated test on 29 December 2026 resumed after a simulated CUDA interruption, used real sensor readings and CoolerControl to restore the snapshot, then rolled back to matching file hashes. The test left live settings untouched and did not reinstall or reboot the host.
+- Check the [bootstrap prerequisites](https://github.com/labonsky/bootstrap-cloud-lab#prerequisites) before setup.
+- Follow [interrupted cooling setup](https://github.com/labonsky/bootstrap-cloud-lab#interrupted-cooling-setup) for unfinished installs and [CoolerControl recovery](https://github.com/labonsky/fancontrol-cloud-lab#coolercontrol-config-backup) for the saved settings. Never rearm a failed job or overwrite later changes. Check live curves, temperatures and fan speeds before acknowledging recovery.
 
 ## Installer dependencies
 
