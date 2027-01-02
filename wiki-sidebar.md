@@ -65,7 +65,7 @@ Wiki.js generates the heading ID from the visible title. The [installation page]
 
 ### Article indexes
 
-- The publisher reads `.github/indexes.json` from `main`. [Wiki #124](https://github.com/labonsky/wiki/pull/124) removed the unused copy from `wiki-live`. The [cleanup run](https://github.com/labonsky/wiki/actions/runs/52766463829) changed only that file and synchronized the VPS without changing `en/` or the receipt. The [next run](https://github.com/labonsky/wiki/actions/runs/52766624688) verified all 80 public items and 17 indexes without another commit.
+- The publisher reads `.github/indexes.json` from `main`. [Wiki #124](https://github.com/labonsky/wiki/pull/124) removed the obsolete copy from `wiki-live`. Normal publication updates only the content and verification record on that branch. Hourly dispatch, push and manual publication all use the same [publisher](https://github.com/labonsky/wiki/blob/772f8312e63086a5f9281526eb86c03b32bc01f9b957bfac1541db9e05683d8d/.github/scripts/publish.py).
 - Edit prose outside paired `sections` and `index:` markers. Merge the source change and let [index generation](https://labonsky.com/applications/wikijs/github-integration#automatic-article-indexes) update Home and overviews. Home shows linked section headings and only their first level of links. Keep descriptions and nested lists on the overview pages. Preserve UUIDs, order, custom labels and hidden entries in `.github/indexes.json`.
 
 ### Section discovery
@@ -74,7 +74,7 @@ Wiki.js generates the heading ID from the visible title. The [installation page]
 
 [Automations](https://labonsky.com/automations) groups related steps by the event or script that starts them. Each entry gives the trigger, effect and source. Manual maintenance, exercises and recovery commands belong in their existing guides. Link there when needed. The publisher generates the article list, Home links and sidebar.
 
-[Playbooks](https://labonsky.com/playbooks) is a top-level section. [Wiki #114](https://github.com/labonsky/wiki/pull/114) moved the [Work Commissioning Playbook](https://labonsky.com/playbooks/work-commissioning-playbook) out of Cloud Lab. After [publication](https://github.com/labonsky/wiki/actions/runs/52749711112), signed-out desktop and mobile checks confirmed one sidebar entry. [Wiki #115](https://github.com/labonsky/wiki/pull/115) restored query strings and heading fragments on old playbook links, including the `/en/` form. Signed-out desktop and mobile checks confirmed the heading was visible and Back and Forward worked. Both `/infrastructure/cloud-lab/operations-playbook` and `/playbooks/operations-playbook` now point directly to `/playbooks/work-commissioning-playbook`. Check both with and without `/en/`, including a query and a heading.
+[Playbooks](https://labonsky.com/playbooks) is a top-level section. Maintain one GitHub copy of the [Work Commissioning Playbook](https://github.com/labonsky/playbooks-cloud-lab/blob/main/work-commissioning-playbook.md). The [public guide](https://labonsky.com/playbooks/work-commissioning-playbook) has its own [bookmark redirects](https://github.com/labonsky/wiki/pull/115). Both `/infrastructure/cloud-lab/operations-playbook` and `/playbooks/operations-playbook` now point directly to `/playbooks/work-commissioning-playbook`. Check both with and without `/en/`, including a query and a heading.
 
 ### Nested sections
 

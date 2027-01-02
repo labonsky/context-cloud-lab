@@ -20,7 +20,7 @@ bash ~/projects/lifecycle-cloud-lab/lifecycle.sh status
 
 ### Verify the outcome
 
-Use the matching read-only check after the job exits, or to confirm an existing state. Inspect PASS/WARN/FAIL even on exit 0. Exit 1 indicates failure and 2 means invalid arguments.
+Read the [built-in final report](https://github.com/labonsky/lifecycle-cloud-lab/blob/main/lifecycle.sh#L305-L318) from `start` or `park`. A successful transition with a clean report completes verification. Inspect warnings even on exit 0. Use the matching read-only command below for a missing or unclear report, troubleshooting or a later state check. Exit 1 indicates failure and 2 means invalid arguments.
 
 | Expected state | Run on LAB |
 |---|---|
